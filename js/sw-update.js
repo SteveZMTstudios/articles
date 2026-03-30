@@ -4,7 +4,7 @@
 
   var SW_URL = '/service-worker.js';
   var STORAGE_KEY = 'sw_hash_v1';
-  var CHECK_TIMEOUT_MS = 15000; // fallback controllerchange timeout
+  var CHECK_TIMEOUT_MS = 3000; // fallback controllerchange timeout
 
   function log(){ try{ console.log.apply(console, ['[sw-update]'].concat([].slice.call(arguments))); }catch(e){} }
 
@@ -30,10 +30,11 @@
     try {
       if(window.mdui && mdui.snackbar){
         mdui.snackbar({
-          message: '发现站点更新，请重新载入应用更新。',
+          message: '<i class="mdui-icon material-icons">offline_pin</i> 发现站点更新，请重新载入应用更新。',
           buttonText: '刷新',
           timeout: 0,
           position: 'right-top',
+          closeOnOutsideClick: false,
           onButtonClick: action
         });
       } else if(confirm('发现站点更新，是否刷新以获取最新内容？')) {
@@ -129,6 +130,11 @@
   // Delay hash check until window load for best chance of fresh SW fetch
   if(document.readyState === 'complete') runHashCheck();
   else window.addEventListener('load', runHashCheck);
+
+  // Add PJAX support
+  document.addEventListener('page:updated', function() {
+    setTimeout(runHashCheck, 1000);
+  });
 
   // expose a manual trigger only for debugging
   try { window.__forceSwHashCheck = runHashCheck; } catch(e){}
