@@ -360,12 +360,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '关于 x.ai 的一些看法',
-                    text: '',
+                    text: "",
                     url: 'https://blog.stevezmt.top/2024/12/01/talk-about-x-ai/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

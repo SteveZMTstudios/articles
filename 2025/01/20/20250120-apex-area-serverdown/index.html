@@ -358,12 +358,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '临时服务中断',
-                    text: '🛑灾难性终止网站域 stevezmt.top 和 www.stevezmt.top 因签名未能提交导致暂时性停止运营。',
+                    text: "🛑灾难性终止网站域 stevezmt.top 和 www.stevezmt.top 因签名未能提交导致暂时性停止运营。",
                     url: 'https://blog.stevezmt.top/2025/01/20/20250120-apex-area-serverdown/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

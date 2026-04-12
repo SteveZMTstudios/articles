@@ -363,12 +363,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: 'ColorOS/RealmeUI OTA 下载指南',
-                    text: '假你手机和oddo的ota服务器在通过普通的方式都是会403，所以你需要通过一些邪道来搞到OTA包',
+                    text: "假你手机和oddo的ota服务器在通过普通的方式都是会403，所以你需要通过一些邪道来搞到OTA包",
                     url: 'https://blog.stevezmt.top/2025/09/08/coloros-realme-ota-download-guide/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

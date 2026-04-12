@@ -359,12 +359,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: 'iVentoy 与家用路由器引导 PXE',
-                    text: '近期要给家里另一台电脑重做系统，但是手边没有U盘，就想着折腾网络启动看看免U盘能不能装系统。',
+                    text: "近期要给家里另一台电脑重做系统，但是手边没有U盘，就想着折腾网络启动看看免U盘能不能装系统。",
                     url: 'https://blog.stevezmt.top/2025/09/29/iventoy-pxe-in-home/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

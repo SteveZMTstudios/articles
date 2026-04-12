@@ -376,12 +376,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '2025 年度总结',
-                    text: '2025年又要这么稀里糊涂地过完了，这篇博文算是给2025年做个年度总结。',
+                    text: "2025年又要这么稀里糊涂地过完了，这篇博文算是给2025年做个年度总结。",
                     url: 'https://blog.stevezmt.top/2025/12/12/2025-yearly-summit/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

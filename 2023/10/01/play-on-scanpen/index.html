@@ -367,12 +367,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '玩飞一台翻译词典笔（非root方案）',
-                    text: '',
+                    text: "",
                     url: 'https://blog.stevezmt.top/2023/10/01/play-on-scanpen/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

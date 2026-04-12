@@ -368,12 +368,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '如何在学校安全的玩翻译笔',
-                    text: '',
+                    text: "",
                     url: 'https://blog.stevezmt.top/2024/03/22/hide-your-scanpen/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

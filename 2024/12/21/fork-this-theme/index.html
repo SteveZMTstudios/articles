@@ -359,12 +359,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '主题复刻指南',
-                    text: '这里提供了一种方式，可以让你快速复刻这个主题，这样你就能够把它做成你的博客了。',
+                    text: "这里提供了一种方式，可以让你快速复刻这个主题，这样你就能够把它做成你的博客了。",
                     url: 'https://blog.stevezmt.top/2024/12/21/fork-this-theme/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

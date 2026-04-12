@@ -373,12 +373,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '我的朋友',
-                    text: '',
+                    text: "",
                     url: 'https://blog.stevezmt.top/friends/index.html'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});

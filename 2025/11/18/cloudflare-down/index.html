@@ -361,12 +361,13 @@
               <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
             </li>
 
+            
             <script data-pjax>
               function sharePageviaSystem() {
                 if (navigator.share) {
                   navigator.share({
                     title: '50%的互联网爆炸了',
-                    text: '2025年11月18日 11点36分 (UTC时间)，Cloudflare发生中断。有一说一，这次Cloudflare的中断影响实在是太大了。',
+                    text: "2025年11月18日 11点36分 (UTC时间)，Cloudflare发生中断。有一说一，这次Cloudflare的中断影响实在是太大了。",
                     url: 'https://blog.stevezmt.top/2025/11/18/cloudflare-down/'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});
