@@ -218,12 +218,6 @@
   </script>
   <script>var a=localStorage.getItem("mdui-drawer-close");if(!a){document.getElementsByTagName("body")[0].className+=" mdui-drawer-body-left"};</script>
   <header id="header" class="mdui-appbar mdui-appbar-fixed mdui-appbar-scroll-hide mdui-appbar-inset">
-  
-  <div id="material-refresh-indicator" style="position:fixed;top: 80px;left:0;width:100vw;z-index:2000;display:flex;justify-content:center;pointer-events:none;transition:transform 0.3s cubic-bezier(.4,0,.2,1),opacity 0.3s;transform:translateY(-48px);opacity:0;">
-    <div style="background:#eee;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:9px;display:flex;align-items:center;justify-content:center;">
-      <div class="mdui-spinner" style="width:20px;height:20px;"></div>
-    </div>
-  </div>
   <div id="banner" class="mdui-toolbar mdui-color-theme">
     <a href="javascript:;" class="mdui-btn mdui-btn-icon" mdui-drawer="{target: '#sidebar', swipe: true}"><i class="mdui-icon material-icons" translate="no">menu</i></a>
     <a href="/" class="mdui-typo-headline">老史尬侃 - Steve ZMT &#39;s Blog</a>
@@ -279,22 +273,6 @@
       });
     })();
 
-    window.showMaterialRefresh = function() {
-      var el = document.getElementById('material-refresh-indicator');
-      if (el) {
-        el.style.transform = 'translateY(0)';
-        el.style.opacity = '1';
-      }
-    };
-    window.hideMaterialRefresh = function() {
-      var el = document.getElementById('material-refresh-indicator');
-      if (el) {
-        el.style.transform = 'translateY(-64px)';
-        el.style.opacity = '0';
-      }
-    };
-
-    document.addEventListener('DOMContentLoaded', function() { setTimeout(window.hideMaterialRefresh, 600); });
   </script>
   
     <div class="search-form">
@@ -417,7 +395,7 @@
 <p>HSTS 受害者（bushi<br><del>被服务警报吵醒什么的</del></p>
 </blockquote>
 <p>最惨的也不过是在半夜重装系统的网友。。。<br><img src="/images/loading.svg" data-original="/images/blog/https-port-443-blocked/3_compressed.jpg" alt="聊天记录"></p>
-<p>如果该文章侵犯了任何人的权益或者需要移除，请通过电子邮件联络：<a href="mailto:&#109;&#x65;&#x40;&#115;&#x74;&#101;&#x76;&#x65;&#x7a;&#x6d;&#116;&#x2e;&#116;&#111;&#x70;">me@stevezmt.top</a>，我将尽快处理。</p>
+<p>如果该文章侵犯了任何人的权益或者需要移除，请通过电子邮件联络：<a href="mailto:&#x6d;&#101;&#x40;&#x73;&#x74;&#101;&#x76;&#101;&#x7a;&#x6d;&#116;&#x2e;&#116;&#111;&#x70;">me@stevezmt.top</a>，我将尽快处理。</p>
 
       <script data-pjax>
         (function(){
