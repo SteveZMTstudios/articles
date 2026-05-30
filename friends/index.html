@@ -159,14 +159,15 @@
 <meta property="og:image" content="https://cdn.lar.moe/static/avatar/me.webp">
 <meta property="og:image" content="https://blog.stevezmt.top/friends/piowonsler.jpg">
 <meta property="og:image" content="https://zhmoegirl.com/favicon.ico">
-<meta property="og:image" content="https://sin.moe/api/v2/objects/avatar/kf9ppqa68kkdxf4rnr.jpeg">
+<meta property="og:image" content="https://blog.sin.moe/img/avatar.webp">
 <meta property="og:image" content="https://cos.zyglq.cn/static/web-logo.jpg">
 <meta property="og:image" content="https://lfs.libmbr.com/assets/pics/LG4v5Savatar180px.webp">
 <meta property="og:image" content="https://www.yukina.ink/logo.avif">
 <meta property="og:image" content="https://blog.akana.moe/favicon.ico">
+<meta property="og:image" content="https://blog.lemonice.top/img/avatar.webp">
 <meta property="og:image" content="https://blog.stevezmt.top/friends/%3Curl:%E5%9B%BE%E7%89%87%E9%93%BE%E6%8E%A5%3E">
 <meta property="article:published_time" content="1970-01-01T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-04-13T12:11:16.284Z">
+<meta property="article:modified_time" content="2026-05-30T09:56:39.189Z">
 <meta property="article:author" content="Steve ZMT">
 <meta property="article:tag" content="SteveZMT">
 <meta property="article:tag" content="blog">
@@ -208,20 +209,18 @@
   
 <link rel="stylesheet" href="/css/mdui.css">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/lightbox.css">
 
   
 <link rel="stylesheet" href="/custom.css">
 
-<meta name="generator" content="Hexo 8.1.1"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body class="mdui-appbar-with-toolbar mdui-theme-primary-indigo mdui-theme-accent-blue">
   <script>
     window.__SITE_ASSET_CONFIG__ = {
       analyticsId: 'G-T404DHJEEZ',
       busuanziSrc: '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js',
-      legacyJquerySrc: '//ajax.aspnetcdn.com/ajax/jquery/jquery-3.3.1.min.js',
-      fancyboxCss: '//gcore.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css',
-      fancyboxJs: '//gcore.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js',
       gitalkCss: '//gcore.jsdelivr.net/npm/gitalk@1/dist/gitalk.css',
       gitalkSrc: '//gcore.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js',
       gitalkBridgeSrc: '//sharepoint.cf.stevezmt.top/js/3rd-party/gitalk-cn.min.js'
@@ -243,9 +242,9 @@
     
 
     <a href="javascript:;" class="mdui-btn mdui-btn-icon" mdui-dialog="{target: '#search'}" mdui-tooltip="{content: '搜索'}"><i class="mdui-icon material-icons" translate="no">search</i></a>
-    <!-- Open RSS Feed --><!--
-    <a href="/atom.xml" class="mdui-btn mdui-btn-icon" mdui-tooltip="{content: 'RSS'}"><i class="mdui-icon material-icons" translate="no">rss_feed</i></a> -->
-    <!-- Copy RSS Feed To Clipboard -->
+    <!-- Open RSS Feed -->
+    <a href="/atom.xml" class="mdui-btn mdui-btn-icon" mdui-tooltip="{content: 'RSS'}"><i class="mdui-icon material-icons" translate="no">rss_feed</i></a> 
+    <!-- Copy RSS Feed To Clipboard --><!--
     
       <a href="javascript:void(0);" class="mdui-btn mdui-btn-icon" mdui-tooltip="{content: 'RSS'}" onclick="copyRssToClipboard('https://blog.stevezmt.top/atom.xml')">
         <i class="mdui-icon material-icons" translate="no">rss_feed</i>
@@ -268,6 +267,7 @@
         }
       </script>
       
+    -->
   </div>
 </header>
 <div class="mdui-dialog" id="search">
@@ -339,7 +339,7 @@
           </ul>
         
         
-          <button class="mdui-btn mdui-btn-icon mdui-text-color-white" mdui-menu="{target: '#share_menu', align: 'right'}"><i class="mdui-icon material-icons" translate="no">share</i></button>
+          <button id="share_menu_trigger" type="button" class="mdui-btn mdui-btn-icon mdui-text-color-white" mdui-menu="{target: '#share_menu', align: 'right'}"><i class="mdui-icon material-icons" translate="no">share</i></button>
           <ul class="mdui-menu" id="share_menu">
             <li class="mdui-menu-item">
               <a href="javascript:void(0);" class="mdui-ripple" onclick="copyToClipboard('https://blog.stevezmt.top/friends/index.html');">复制链接</a>
@@ -376,24 +376,72 @@
               <a href="//telegram.me/share/url?url=https://blog.stevezmt.top/friends/index.html&text=我的朋友" target="_blank" class="mdui-ripple">分享到 Telegram</a>
             </li>
             <li class="mdui-menu-item">
-              <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem();">更多分享选项</a>
+              <a href="javascript:void(0);" class="mdui-ripple" onclick="sharePageviaSystem(false);">更多分享选项</a>
             </li>
 
             
             <script data-pjax>
-              function sharePageviaSystem() {
+              function openShareMenu() {
+                var trigger = document.getElementById('share_menu_trigger');
+                if (!trigger) {
+                  return;
+                }
+
+                var menu = window.$ ? $(trigger).data('_mdui_menu') : null;
+                if (!menu && window.mdui && typeof mdui.Menu === 'function') {
+                  try {
+                    menu = new mdui.Menu(trigger, '#share_menu', {align: 'right'});
+                    if (window.$) {
+                      $(trigger).data('_mdui_menu', menu);
+                    }
+                  } catch (err) {
+                    console.error(err);
+                    return;
+                  }
+                }
+
+                if (menu && typeof menu.open === 'function') {
+                  menu.open();
+                }
+              }
+
+              function sharePageviaSystem(fallbackToMenu) {
                 if (navigator.share) {
-                  navigator.share({
+                  return navigator.share({
                     title: '我的朋友',
                     text: "",
                     url: 'https://blog.stevezmt.top/friends/index.html'
                   }).then(() => {
                     mdui.snackbar({message: '感谢分享！', position: 'top'});
-                  }).catch(console.error);
+                  }).catch(function(err) {
+                    if (fallbackToMenu) {
+                      openShareMenu();
+                      return;
+                    }
+                    console.error(err);
+                  });
                 } else {
+                  if (fallbackToMenu) {
+                    openShareMenu();
+                    return;
+                  }
                   mdui.snackbar({message: '您的浏览器不支持此方式。', position: 'top', buttonText: '好吧'});
                 }
               }
+
+              (function bindShareButton(){
+                var trigger = document.getElementById('share_menu_trigger');
+                if (!trigger || trigger.dataset.shareBound === '1') {
+                  return;
+                }
+
+                trigger.dataset.shareBound = '1';
+                trigger.addEventListener('click', function(event) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  sharePageviaSystem(true);
+                });
+              })();
             </script>
           </ul>
         
@@ -415,8 +463,10 @@
 }
 .friend-card .mdui-card-media {
   aspect-ratio: 4 / 3;
+  line-height: 0;
 }
 .friend-card .mdui-card-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -468,7 +518,7 @@
     grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
   }
   .friend-card .mdui-card-media {
-  aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 9;
   }
 
 }
@@ -477,7 +527,7 @@
 <div class="friends-container">
   <div class="mdui-card friend-card mdui-hoverable">
     <div class="mdui-card-media">
-        <img src="/images/loading.svg" data-original="https://blog.canyie.top/data/image/avatar_new.jpg" alt="残页的小博客" loading="lazy">
+        <img src="/images/loading.svg" data-original="https://blog.canyie.top/data/image/avatar_new.jpg" alt="残页的小博客" title="">
         <div class="mdui-card-media-covered">
           <div class="mdui-card-primary">
             <div class="mdui-card-primary-title">残页的小博客</div>
@@ -492,7 +542,7 @@
   
   <div class="mdui-card friend-card mdui-hoverable">
     <div class="mdui-card-media">
-        <img src="/images/loading.svg" data-original="/friends/listder.jpg" alt="listder's blog" loading="lazy">
+        <img src="/images/loading.svg" data-original="https://blog.stevezmt.top/friends/listder.jpg" alt="listder&#39;s blog" title="">
         <div class="mdui-card-media-covered">
           <div class="mdui-card-primary">
             <div class="mdui-card-primary-title">listder's blog</div>
@@ -507,7 +557,7 @@
 
   <div class="mdui-card friend-card mdui-hoverable">
     <div class="mdui-card-media">
-        <img src="/images/loading.svg" data-original="https://bu.dusays.com/2024/10/25/671b2438203a6.gif" alt="Elykia" loading="lazy">
+        <img src="/images/loading.svg" data-original="https://bu.dusays.com/2024/10/25/671b2438203a6.gif" alt="Elykia" title="">
         <div class="mdui-card-media-covered">
           <div class="mdui-card-primary">
             <div class="mdui-card-primary-title">Elykia</div>
@@ -553,7 +603,7 @@
 
   <div class="mdui-card friend-card mdui-hoverable">
     <div class="mdui-card-media">
-        <img src="/images/loading.svg" data-original="/friends/piowonsler.jpg" alt="TuskedEvening0" loading="lazy">
+        <img src="/images/loading.svg" data-original="https://blog.stevezmt.top/friends/piowonsler.jpg" alt="TuskedEvening0" title="">
         <div class="mdui-card-media-covered">
           <div class="mdui-card-primary">
             <div class="mdui-card-primary-title">TuskedEvening0</div>
@@ -581,24 +631,24 @@
     </div>
   </div> -->
 
-  <!-- <div class="mdui-card friend-card mdui-hoverable">
+  <div class="mdui-card friend-card mdui-hoverable">
     <div class="mdui-card-media">
-        <img src="/images/loading.svg" data-original="https://sin.moe/api/v2/objects/avatar/kf9ppqa68kkdxf4rnr.jpeg" alt="🍋小T" loading="lazy">
+        <img src="/images/loading.svg" data-original="https://blog.sin.moe/img/avatar.webp" alt="🍋小T" title="">
         <div class="mdui-card-media-covered">
           <div class="mdui-card-primary">
             <div class="mdui-card-primary-title">🍋小T</div>
-            <div class="mdui-card-primary-subtitle">あなたと居たいままで</div>
+            <div class="mdui-card-primary-subtitle">只恨年少，不知路遥。</div>
           </div>
         </div>
     </div>
     <div class="mdui-card-actions">
-      <a href="https://sin.moe/" target="_blank" class="mdui-btn mdui-ripple mdui-text-color-theme-accent">访问网站</a>
+      <a href="https://blog.sin.moe/" target="_blank" class="mdui-btn mdui-ripple mdui-text-color-theme-accent">访问网站</a>
     </div>
-  </div> -->
+  </div> 
 
   <div class="mdui-card friend-card mdui-hoverable">
     <div class="mdui-card-media">
-        <img src="/images/loading.svg" data-original="https://cos.zyglq.cn/static/web-logo.jpg" alt="资源管理器博客" loading="lazy">
+        <img src="/images/loading.svg" data-original="https://cos.zyglq.cn/static/web-logo.jpg" alt="资源管理器博客" title="">
         <div class="mdui-card-media-covered">
           <div class="mdui-card-primary">
             <div class="mdui-card-primary-title">资源管理器博客</div>
@@ -656,6 +706,20 @@
           </div>
         </div>
 
+<div class="mdui-card friend-card mdui-hoverable">
+          <div class="mdui-card-media">
+            <img src="/images/loading.svg" data-original="https://blog.lemonice.top/img/avatar.webp" alt="柠" loading="lazy">
+            <div class="mdui-card-media-covered">
+                <div class="mdui-card-primary">
+                  <div class="mdui-card-primary-title">柠</div>
+                  <div class="mdui-card-primary-subtitle">一只没加薄荷的茶味猫猫~</div>
+                </div>
+            </div>
+          </div>
+          <div class="mdui-card-actions">
+            <a href="https://blog.lemonice.top/" target="_blank" class="mdui-btn mdui-ripple mdui-text-color-theme-accent">访问网站</a>
+          </div>
+        </div>
 
 </div>
   <!-- 可以继续添加更多友链卡片 -->
@@ -683,6 +747,10 @@
 
 <p>友链提交格式：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&quot;网站名称：&quot; &lt;name:string&gt;</span><br><span class="line">&quot;网站地址：&quot; &lt;link:urlstr&gt;</span><br><span class="line">[ &quot;网站图标:&quot; &lt;link:urlstr&gt;:(留空我将优先选择您页面的头像，若无我将选择您的网页图标或Github头像) ]</span><br><span class="line">[ &quot;一句话简介：&quot; &lt;description:string&gt;:(留空我将自行提取) ]</span><br><span class="line">[ &quot;背景颜色：&quot; &lt;color:hex&gt;:#fff ]</span><br><span class="line">[ &quot;其他页面脚本：&quot;</span><br><span class="line">    &lt;text:html&gt;   // 您可定义希望的样式，参见/friends/index.md</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+
+
+
+
 
       <script data-pjax>
         (function(){
@@ -744,6 +812,38 @@
             });
           }
 
+          function bindCodeContentCopy(){
+            var content = document.querySelector('#main article .mdui-card-content');
+            if(!content || content.dataset.codeClickCopyBound === '1') return;
+
+            content.dataset.codeClickCopyBound = '1';
+            content.addEventListener('click', function(event){
+              var target = event.target && event.target.nodeType === 1 ? event.target : event.target.parentElement;
+              if(!target || !target.closest) return;
+
+              var clickedCode = target.closest('code');
+              if(!clickedCode || !content.contains(clickedCode)) return;
+              if(clickedCode.closest('.code-toolbar')) return;
+              if(clickedCode.closest('pre, figure.highlight')) return;
+
+              var text = clickedCode.innerText;
+              if(!text || !text.trim()) {
+                codeClickFeedback(clickedCode, false);
+                return;
+              }
+
+              event.preventDefault();
+              event.stopPropagation();
+
+              writeClipboard(text, function(){
+                codeClickFeedback(clickedCode, true);
+              }, function(err){
+                console.error('Copy failed', err);
+                codeClickFeedback(clickedCode, false);
+              });
+            });
+          }
+
           function detectLanguage(block){
             try {
               var cls = block.className || '';
@@ -772,11 +872,20 @@
             var container = el.closest('figure.highlight, pre');
             if(!container){ feedback(false, el); return; }
 
-            var codeArea = container.querySelector('td.code') || container.querySelector('pre code') || container.querySelector('code') || container.querySelector('pre');
-            var text = codeArea ? codeArea.innerText : '';
+            var text = getCodeBlockText(container);
             if(!text.trim()) { feedback(false, el); return; }
-            var writeSucceeded = function(){ feedback(true, el); };
-            var writeFailed = function(err){ console.error('Copy failed', err); feedback(false, el); };
+            writeClipboard(text, function(){ feedback(true, el); }, function(err){ console.error('Copy failed', err); feedback(false, el); });
+          };
+
+          function getCodeBlockText(container){
+            var codeArea = container.querySelector('td.code') || container.querySelector('pre code') || container.querySelector('code');
+            if(!codeArea && container.matches && container.matches('pre')){
+              codeArea = container.querySelector(':scope > .code-content-wrap') || container;
+            }
+            return codeArea ? codeArea.innerText : '';
+          }
+
+          function writeClipboard(text, writeSucceeded, writeFailed){
             if(navigator.clipboard && navigator.clipboard.writeText){
               navigator.clipboard.writeText(text).then(writeSucceeded, writeFailed);
             } else {
@@ -793,7 +902,7 @@
                 ok?writeSucceeded():writeFailed();
               } catch(e){ writeFailed(e); }
             }
-          };
+          }
 
           function feedback(success, el){
             var icon = el.querySelector('i.mdui-icon');
@@ -815,6 +924,20 @@
                 //el._tooltip.close();
                 //el._tooltip = null;
             },3000);
+          }
+
+          function codeClickFeedback(el, success){
+            if(!el) return;
+            el.classList.remove('code-copy-success','code-copy-fail');
+            el.classList.add(success ? 'code-copy-success' : 'code-copy-fail');
+            clearTimeout(el._codeClickCopyTimer);
+            el._codeClickCopyTimer = setTimeout(function(){
+              el.classList.remove('code-copy-success','code-copy-fail');
+            }, 900);
+
+            if(window.mdui && mdui.snackbar){
+              mdui.snackbar({message: success ? '已复制代码' : '复制失败', position: 'top', timeout: 1000});
+            }
           }
 
           function toggleCollapse(wrapper, btn){
@@ -870,8 +993,11 @@
           }
 
           attachCopyButtons();
+          bindCodeContentCopy();
           document.addEventListener('pjax:complete', attachCopyButtons);
           document.addEventListener('pjax:success', attachCopyButtons);
+          document.addEventListener('pjax:complete', bindCodeContentCopy);
+          document.addEventListener('pjax:success', bindCodeContentCopy);
         })();
       </script>
       <style data-pjax>
@@ -929,6 +1055,11 @@
   .codeblock-wrapper.collapsed .code-toolbar .collapse-btn i { transform: rotate(180deg); }
   .codeblock-wrapper .code-toolbar .code-lang-badge { font-size:12px; line-height:1; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,0.06); color:#000; user-select:none; cursor:default; opacity:.85; }
   .mdui-theme-layout-dark .codeblock-wrapper .code-toolbar .code-lang-badge { background:#ffffff24; color:#fff; }
+  .mdui-card-content code { cursor:pointer; }
+  .mdui-card-content pre code,
+  .mdui-card-content figure.highlight code { cursor:inherit; }
+  .mdui-card-content code.code-copy-success { outline:2px solid #4caf50a8; outline-offset:2px; }
+  .mdui-card-content code.code-copy-fail { outline:2px solid #f44336a8; outline-offset:2px; }
   /* Animated content wrapper */
   .codeblock-wrapper .code-content-wrap { overflow-x:auto; overflow-y: hidden; transition: max-height .35s cubic-bezier(.4,0,.2,1); }
   .codeblock-wrapper.collapsed .code-content-wrap { max-height:0 !important; padding-top:0 !important; padding-bottom:0 !important; }
@@ -1138,7 +1269,7 @@
       </div>
       <div class="mdui-collapse-item-body mdui-list mdui-list-dense">
         
-        <a class="mdui-ripple sidebar_archives-link" href="/archives/2026/04/">四月 2026<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2026/03/">三月 2026<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/12/">十二月 2025<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/11/">十一月 2025<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/09/">九月 2025<span class="mdui-ripple sidebar_archives-count">2</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/08/">八月 2025<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/01/">一月 2025<span class="mdui-ripple sidebar_archives-count">2</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2024/12/">十二月 2024<span class="mdui-ripple sidebar_archives-count">3</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2024/03/">三月 2024<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2024/02/">二月 2024<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2023/10/">十月 2023<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2023/08/">八月 2023<span class="mdui-ripple sidebar_archives-count">1</span></a>
+        <a class="mdui-ripple sidebar_archives-link" href="/archives/2026/05/">五月 2026<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2026/04/">四月 2026<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2026/03/">三月 2026<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/12/">十二月 2025<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/11/">十一月 2025<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/09/">九月 2025<span class="mdui-ripple sidebar_archives-count">2</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/08/">八月 2025<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2025/01/">一月 2025<span class="mdui-ripple sidebar_archives-count">2</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2024/12/">十二月 2024<span class="mdui-ripple sidebar_archives-count">3</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2024/03/">三月 2024<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2024/02/">二月 2024<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2023/10/">十月 2023<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/archives/2023/08/">八月 2023<span class="mdui-ripple sidebar_archives-count">1</span></a>
         
       </div>
     </div>
@@ -1151,7 +1282,7 @@
       </div>
       <div class="mdui-collapse-item-body mdui-list mdui-list-dense">
         
-        <a class="mdui-ripple sidebar_archives-link" href="/categories/%E6%8A%98%E8%85%BE/">折腾<span class="mdui-ripple sidebar_archives-count">9</span></a><a class="mdui-ripple sidebar_archives-link" href="/categories/%E6%8A%98%E8%85%BE/%E7%94%B5%E5%AD%90%E5%9E%83%E5%9C%BE/">电子垃圾<span class="mdui-ripple sidebar_archives-count">4</span></a><a class="mdui-ripple sidebar_archives-link" href="/categories/%E7%9E%8E%E6%90%9E/">瞎搞<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/categories/%E7%9E%8E%E8%81%8A/">瞎聊<span class="mdui-ripple sidebar_archives-count">4</span></a>
+        <a class="mdui-ripple sidebar_archives-link" href="/categories/%E6%8A%98%E8%85%BE/">折腾<span class="mdui-ripple sidebar_archives-count">10</span></a><a class="mdui-ripple sidebar_archives-link" href="/categories/%E6%8A%98%E8%85%BE/%E7%94%B5%E5%AD%90%E5%9E%83%E5%9C%BE/">电子垃圾<span class="mdui-ripple sidebar_archives-count">4</span></a><a class="mdui-ripple sidebar_archives-link" href="/categories/%E7%9E%8E%E6%90%9E/">瞎搞<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/categories/%E7%9E%8E%E8%81%8A/">瞎聊<span class="mdui-ripple sidebar_archives-count">4</span></a>
         
       </div>
     </div>
@@ -1164,7 +1295,7 @@
       </div>
       <div class="mdui-collapse-item-body mdui-list mdui-list-dense">
         
-        <a class="mdui-ripple sidebar_archives-link" href="/tags/AI/" rel="tag">AI<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/Cloudflare/" rel="tag">Cloudflare<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/ColorOS/" rel="tag">ColorOS<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/KDE/" rel="tag">KDE<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/PXE/" rel="tag">PXE<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/RealmeUI/" rel="tag">RealmeUI<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/hexo/" rel="tag">hexo<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/iVentoy/" rel="tag">iVentoy<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/linux/" rel="tag">linux<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/openai/" rel="tag">openai<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/root/" rel="tag">root<span class="mdui-ripple sidebar_archives-count">5</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/usb/" rel="tag">usb<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/wsl/" rel="tag">wsl<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/xposed/" rel="tag">xposed<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/yubikey/" rel="tag">yubikey<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E4%B8%8B%E8%BD%BD/" rel="tag">下载<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E4%BA%92%E8%81%94/" rel="tag">互联<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%8D%95%E8%AF%8D%E7%AC%94/" rel="tag">单词笔<span class="mdui-ripple sidebar_archives-count">3</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%8D%9A%E5%AE%A2/" rel="tag">博客<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%AE%89%E5%8D%93/" rel="tag">安卓<span class="mdui-ripple sidebar_archives-count">6</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%BC%80%E6%BA%90/" rel="tag">开源<span class="mdui-ripple sidebar_archives-count">4</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E6%84%8F%E5%A4%96/" rel="tag">意外<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E6%95%85%E9%9A%9C/" rel="tag">故障<span class="mdui-ripple sidebar_archives-count">2</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E7%BD%91%E7%BB%9C%E5%BC%95%E5%AF%BC/" rel="tag">网络引导<span class="mdui-ripple sidebar_archives-count">1</span></a>
+        <a class="mdui-ripple sidebar_archives-link" href="/tags/AI/" rel="tag">AI<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/Cloudflare/" rel="tag">Cloudflare<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/ColorOS/" rel="tag">ColorOS<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/KDE/" rel="tag">KDE<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/PXE/" rel="tag">PXE<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/RealmeUI/" rel="tag">RealmeUI<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/chromeos/" rel="tag">chromeos<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/hexo/" rel="tag">hexo<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/iVentoy/" rel="tag">iVentoy<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/linux/" rel="tag">linux<span class="mdui-ripple sidebar_archives-count">2</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/openai/" rel="tag">openai<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/root/" rel="tag">root<span class="mdui-ripple sidebar_archives-count">6</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/usb/" rel="tag">usb<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/wsl/" rel="tag">wsl<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/xposed/" rel="tag">xposed<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/yubikey/" rel="tag">yubikey<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E4%B8%8B%E8%BD%BD/" rel="tag">下载<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E4%BA%92%E8%81%94/" rel="tag">互联<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%8D%95%E8%AF%8D%E7%AC%94/" rel="tag">单词笔<span class="mdui-ripple sidebar_archives-count">3</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%8D%9A%E5%AE%A2/" rel="tag">博客<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%AE%89%E5%8D%93/" rel="tag">安卓<span class="mdui-ripple sidebar_archives-count">6</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E5%BC%80%E6%BA%90/" rel="tag">开源<span class="mdui-ripple sidebar_archives-count">5</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E6%84%8F%E5%A4%96/" rel="tag">意外<span class="mdui-ripple sidebar_archives-count">1</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E6%95%85%E9%9A%9C/" rel="tag">故障<span class="mdui-ripple sidebar_archives-count">3</span></a><a class="mdui-ripple sidebar_archives-link" href="/tags/%E7%BD%91%E7%BB%9C%E5%BC%95%E5%AF%BC/" rel="tag">网络引导<span class="mdui-ripple sidebar_archives-count">1</span></a>
         
       </div>
     </div>
@@ -1261,6 +1392,7 @@
   
 <script src="/js/mdui.js"></script>
 <script src="/js/script.js"></script>
+<script src="/js/lightbox.js"></script>
 <script src="/js/pjax.js"></script>
 
   <script>
