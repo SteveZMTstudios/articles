@@ -135,8 +135,9 @@
     <!-- <meta http-equiv="refresh" content="2; url=/k?compat=1&noscript=1" /> -->
     <div style="background:#ff9800;color:#000;padding:8px;font-size:13px;text-align:center;">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" style="vertical-align:middle;width:1.5em;height:1.5em;"><path d="M791-55 280-566l-87 87 183 183-56 56L80-480l143-143L55-791l57-57 736 736-57 57Zm-54-282-57-57 87-87-183-183 56-56 240 240-143 143Z"/></svg>
-      灾难性错误: 浏览器未启用Javascript。绝大多数功能都将无法正确运作。
-      <a href="https://www.enable-javascript.com/" target="_blank">启用Javascript</a>
+      关键错误: 浏览器未启用Javascript。绝大多数功能都将无法正确运作。
+      <a href="https://www.enable-javascript.com/" target="_blank">了解如何启用Javascript</a>
+      <a href="/atom.xml" style="margin-left:16px;">访问源视图</a>
     </div>
   </noscript>
 
@@ -153,9 +154,8 @@
 <meta property="og:description" content="markdown 博客编辑器">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://blog.stevezmt.top/new/$%7BescapeAttribute(thumbnail)%7D">
-<meta property="og:image" content="https://blog.stevezmt.top/new/$%7BescapeAttribute(buildQrCodeUrl(permalink))%7D">
-<meta property="article:published_time" content="2026-05-30T11:24:43.781Z">
-<meta property="article:modified_time" content="2026-05-30T11:24:43.781Z">
+<meta property="article:published_time" content="2026-08-25T10:07:16.284Z">
+<meta property="article:modified_time" content="2026-08-25T10:07:16.284Z">
 <meta property="article:author" content="Steve ZMT">
 <meta property="article:tag" content="SteveZMT">
 <meta property="article:tag" content="blog">
@@ -194,8 +194,11 @@
   
   
 
-  
-<link rel="stylesheet" href="/css/mdui.css">
+<link rel="stylesheet" 
+      href="https://s4.zstatic.net/npm/mdui@1.0.2/dist/css/mdui.min.css"
+      crossorigin="anonymous"
+      integrity="sha384-wuqJ3gKnD2BDa/kF14f6SECESfcvVTsNruuVi3BOAk2mNDIOn/uvHdd+eMK7FY0b"
+      onerror="this.onerror=null; this.href='/css/mdui.css';">  
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/lightbox.css">
 
@@ -205,11 +208,13 @@
 <meta name="generator" content="Hexo 8.1.2"></head>
 
 <body class="mdui-appbar-with-toolbar mdui-theme-primary-indigo mdui-theme-accent-blue">
+  <a id="skip-to-content" href="#main" class="mdui-sr-only" aria-label="跳转到内容">跳转到内容</a>
   <script>
     window.__SITE_ASSET_CONFIG__ = {
       analyticsId: 'G-T404DHJEEZ',
       busuanziSrc: '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js',
       gitalkCss: '//gcore.jsdelivr.net/npm/gitalk@1/dist/gitalk.css',
+      gitalkMduiCss: '/css/gitalk-mdui.css',
       gitalkSrc: '//gcore.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js',
       gitalkBridgeSrc: '//sharepoint.cf.stevezmt.top/js/3rd-party/gitalk-cn.min.js'
     };
@@ -292,7 +297,7 @@
   
   <main
     id="main"
-    class="mdui-m-t-5 pjax-in"
+    class="mdui-m-t-5"
     data-page-type="generic"
     data-is-home="0"
     data-is-post="0"
@@ -324,6 +329,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
 
+<!-- CodeMirror Styles (Local Theme Bundle) -->
+<link rel="stylesheet" href="/lib/codemirror/codemirror.bundle.css">
+
 <style>
     main#main {
         animation: none !important;
@@ -340,7 +348,7 @@ SOFTWARE.
     
     /* Markdown Preview Dark Mode Fixes */
     .mdui-theme-layout-dark .markdown-body {
-        background-color: #303030 !important; /* Match MDUI dark card */
+        background-color: #424242 !important; /* Match MDUI dark card */
         color: #fff !important;
     }
     .mdui-theme-layout-dark .markdown-body a {
@@ -353,7 +361,7 @@ SOFTWARE.
         background-color: #212121 !important;
     }
     
-    #editor-card .mdui-fullscreen {
+    #editor-card.mdui-fullscreen {
         z-index: 2000; /* Ensure fullscreen editor is above other elements */
     }
     #editor-card .mdui-toolbar {
@@ -424,6 +432,10 @@ SOFTWARE.
     .editor-preview-body .text-center {
         text-align: center !important;
     }
+    .editor-preview-body img {
+        max-width: 100%;
+        height: auto;
+    }
 
     .editor-setting-switch {
         display: inline-flex;
@@ -450,11 +462,211 @@ SOFTWARE.
         }
     }
     
-    /* Editor Textarea */
-    #editor-content {
-        color: inherit; 
-        background: transparent;
+    /* CodeMirror Core & Theme Enhancements */
+    #editor-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
     }
+    .CodeMirror {
+        width: 100%;
+        height: 100% !important;
+        font-family: Consolas, Monaco, "Roboto Mono", "Courier New", monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        color: inherit;
+        background: transparent;
+        border: none;
+    }
+    .CodeMirror-scroll {
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: auto;
+        box-sizing: border-box;
+    }
+    .CodeMirror-gutters {
+        background: rgba(0, 0, 0, 0.02);
+        border-right: 1px solid rgba(0, 0, 0, 0.08);
+        white-space: nowrap;
+    }
+    .CodeMirror-linenumber {
+        color: #9e9e9e;
+        padding: 0 6px;
+        min-width: 20px;
+        text-align: right;
+    }
+    .CodeMirror-activeline-background {
+        background: rgba(0, 0, 0, 0.04);
+    }
+    .CodeMirror-selected {
+        background: rgba(33, 150, 243, 0.18) !important;
+    }
+    .CodeMirror-focused .CodeMirror-selected {
+        background: rgba(33, 150, 243, 0.25) !important;
+    }
+    .CodeMirror-cursor {
+        border-left: 2px solid #2196f3;
+    }
+    .CodeMirror-dialog {
+        background: #ffffff;
+        color: #212121;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        z-index: 100;
+        font-family: inherit;
+        padding: 6px 12px;
+    }
+    .CodeMirror-dialog input {
+        border: 1px solid #ccc;
+        outline: none;
+        padding: 2px 6px;
+        border-radius: 2px;
+    }
+    .CodeMirror-foldgutter {
+        width: 0.3em;
+    }
+    .CodeMirror-foldgutter-open:after {
+        content: "▾";
+        color: #999;
+    }
+    .CodeMirror-foldgutter-folded:after {
+        content: "▸";
+        color: #2196f3;
+        font-weight: bold;
+    }
+
+    /* Markdown Highlighting */
+    .cm-header { font-weight: bold; color: #1976d2; }
+    .cm-link { color: #0288d1; text-decoration: underline; }
+    .cm-url { color: #78909c; }
+    .cm-quote { color: #388e3c; font-style: italic; }
+    .cm-comment { color: #9e9e9e; font-style: italic; }
+    .cm-strong { font-weight: bold; }
+    .cm-em { font-style: italic; }
+    .cm-strikethrough { text-decoration: line-through; }
+    .cm-tag { color: #e91e63; }
+    .cm-attribute { color: #f57c00; }
+    .cm-string { color: #388e3c; }
+    .cm-formatting-code, .cm-formatting-code-block { color: #7b1fa2; font-weight: bold; }
+
+    /* CodeMirror Dark Mode (Material Darker / VS Code Dark+ Optimized) */
+    .mdui-theme-layout-dark .CodeMirror {
+        color: #e0e0e0;
+        background: #424242 !important;
+    }
+    .mdui-theme-layout-dark .CodeMirror-gutters {
+        background: #383838;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mdui-theme-layout-dark .CodeMirror-linenumber {
+        color: #9e9e9e;
+    }
+    .mdui-theme-layout-dark .CodeMirror-activeline-background {
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .mdui-theme-layout-dark .CodeMirror-selected {
+        background: rgba(100, 181, 246, 0.3) !important;
+    }
+    .mdui-theme-layout-dark .CodeMirror-focused .CodeMirror-selected {
+        background: rgba(100, 181, 246, 0.4) !important;
+    }
+    .mdui-theme-layout-dark .CodeMirror-cursor {
+        border-left: 2px solid #64b5f6;
+    }
+    .mdui-theme-layout-dark .CodeMirror-dialog {
+        background: #424242;
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .mdui-theme-layout-dark .CodeMirror-dialog input {
+        background: #303030;
+        color: #ffffff;
+        border: 1px solid #616161;
+    }
+
+    /* High-contrast Syntax Tokens in Dark Mode */
+    .mdui-theme-layout-dark .CodeMirror span.cm-header,
+    .mdui-theme-layout-dark .CodeMirror .cm-header { color: #64b5f6; font-weight: bold; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-keyword,
+    .mdui-theme-layout-dark .CodeMirror .cm-keyword { color: #c792ea; font-weight: 500; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-atom,
+    .mdui-theme-layout-dark .CodeMirror .cm-atom { color: #f07178; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-number,
+    .mdui-theme-layout-dark .CodeMirror .cm-number { color: #ffb74d; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-def,
+    .mdui-theme-layout-dark .CodeMirror .cm-def { color: #82aaff; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-variable,
+    .mdui-theme-layout-dark .CodeMirror .cm-variable { color: #e0e0e0; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-variable-2,
+    .mdui-theme-layout-dark .CodeMirror .cm-variable-2 { color: #80cbc4; } /* Replaces #05a navy with clear teal/mint */
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-variable-3,
+    .mdui-theme-layout-dark .CodeMirror span.cm-type,
+    .mdui-theme-layout-dark .CodeMirror .cm-variable-3,
+    .mdui-theme-layout-dark .CodeMirror .cm-type { color: #ffd54f; } /* Replaces #085 dark green with gold */
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-property,
+    .mdui-theme-layout-dark .CodeMirror .cm-property { color: #80d8ff; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-operator,
+    .mdui-theme-layout-dark .CodeMirror .cm-operator { color: #89ddff; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-comment,
+    .mdui-theme-layout-dark .CodeMirror .cm-comment { color: #9e9e9e; font-style: italic; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-string,
+    .mdui-theme-layout-dark .CodeMirror span.cm-string-2,
+    .mdui-theme-layout-dark .CodeMirror .cm-string,
+    .mdui-theme-layout-dark .CodeMirror .cm-string-2 { color: #c3e88d; } /* Replaces #a11 & #f50 with crisp lime green */
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-meta,
+    .mdui-theme-layout-dark .CodeMirror span.cm-qualifier,
+    .mdui-theme-layout-dark .CodeMirror .cm-meta,
+    .mdui-theme-layout-dark .CodeMirror .cm-qualifier { color: #ffcb6b; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-builtin,
+    .mdui-theme-layout-dark .CodeMirror .cm-builtin { color: #ff80ab; } /* Replaces #30a dark violet with bright pink */
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-bracket,
+    .mdui-theme-layout-dark .CodeMirror .cm-bracket { color: #cfd8dc; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-tag,
+    .mdui-theme-layout-dark .CodeMirror .cm-tag { color: #f07178; } /* Replaces #170 dark green with coral */
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-attribute,
+    .mdui-theme-layout-dark .CodeMirror .cm-attribute { color: #ffcb6b; } /* Replaces #00c dark blue with amber */
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-hr,
+    .mdui-theme-layout-dark .CodeMirror .cm-hr { color: #757575; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-link,
+    .mdui-theme-layout-dark .CodeMirror .cm-link { color: #80d8ff; text-decoration: underline; } /* Replaces #00c dark blue */
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-url,
+    .mdui-theme-layout-dark .CodeMirror .cm-url { color: #b0bec5; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-quote,
+    .mdui-theme-layout-dark .CodeMirror .cm-quote { color: #aed581; font-style: italic; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-formatting-code,
+    .mdui-theme-layout-dark .CodeMirror span.cm-formatting-code-block,
+    .mdui-theme-layout-dark .CodeMirror .cm-formatting-code,
+    .mdui-theme-layout-dark .CodeMirror .cm-formatting-code-block { color: #ce93d8; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-strong,
+    .mdui-theme-layout-dark .CodeMirror .cm-strong { color: #ffffff; font-weight: bold; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-em,
+    .mdui-theme-layout-dark .CodeMirror .cm-em { color: #f5f5f5; font-style: italic; }
+    
+    .mdui-theme-layout-dark .CodeMirror span.cm-strikethrough,
+    .mdui-theme-layout-dark .CodeMirror .cm-strikethrough { text-decoration: line-through; color: #9e9e9e; }
 
 </style>
 
@@ -475,9 +687,6 @@ SOFTWARE.
           <label class="mdui-textfield-label">标识符</label>
           <input class="mdui-textfield-input" type="text" id="post-slug" />
         </div>
-        <!-- <button class="mdui-btn mdui-btn-icon mdui-ripple mdui-m-l-1 mdui-m-b-1" onclick="toggleDarkMode()" mdui-tooltip="{content: '切换深色模式'}">
-            <i class="mdui-icon material-icons">brightness_4</i>
-        </button> -->
       </div>
     </div>
     <div class="mdui-row">
@@ -641,52 +850,52 @@ SOFTWARE.
     </div>
 
 <div class="mdui-row mdui-m-t-2">
-        <div class="mdui-col-xs-12">
-            <button class="mdui-btn mdui-btn-raised mdui-color-green-600 mdui-ripple mdui-m-r-1" onclick="submitToGitHub()">
-                <i class="mdui-icon material-icons">cloud_upload</i> 发布到 GitHub
-            </button>
-            <button class="mdui-btn mdui-btn-raised mdui-color-theme-accent mdui-ripple" onclick="exportPost()">
-                <i class="mdui-icon material-icons">file_download</i> 导出 ZIP
-            </button>
-            <button class="mdui-btn mdui-btn-raised mdui-ripple" onclick="document.getElementById('zip-input').click()">
-                <i class="mdui-icon material-icons">file_upload</i> 导入 ZIP
-            </button>
-            <button class="mdui-btn mdui-btn-raised mdui-ripple" onclick="resetEditor()">
-                <i class="mdui-icon material-icons">refresh</i> 重置
-            </button>
-            <input type="file" id="zip-input" accept=".zip" style="display: none;" />
-            <input type="file" id="image-input" accept="image/*" multiple style="display: none;" />
-        </div>
+      <div class="mdui-col-xs-12">
+        <button class="mdui-btn mdui-btn-raised mdui-color-green-600 mdui-ripple mdui-m-r-1" onclick="submitToGitHub()">
+          <i class="mdui-icon material-icons">cloud_upload</i> 发布到 GitHub
+        </button>
+        <button class="mdui-btn mdui-btn-raised mdui-color-theme-accent mdui-ripple" onclick="exportPost()">
+          <i class="mdui-icon material-icons">file_download</i> 导出 ZIP
+        </button>
+        <button class="mdui-btn mdui-btn-raised mdui-ripple" onclick="document.getElementById('zip-input').click()">
+          <i class="mdui-icon material-icons">file_upload</i> 导入 ZIP
+        </button>
+        <button class="mdui-btn mdui-btn-raised mdui-ripple" onclick="resetEditor()">
+          <i class="mdui-icon material-icons">refresh</i> 重置
+        </button>
+        <input type="file" id="zip-input" accept=".zip" style="display: none;" />
+        <input type="file" id="image-input" accept="image/*" multiple style="display: none;" />
+      </div>
     </div>
   </div>
 
   <!-- Editor Area -->
-  <div class="mdui-card" id="editor-card" style="height: 70vh; display: flex; flex-direction: column; position: relative;">
+  <div class="mdui-card" id="editor-card" style="height: 70vh; display: flex; flex-direction: column; position: relative; overflow: hidden;">
     <div class="mdui-toolbar" style="flex-shrink: 0; overflow-x: auto; overflow-y: hidden; white-space: nowrap; border-bottom: 1px solid rgba(0,0,0,0.1);">
       <!-- History/General -->
       <button class="mdui-btn mdui-btn-icon" onclick="undo()" mdui-tooltip="{content: '撤销 (Ctrl+Z)'}"><i class="mdui-icon material-icons">undo</i></button>
       <button class="mdui-btn mdui-btn-icon" onclick="redo()" mdui-tooltip="{content: '重做 (Ctrl+Y)'}"><i class="mdui-icon material-icons">redo</i></button>
       <!-- Text Style -->
-      <button class="mdui-btn mdui-btn-icon" onclick="insertText('**', '**')" mdui-tooltip="{content: '粗体'}"><i class="mdui-icon material-icons">format_bold</i></button>
-      <button class="mdui-btn mdui-btn-icon" onclick="insertText('*', '*')" mdui-tooltip="{content: '斜体'}"><i class="mdui-icon material-icons">format_italic</i></button>
-      <button class="mdui-btn mdui-btn-icon" onclick="insertText('<u>', '</u>')" mdui-tooltip="{content: '下划线'}"><i class="mdui-icon material-icons">format_underlined</i></button>
-      <button class="mdui-btn mdui-btn-icon" onclick="insertText('~~', '~~')" mdui-tooltip="{content: '删除线'}"><i class="mdui-icon material-icons">format_strikethrough</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertText('**', '**')" mdui-tooltip="{content: '粗体 (Ctrl+B)'}"><i class="mdui-icon material-icons">format_bold</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertText('*', '*')" mdui-tooltip="{content: '斜体 (Ctrl+I)'}"><i class="mdui-icon material-icons">format_italic</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertText('<u>', '</u>')" mdui-tooltip="{content: '下划线 (Ctrl+U)'}"><i class="mdui-icon material-icons">format_underlined</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertText('~~', '~~')" mdui-tooltip="{content: '删除线 (Ctrl+Shift+X)'}"><i class="mdui-icon material-icons">format_strikethrough</i></button>
       <button class="mdui-btn mdui-btn-icon" id="font-size-btn" mdui-tooltip="{content: '字体大小'}"><i class="mdui-icon material-icons">format_size</i></button>
       <button class="mdui-btn mdui-btn-icon" id="text-color-btn" mdui-tooltip="{content: '文本颜色'}"><i class="mdui-icon material-icons">format_color_text</i></button>
-    <!-- Paragraph Style -->
-      <button class="mdui-btn mdui-btn-icon" onclick="insertText('# ', '')" mdui-tooltip="{content: '标题'}"><i class="mdui-icon material-icons">title</i></button>
+      <!-- Paragraph Style -->
+      <button class="mdui-btn mdui-btn-icon" onclick="insertHeading(1)" mdui-tooltip="{content: '标题 (Ctrl+Alt+1~6)'}"><i class="mdui-icon material-icons">title</i></button>
       <button class="mdui-btn mdui-btn-icon" onclick="setAlign('left')" mdui-tooltip="{content: '左对齐'}"><i class="mdui-icon material-icons">format_align_left</i></button>
       <button class="mdui-btn mdui-btn-icon" onclick="setAlign('center')" mdui-tooltip="{content: '居中对齐'}"><i class="mdui-icon material-icons">format_align_center</i></button>
       <button class="mdui-btn mdui-btn-icon" onclick="setAlign('right')" mdui-tooltip="{content: '右对齐'}"><i class="mdui-icon material-icons">format_align_right</i></button>
       <button class="mdui-btn mdui-btn-icon" onclick="clearFormatting()" mdui-tooltip="{content: '清除格式'}"><i class="mdui-icon material-icons">format_clear</i></button>
       <!-- Insert -->
       <button class="mdui-btn mdui-btn-icon" onclick="insertList()" mdui-tooltip="{content: '列表'}"><i class="mdui-icon material-icons">format_list_bulleted</i></button>
-      <button class="mdui-btn mdui-btn-icon" onclick="insertLink()" mdui-tooltip="{content: '链接'}"><i class="mdui-icon material-icons">link</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertLink()" mdui-tooltip="{content: '链接 (Ctrl+K)'}"><i class="mdui-icon material-icons">link</i></button>
       <button class="mdui-btn mdui-btn-icon" onclick="document.getElementById('image-input').click()" mdui-tooltip="{content: '插入图片'}"><i class="mdui-icon material-icons">image</i></button>
       <button class="mdui-btn mdui-btn-icon" onclick="insertTable()" mdui-tooltip="{content: '表格'}"><i class="mdui-icon material-icons">grid_on</i></button>
-      <button class="mdui-btn mdui-btn-icon" onclick="insertText('```\n', '\n```')" mdui-tooltip="{content: '代码块'}"><i class="mdui-icon material-icons">code</i></button>
-      <button class="mdui-btn mdui-btn-icon" onclick="insertDetails()" mdui-tooltip="{content: '折叠块'}"><i class="mdui-icon material-icons">unfold_more</i></button>
-      <button class="mdui-btn mdui-btn-icon" onclick="insertText('\n<\!-- more -->\n', '')" mdui-tooltip="{content: '插入摘要分隔符'}"><i class="mdui-icon material-icons">more_horiz</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertText('```\n', '\n```')" mdui-tooltip="{content: '代码块 (Ctrl+Shift+K)'}"><i class="mdui-icon material-icons">code</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertDetails()" mdui-tooltip="{content: '折叠块 (Ctrl+Shift+D)'}"><i class="mdui-icon material-icons">unfold_more</i></button>
+      <button class="mdui-btn mdui-btn-icon" onclick="insertText('\n<!-- more -->\n', '')" mdui-tooltip="{content: '插入摘要分隔符'}"><i class="mdui-icon material-icons">more_horiz</i></button>
       <div class="mdui-toolbar-spacer"></div>
       <!-- View -->
       <button class="mdui-btn mdui-btn-icon" onclick="toggleFullscreen()" mdui-tooltip="{content: '全屏模式'}"><i class="mdui-icon material-icons" id="fullscreen-icon">fullscreen</i></button>
@@ -697,15 +906,15 @@ SOFTWARE.
         <li class="mdui-menu-item"><a style="font-size:14px" href="javascript:;" onclick="setFontSize('14px')">14px (正常)</a></li>
         <li class="mdui-menu-item"><a style="font-size:16px" href="javascript:;" onclick="setFontSize('16px')">16px (中)</a></li>
         <li class="mdui-menu-item"><a style="font-size:20px" href="javascript:;" onclick="setFontSize('20px')">20px (大)</a></li>
-            <li class="mdui-menu-item mdui-p-a-2" style=" max-width: 240px;">
-                <div class="mdui-typo-caption mdui-text-color-grey-600 mdui-text-center">自定义大小</div>
-                <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-                    <label class="mdui-slider mdui-slider-discrete" style="width: 90%; margin: 0 auto;">
-                        <input type="range" step="1" min="10" max="60" value="16" style="width: 100%;" oninput="document.getElementById('custom-font-size-val').innerText = this.value + 'px'" onchange="setFontSize(this.value + 'px')"/>
-                    </label>
-                    <div class="mdui-text-center mdui-text-color-grey-600" id="custom-font-size-val" style="width: 100%;">16px</div>
-                </div>
-            </li>
+        <li class="mdui-menu-item mdui-p-a-2" style="max-width: 240px;">
+            <div class="mdui-typo-caption mdui-text-color-grey-600 mdui-text-center">自定义大小</div>
+            <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                <label class="mdui-slider mdui-slider-discrete" style="width: 90%; margin: 0 auto;">
+                    <input type="range" step="1" min="10" max="60" value="16" style="width: 100%;" oninput="document.getElementById('custom-font-size-val').innerText = this.value + 'px'" onchange="setFontSize(this.value + 'px')"/>
+                </label>
+                <div class="mdui-text-center mdui-text-color-grey-600" id="custom-font-size-val" style="width: 100%;">16px</div>
+            </div>
+        </li>
       </ul>
       <ul class="mdui-menu editor-tool-menu" id="text-color-menu">
         <li class="mdui-menu-item"><a href="javascript:;" onclick="setColor('#F44336')" class="mdui-text-color-red">● Red</a></li>
@@ -735,11 +944,11 @@ SOFTWARE.
       </ul>
     </div>
     
-<div class="mdui-row mdui-m-a-0" style="flex: 1; overflow: hidden;">
-      <div class="mdui-col-xs-12 mdui-p-a-0" id="editor-col" style="height: 100%;">
-        <textarea id="editor-content" class="mdui-p-a-2" style="width: 100%; height: 100%; border: none; resize: none; outline: none; font-family: monospace; font-size: 14px; line-height: 1.5; overflow-y: auto;" placeholder="撰写你的想法..."></textarea>
+<div class="editor-workspace" style="flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; display: flex;">
+      <div id="editor-col" style="flex: 1 1 100%; width: 100%; height: 100%; overflow: hidden; position: relative;">
+        <div id="editor-container"></div>
       </div>
-      <div class="mdui-col-xs-12 mdui-p-a-2" id="preview-content" style="height: 100%; overflow-y: auto; display: none;">
+      <div class="mdui-p-a-2 markdown-body" id="preview-content" style="flex: 1 1 100%; width: 100%; height: 100%; overflow-y: auto; display: none; box-sizing: border-box;">
         <!-- Preview will be rendered here -->
       </div>
     </div>
@@ -754,96 +963,156 @@ SOFTWARE.
 <script src="https://gcore.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
 <script src="https://unpkg.com/idb-keyval@6.2.1/dist/umd.js"></script>
 
+<!-- CodeMirror 5 Bundle (Core, Modes & Addons) -->
+<script src="/lib/codemirror/codemirror.bundle.js"></script>
+
 <script>
 // --- State & Config ---
+let cmEditor = null;
 let imageAssets = {}; // In-memory cache of images: { filename: Blob }
 let previewObjectUrls = [];
+let _cachedMaterialThumbnail = null; // Cache for deterministic material image
 const DB_KEY_CONTENT = 'blog_editor_content';
 const DB_KEY_IMAGES = 'blog_editor_images';
 const DEFAULT_POST_AUTHOR = 'Steve ZMT';
 const SITE_ORIGIN = window.location.origin;
 
-// --- History Management ---
-let historyStack = [];
-let redoStack = [];
-const MAX_HISTORY = 50;
-
-// --- Auto-save & History Timer ---
+// --- Auto-save Timer ---
 let autoSaveTimer;
 function triggerAutoSave() {
     const status = document.getElementById('save-status');
-    status.innerHTML = '<span class="mdui-text-color-grey-500" style="display: flex; align-items: center;"> 正在保存... </span>';
-    clearTimeout(autoSaveTimer);
-    autoSaveTimer = setTimeout(saveState, 2000);
-}
-
-let historyDebounceTimer;
-function triggerHistorySave() {
-    clearTimeout(historyDebounceTimer);
-    historyDebounceTimer = setTimeout(recordHistory, 1000);
-}
-
-function recordHistory() {
-    const editor = document.getElementById('editor-content');
-    const content = editor.value;
-    
-    // Avoid duplicates (only check content)
-    if (historyStack.length > 0) {
-        const last = historyStack[historyStack.length - 1];
-        if (last.content === content) return;
+    if (status) {
+        status.innerHTML = '<span class="mdui-text-color-grey-500" style="display: flex; align-items: center;"> 正在保存... </span>';
     }
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(saveState, 1500);
+}
 
-    historyStack.push({
-        content: content,
-        selectionStart: editor.selectionStart,
-        selectionEnd: editor.selectionEnd
-    });
-    
-    if (historyStack.length > MAX_HISTORY) historyStack.shift();
-    redoStack = []; // Clear redo on new action
+function getEditorContent() {
+    return cmEditor ? cmEditor.getValue() : '';
+}
+
+function setEditorContent(val) {
+    if (cmEditor) {
+        cmEditor.setValue(val || '');
+        cmEditor.clearHistory();
+    }
+}
+
+function getEditorSelectionText() {
+    return cmEditor ? cmEditor.getSelection() : '';
 }
 
 function undo() {
-    if (historyStack.length === 0) return;
-    
-    const editor = document.getElementById('editor-content');
-    // Save current state to redo
-    redoStack.push({
-        content: editor.value,
-        selectionStart: editor.selectionStart,
-        selectionEnd: editor.selectionEnd
-    });
-    
-    const prev = historyStack.pop();
-    editor.value = prev.content;
-    editor.selectionStart = prev.selectionStart;
-    editor.selectionEnd = prev.selectionEnd;
-    updatePreview();
-    triggerAutoSave(); // Save after undo
+    if (cmEditor) {
+        cmEditor.undo();
+        cmEditor.focus();
+    }
 }
 
 function redo() {
-    if (redoStack.length === 0) return;
-    
-    const editor = document.getElementById('editor-content');
-    // Save current to history
-    historyStack.push({
-        content: editor.value,
-        selectionStart: editor.selectionStart,
-        selectionEnd: editor.selectionEnd
-    });
-    
-    const next = redoStack.pop();
-    editor.value = next.content;
-    editor.selectionStart = next.selectionStart;
-    editor.selectionEnd = next.selectionEnd;
-    updatePreview();
-    triggerAutoSave(); // Save after redo
+    if (cmEditor) {
+        cmEditor.redo();
+        cmEditor.focus();
+    }
 }
 
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', async () => {
-    // Initialize Menus
+    // Initialize CodeMirror 5
+    const editorMount = document.getElementById('editor-container');
+    cmEditor = CodeMirror(editorMount, {
+        value: '',
+        mode: { name: 'gfm', gitHubSpice: false, highlightFormatting: true },
+        lineNumbers: true,
+        lineWrapping: true,
+        styleActiveLine: true,
+        autoCloseBrackets: true,
+        foldGutter: true,
+        gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
+        extraKeys: {
+            "Ctrl-B": () => insertText('**', '**'),
+            "Cmd-B": () => insertText('**', '**'),
+            "Ctrl-I": () => insertText('*', '*'),
+            "Cmd-I": () => insertText('*', '*'),
+            "Ctrl-U": () => insertText('<u>', '</u>'),
+            "Cmd-U": () => insertText('<u>', '</u>'),
+            "Ctrl-Shift-X": () => insertText('~~', '~~'),
+            "Cmd-Shift-X": () => insertText('~~', '~~'),
+            "Alt-Shift-5": () => insertText('~~', '~~'),
+            "Ctrl-K": () => insertLink(),
+            "Cmd-K": () => insertLink(),
+            "Ctrl-Shift-K": () => insertText('```\n', '\n```'),
+            "Cmd-Shift-K": () => insertText('```\n', '\n```'),
+            "Ctrl-Shift-C": () => insertText('```\n', '\n```'),
+            "Cmd-Shift-C": () => insertText('```\n', '\n```'),
+            "Ctrl-Shift-D": () => insertDetails(),
+            "Cmd-Shift-D": () => insertDetails(),
+            "Ctrl-S": () => { saveState(); mdui.snackbar({message: '已保存至本地缓存', position: 'bottom'}); },
+            "Cmd-S": () => { saveState(); mdui.snackbar({message: '已保存至本地缓存', position: 'bottom'}); },
+            "Enter": "newlineAndIndentContinueMarkdownList",
+            "Tab": (cm) => {
+                if (cm.somethingSelected()) {
+                    cm.indentSelection('add');
+                } else {
+                    cm.replaceSelection('    ', 'end');
+                }
+            },
+            "Shift-Tab": (cm) => {
+                cm.indentSelection('subtract');
+            },
+            "Ctrl-Alt-1": () => insertHeading(1),
+            "Ctrl-Alt-2": () => insertHeading(2),
+            "Ctrl-Alt-3": () => insertHeading(3),
+            "Ctrl-Alt-4": () => insertHeading(4),
+            "Ctrl-Alt-5": () => insertHeading(5),
+            "Ctrl-Alt-6": () => insertHeading(6)
+        }
+    });
+
+    // Listen to changes in CodeMirror
+    cmEditor.on('change', () => {
+        updatePreview();
+        triggerAutoSave();
+    });
+
+    // Handle Drag & Drop inside CodeMirror
+    cmEditor.on('dragover', (cm, e) => {
+        e.preventDefault();
+        editorMount.classList.add('editor-drag-active');
+    });
+    cmEditor.on('dragleave', (cm, e) => {
+        e.preventDefault();
+        editorMount.classList.remove('editor-drag-active');
+    });
+    cmEditor.on('drop', (cm, e) => {
+        editorMount.classList.remove('editor-drag-active');
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length) {
+            e.preventDefault();
+            processImageFiles(files);
+        }
+    });
+
+    // Handle Image Paste inside CodeMirror
+    cmEditor.on('paste', (cm, e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (items) {
+            const imageFiles = [];
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type && items[i].type.startsWith('image/')) {
+                    const file = items[i].getAsFile();
+                    if (file) imageFiles.push(file);
+                }
+            }
+            if (imageFiles.length > 0) {
+                e.preventDefault();
+                processImageFiles(imageFiles);
+            }
+        }
+    });
+
+    // Initialize Floating Menus
     const toolbarMenus = [
         initFloatingMenu('#font-size-btn', '#font-size-menu', { align: 'auto' }),
         initFloatingMenu('#text-color-btn', '#text-color-menu', { align: 'auto' })
@@ -852,7 +1121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (editorToolbar) {
         editorToolbar.addEventListener('scroll', () => {
             toolbarMenus.forEach(menu => {
-                if (menu.isOpen()) menu.readjust();
+                if (menu && menu.isOpen()) menu.readjust();
             });
         }, { passive: true });
     }
@@ -860,7 +1129,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Configure Marked Renderer for Image Preview
     const renderer = {
         image(href, title, text) {
-            // Compatible with Marked v12+ where arguments are passed as an object
             if (typeof href === 'object' && href !== null) {
                 const token = href;
                 href = token.href;
@@ -877,7 +1145,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                     return `<${'img'} src="${escapeAttribute(url)}" alt="${escapeAttribute(text)}" title="${escapeAttribute(title || '')}" style="max-width: 100%;" />`;
                 }
             }
-            // Fallback
             return `<${'img'} src="${escapeAttribute(href)}" alt="${escapeAttribute(text)}"${title ? ` title="${escapeAttribute(title)}"` : ''} style="max-width: 100%;">`;
         }
     };
@@ -887,88 +1154,51 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (typeof idbKeyval === 'undefined') {
         console.error('idbKeyval library not loaded!');
         mdui.snackbar({message: '自动保存功能不可用 (库加载失败)'});
-        return;
-    }
+    } else {
+        // Load saved state
+        try {
+            const savedContent = await idbKeyval.get(DB_KEY_CONTENT);
+            if (savedContent) {
+                document.getElementById('post-title').value = savedContent.title || '';
+                document.getElementById('post-slug').value = savedContent.slug || '';
+                document.getElementById('post-tags').value = savedContent.tags || '';
+                document.getElementById('post-categories').value = savedContent.categories || '';
+                setEditorContent(savedContent.content || '');
+                
+                // Load advanced settings
+                document.getElementById('post-donate').checked = savedContent.donate !== false;
+                document.getElementById('post-toc').checked = savedContent.toc !== false;
+                document.getElementById('post-comments').checked = savedContent.comments !== false;
+                document.getElementById('post-top').checked = savedContent.top === true;
+                if(savedContent.date) document.getElementById('post-date').value = savedContent.date;
+                
+                if(savedContent.author) document.getElementById('post-author').value = savedContent.author;
+                if(savedContent.thumbnail) document.getElementById('post-thumbnail').value = savedContent.thumbnail;
+                if(savedContent.excerpt) document.getElementById('post-excerpt').value = savedContent.excerpt;
+                applyLicenseFrontMatterValue(savedContent.license || '');
+                if(savedContent.lang) document.getElementById('post-lang').value = savedContent.lang;
+                if(savedContent.wechat_sync !== undefined) document.getElementById('post-wechat_sync').checked = savedContent.wechat_sync;
+                
+                document.getElementById('post-count').checked = savedContent.count !== false;
+                document.getElementById('post-share_menu').checked = savedContent.share_menu !== false;
+                document.getElementById('post-qrcode').checked = savedContent.qrcode !== false;
+                document.getElementById('post-thislink').checked = savedContent.thislink !== false;
 
-    // Load saved state
-    try {
-        const savedContent = await idbKeyval.get(DB_KEY_CONTENT);
-        if (savedContent) {
-            document.getElementById('post-title').value = savedContent.title || '';
-            document.getElementById('post-slug').value = savedContent.slug || '';
-            document.getElementById('post-tags').value = savedContent.tags || '';
-            document.getElementById('post-categories').value = savedContent.categories || '';
-            document.getElementById('editor-content').value = savedContent.content || '';
-            
-            // Load advanced settings
-            document.getElementById('post-donate').checked = savedContent.donate !== false;
-            document.getElementById('post-toc').checked = savedContent.toc !== false;
-            document.getElementById('post-comments').checked = savedContent.comments !== false;
-            document.getElementById('post-top').checked = savedContent.top === true;
-            if(savedContent.date) document.getElementById('post-date').value = savedContent.date;
-            
-            if(savedContent.author) document.getElementById('post-author').value = savedContent.author;
-            if(savedContent.thumbnail) document.getElementById('post-thumbnail').value = savedContent.thumbnail;
-            if(savedContent.excerpt) document.getElementById('post-excerpt').value = savedContent.excerpt;
-            applyLicenseFrontMatterValue(savedContent.license || '');
-            if(savedContent.lang) document.getElementById('post-lang').value = savedContent.lang;
-            if(savedContent.wechat_sync !== undefined) document.getElementById('post-wechat_sync').checked = savedContent.wechat_sync;
-            
-            document.getElementById('post-count').checked = savedContent.count !== false;
-            document.getElementById('post-share_menu').checked = savedContent.share_menu !== false;
-            document.getElementById('post-qrcode').checked = savedContent.qrcode !== false;
-            document.getElementById('post-thislink').checked = savedContent.thislink !== false;
-
-            mdui.updateTextFields();
-        } else {
-            // Initialize new UUID if empty
-            if(!document.getElementById('post-slug').value) {
-                 // Maybe don't auto-fill slug yet, wait for title?
+                mdui.updateTextFields();
             }
+            
+            const savedImages = await idbKeyval.get(DB_KEY_IMAGES);
+            if (savedImages) {
+                imageAssets = savedImages;
+            }
+            updateLicenseVisibility();
+            updatePreviewAll();
+        } catch (e) {
+            console.error("Failed to load saved state", e);
+            updateLicenseVisibility();
+            updatePreviewAll();
         }
-        
-        const savedImages = await idbKeyval.get(DB_KEY_IMAGES);
-        if (savedImages) {
-            imageAssets = savedImages;
-        }
-        updateLicenseVisibility();
-        updatePreviewAll();
-    } catch (e) {
-        console.error("Failed to load saved state", e);
-        updateLicenseVisibility();
-        updatePreviewAll();
     }
-
-    // Initialize History
-    recordHistory();
-
-    // Event Listeners
-    const editor = document.getElementById('editor-content');
-    editor.addEventListener('input', () => {
-        updatePreview();
-        triggerAutoSave();
-        triggerHistorySave();
-    });
-
-    // History Shortcuts & Typing
-    editor.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-            e.preventDefault();
-            saveState();
-            mdui.snackbar({message: '已保存至本地缓存', position: 'bottom'});
-        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-            e.preventDefault();
-            if (e.shiftKey) redo();
-            else undo();
-        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
-            e.preventDefault();
-            redo();
-        } else if (e.key === 'Enter') {
-            if (!handleMarkdownEnter(e)) recordHistory();
-        } else if (e.key === ' ') {
-            recordHistory();
-        }
-    });
 
     // Attach auto-save to all other inputs
     document.querySelectorAll('.mdui-textfield-input, input[type="checkbox"], select').forEach(input => {
@@ -976,10 +1206,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         input.addEventListener('change', triggerAutoSave);
     });
 
-    document.getElementById('post-license-enabled').addEventListener('change', () => {
-        updateLicenseVisibility();
-        triggerAutoSave();
-    });
+    const licenseSwitch = document.getElementById('post-license-enabled');
+    if (licenseSwitch) {
+        licenseSwitch.addEventListener('change', () => {
+            updateLicenseVisibility();
+            triggerAutoSave();
+        });
+    }
 
     ['post-title', 'post-slug', 'post-date', 'post-author', 'post-thumbnail', 'post-count', 'post-qrcode', 'post-share_menu'].forEach(id => {
         const input = document.getElementById(id);
@@ -988,20 +1221,88 @@ document.addEventListener('DOMContentLoaded', async () => {
         input.addEventListener('change', updateHeaderPreview);
     });
     
-    // const editor = document.getElementById('editor-content'); // Already defined above
-    editor.addEventListener('dragover', (e) => { e.preventDefault(); e.stopPropagation(); editor.classList.add('editor-drag-active'); });
-    editor.addEventListener('dragleave', (e) => { e.preventDefault(); e.stopPropagation(); editor.classList.remove('editor-drag-active'); });
-    editor.addEventListener('drop', handleDrop);
-    
-    // Image Input Listener
-    document.getElementById('image-input').addEventListener('change', handleImageSelect);
-    // Thumbnail Input Listener
-    document.getElementById('thumbnail-input').addEventListener('change', handleThumbnailSelect);
-    // Zip Input Listener
-    document.getElementById('zip-input').addEventListener('change', handleZipImport);
+    // File inputs
+    const imgInput = document.getElementById('image-input');
+    if (imgInput) imgInput.addEventListener('change', handleImageSelect);
+    const thumbInput = document.getElementById('thumbnail-input');
+    if (thumbInput) thumbInput.addEventListener('change', handleThumbnailSelect);
+    const zipInput = document.getElementById('zip-input');
+    if (zipInput) zipInput.addEventListener('change', handleZipImport);
     
     // Fetch Tags and Categories
     initTaxonomyMenus();
+
+    // --- Gutter line-number click/drag selection (VS Code / Word style) ---
+    // Clicking a line number selects the whole line.
+    // Click-and-drag (or Shift+click) extends the selection across multiple lines.
+    (function initGutterLineSelect(cm) {
+        let dragAnchorLine = null; // the line where the drag started
+
+        // Select a range of whole lines [fromLine, toLine] (inclusive)
+        function selectLines(fromLine, toLine) {
+            const doc = cm.getDoc();
+            const lastLine = Math.max(fromLine, toLine);
+            const firstLine = Math.min(fromLine, toLine);
+            const endCh = doc.getLine(lastLine) !== undefined ? doc.getLine(lastLine).length : 0;
+            // If drag went upward, anchor is bottom of lastLine, head is start of firstLine
+            if (fromLine <= toLine) {
+                doc.setSelection(
+                    { line: firstLine, ch: 0 },
+                    { line: lastLine, ch: endCh }
+                );
+            } else {
+                doc.setSelection(
+                    { line: lastLine, ch: endCh },
+                    { line: firstLine, ch: 0 }
+                );
+            }
+        }
+
+        cm.on('gutterClick', function(cm, lineNum, gutterId, event) {
+            // Only handle clicks on line-number gutter
+            if (gutterId !== 'CodeMirror-linenumbers') return;
+            event.preventDefault();
+
+            if (event.shiftKey && cm.getDoc().somethingSelected()) {
+                // Shift+click: extend selection from current anchor to this line
+                const anchor = cm.getDoc().getCursor('anchor');
+                const anchorLine = anchor.line;
+                selectLines(anchorLine, lineNum);
+                dragAnchorLine = anchorLine;
+            } else {
+                // Normal click: select single line, set drag anchor
+                dragAnchorLine = lineNum;
+                selectLines(lineNum, lineNum);
+            }
+            cm.focus();
+
+            // Capture mousemove on the window to extend selection while dragging
+            function onMouseMove(e) {
+                if (dragAnchorLine === null) return;
+                try {
+                    const rawLine = cm.lineAtHeight(e.clientY, 'window');
+                    const targetLine = Math.max(0, Math.min(rawLine, cm.getDoc().lastLine()));
+                    selectLines(dragAnchorLine, targetLine);
+                } catch (err) {
+                    // Fallback if coordinate is outside
+                }
+            }
+
+            function onMouseUp() {
+                dragAnchorLine = null;
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            }
+
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        });
+    })(cmEditor);
+
+    // Initial resize refresh
+    setTimeout(() => {
+        if (cmEditor) cmEditor.refresh();
+    }, 100);
 });
 
 // --- UI Helpers ---
@@ -1016,12 +1317,6 @@ function escapeHtml(value) {
 
 function escapeAttribute(value) {
     return escapeHtml(value);
-}
-
-function getEditorSelectionText() {
-    const textarea = document.getElementById('editor-content');
-    if (!textarea) return '';
-    return textarea.value.substring(textarea.selectionStart, textarea.selectionEnd);
 }
 
 function getBlobDimensions(blob) {
@@ -1068,11 +1363,36 @@ function rewritePreviewImageSources(html) {
     return root.innerHTML;
 }
 
+let _lastHeaderHtml = '';
+let _lastHeaderThumbnail = '';
 function updateHeaderPreview() {
     const headerPreview = document.getElementById('editor-article-preview');
     if (!headerPreview) return;
 
-    headerPreview.innerHTML = buildArticleHeaderHtml();
+    const newThumbnail = getPreviewThumbnail();
+
+    if (_lastHeaderThumbnail && newThumbnail === _lastHeaderThumbnail) {
+        const img = headerPreview.querySelector('header.mdui-card-media > img');
+        const titleEl = headerPreview.querySelector('.mdui-card-primary-title h1');
+        const subtitleEl = headerPreview.querySelector('.mdui-card-primary-subtitle');
+        if (img && titleEl && subtitleEl) {
+            const title = document.getElementById('post-title').value.trim() || 'Untitled';
+            const author = document.getElementById('post-author').value.trim() || DEFAULT_POST_AUTHOR;
+            const previewDate = getPreviewDate();
+            const showCount = document.getElementById('post-count').checked;
+            img.alt = escapeAttribute(title);
+            titleEl.textContent = title;
+            subtitleEl.innerHTML = `<i class="mdui-icon material-icons" translate="no">today</i> ${escapeHtml(previewDate)} / <i class="mdui-icon material-icons" translate="no">person</i> ${escapeHtml(author)}${showCount ? '&nbsp;&nbsp;<span style="display: inline;"><i class="mdui-icon material-icons" translate="no">remove_red_eye</i> 114</span>' : ''}`;
+            return;
+        }
+    }
+
+    const html = buildArticleHeaderHtml();
+    if (html === _lastHeaderHtml && newThumbnail === _lastHeaderThumbnail) return;
+    _lastHeaderHtml = html;
+    _lastHeaderThumbnail = newThumbnail;
+
+    headerPreview.innerHTML = html;
     mdui.mutation();
 }
 
@@ -1164,9 +1484,22 @@ function initFloatingMenu(anchorSelector, menuSelector, options = {}) {
 
     const proxy = document.createElement('span');
     proxy.setAttribute('aria-hidden', 'true');
-    proxy.style.cssText = 'position: fixed; width: 0; height: 0; left: 0; top: 0; pointer-events: none;';
-    document.body.appendChild(proxy);
-    document.body.appendChild(menu);
+    proxy.style.cssText = 'position: fixed; width: 0; height: 0; left: 0; top: 0; pointer-events: none; z-index: 2100;';
+
+    const editorCard = document.getElementById('editor-card');
+
+    const updateContainer = () => {
+        const isFullscreen = document.fullscreenElement === editorCard || 
+                             document.webkitFullscreenElement === editorCard || 
+                             document.mozFullScreenElement === editorCard || 
+                             document.msFullscreenElement === editorCard;
+        const targetParent = (isFullscreen && editorCard) ? editorCard : document.body;
+        if (proxy.parentNode !== targetParent) targetParent.appendChild(proxy);
+        if (menu.parentNode !== targetParent) targetParent.appendChild(menu);
+        menu.style.zIndex = '2200';
+    };
+
+    updateContainer();
 
     const instance = new mdui.Menu(proxy, menu, Object.assign({
         covered: false,
@@ -1177,6 +1510,7 @@ function initFloatingMenu(anchorSelector, menuSelector, options = {}) {
     }, options));
 
     const syncProxy = () => {
+        updateContainer();
         const rect = anchor.getBoundingClientRect();
         proxy.style.left = `${rect.left}px`;
         proxy.style.top = `${rect.top}px`;
@@ -1201,14 +1535,23 @@ function initFloatingMenu(anchorSelector, menuSelector, options = {}) {
         if (instance.isOpen()) instance.readjust();
     }, { passive: true });
 
+    document.addEventListener('fullscreenchange', () => {
+        updateContainer();
+        if (instance.isOpen()) instance.readjust();
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+        updateContainer();
+        if (instance.isOpen()) instance.readjust();
+    });
+
     return instance;
 }
 
 async function insertLink() {
     try {
         const text = await navigator.clipboard.readText();
-        if (text && /^https?:\/\//i.test(text)) {
-            insertText('[', `](${text})`);
+        if (text && /^https?:\/\//i.test(text.trim())) {
+            insertText('[', `](${text.trim()})`);
             return;
         }
     } catch (e) {
@@ -1221,7 +1564,9 @@ async function insertDetails() {
     let clipboardText = "展开";
     try {
         const text = await navigator.clipboard.readText();
-        if (text) clipboardText = text;
+        if (text && text.length < 50 && !text.includes('\n')) {
+            clipboardText = text.trim();
+        }
     } catch (e) {
         console.warn("Clipboard access denied or failed", e);
     }
@@ -1232,8 +1577,78 @@ function insertList() {
     insertText('- ', '');
 }
 
-// --- Core Functions ---
+// --- Text Operations for CodeMirror ---
+function insertText(before, after = '') {
+    if (!cmEditor) return;
+    const selection = cmEditor.getSelection();
+    if (selection) {
+        cmEditor.replaceSelection(before + selection + after);
+    } else {
+        const cursor = cmEditor.getCursor();
+        cmEditor.replaceRange(before + after, cursor);
+        cmEditor.setCursor({ line: cursor.line, ch: cursor.ch + before.length });
+    }
+    cmEditor.focus();
+}
 
+function insertHeading(level) {
+    if (!cmEditor) return;
+    const cursor = cmEditor.getCursor();
+    const line = cmEditor.getLine(cursor.line);
+    const cleaned = line.replace(/^#{1,6}\s*/, '');
+    const prefix = '#'.repeat(Math.max(1, Math.min(6, level))) + ' ';
+    cmEditor.replaceRange(prefix + cleaned, { line: cursor.line, ch: 0 }, { line: cursor.line, ch: line.length });
+    cmEditor.focus();
+}
+
+function setFontSize(size) {
+    insertText(`<span style="font-size: ${size};">`, '</span>');
+}
+
+function setColor(color) {
+    insertText(`<span style="color: ${color};">`, '</span>');
+}
+
+function setAlign(align) {
+    insertText(`\n<div style="text-align: ${align};">\n`, '\n</div>\n');
+}
+
+function clearFormatting() {
+    if (!cmEditor) return;
+    const selection = cmEditor.getSelection();
+    if (!selection) return;
+    const cleaned = selection
+        .replace(/<\/?(span|div)[^>]*>/gi, '')
+        .replace(/(\*\*|__)(.*?)\1/g, '$2')
+        .replace(/(\*|_)(.*?)\1/g, '$2')
+        .replace(/~~(.*?)~~/g, '$1')
+        .replace(/`{1,3}(.*?)`{1,3}/g, '$1');
+    cmEditor.replaceSelection(cleaned);
+    cmEditor.focus();
+}
+
+function togglePreview() {
+    const editorCol = document.getElementById('editor-col');
+    const previewCol = document.getElementById('preview-content');
+    if (!editorCol || !previewCol) return;
+    
+    if (previewCol.style.display === 'none') {
+        // Show Preview, Hide Editor
+        updatePreview();
+        editorCol.style.display = 'none';
+        previewCol.style.display = 'block';
+    } else {
+        // Show Editor, Hide Preview
+        editorCol.style.display = 'block';
+        previewCol.style.display = 'none';
+        if (cmEditor) {
+            cmEditor.refresh();
+            cmEditor.focus();
+        }
+    }
+}
+
+// --- Core Article Functions ---
 function generateUUID() {
     function s4() { return Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1); }
     return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
@@ -1277,12 +1692,18 @@ function getPreviewDate() {
 
 function getPreviewThumbnail() {
     const thumbnail = document.getElementById('post-thumbnail').value.trim();
-    if (thumbnail) return getPreviewImageSrc(thumbnail);
+    if (thumbnail) {
+        _cachedMaterialThumbnail = null;
+        return getPreviewImageSrc(thumbnail);
+    }
+
+    if (_cachedMaterialThumbnail) return _cachedMaterialThumbnail;
 
     const seed = document.getElementById('post-slug').value
         || document.getElementById('post-title').value
         || 'editor-preview';
-    return deterministicMaterial(seed);
+    _cachedMaterialThumbnail = deterministicMaterial(seed);
+    return _cachedMaterialThumbnail;
 }
 
 function getPreviewSlug() {
@@ -1294,7 +1715,7 @@ function getPreviewPermalink() {
 }
 
 function buildQrCodeUrl(value) {
-    return `//api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(value)}`;
+    return `${encodeURIComponent(value)}`;
 }
 
 function buildPreviewShareMenu(title, permalink, thumbnail) {
@@ -1348,10 +1769,10 @@ function buildArticleHeaderHtml() {
                         <h1 style="margin: 0; font-size: inherit; font-weight: inherit;">${escapeHtml(title)}</h1>
                     </div>
                     <div class="mdui-card-primary-subtitle">
-                        <i class="iconfont" translate="no">&#xe697;</i> ${escapeHtml(previewDate)}
+                        <i class="mdui-icon material-icons" translate="no">today</i> ${escapeHtml(previewDate)}
                         /
-                        <i class="iconfont" translate="no">&#xe601;</i> ${escapeHtml(author)}
-                        ${showCount ? `&nbsp;&nbsp;<span style="display: inline;"><i class="iconfont" translate="no">&#xe7fd;</i> 0</span>` : ''}
+                        <i class="mdui-icon material-icons" translate="no">person</i> ${escapeHtml(author)}
+                        ${showCount ? `&nbsp;&nbsp;<span style="display: inline;"><i class="mdui-icon material-icons" translate="no">remove_red_eye</i> 114</span>` : ''}
                     </div>
                 </div>
             </div>
@@ -1362,7 +1783,7 @@ function buildArticleHeaderHtml() {
                     </button>
                     <ul class="mdui-menu" id="editor-preview-qrcode">
                         <li class="mdui-menu-item" disabled>
-                            <img src="/images/loading.svg" data-original="${escapeAttribute(buildQrCodeUrl(permalink))}" alt="QR Code">
+                            Here will be a QR code when the post upload.
                         </li>
                     </ul>
                 ` : ''}
@@ -1436,11 +1857,13 @@ function applyLicenseFrontMatterValue(value) {
 
 function updatePreview() {
     releasePreviewObjectUrls();
-    const text = document.getElementById('editor-content').value;
+    const text = getEditorContent();
     const html = rewritePreviewImageSources(marked.parse(text));
     const previewBody = document.getElementById('preview-content');
-    previewBody.innerHTML = buildPreviewBodyHtml(html);
-    mdui.mutation();
+    if (previewBody) {
+        previewBody.innerHTML = buildPreviewBodyHtml(html);
+        mdui.mutation();
+    }
 }
 
 function updatePreviewAll() {
@@ -1449,12 +1872,14 @@ function updatePreviewAll() {
 }
 
 async function saveState() {
+    if (typeof idbKeyval === 'undefined') return;
+
     const state = {
         title: document.getElementById('post-title').value,
         slug: document.getElementById('post-slug').value,
         tags: document.getElementById('post-tags').value,
         categories: document.getElementById('post-categories').value,
-        content: document.getElementById('editor-content').value,
+        content: getEditorContent(),
         donate: document.getElementById('post-donate').checked,
         toc: document.getElementById('post-toc').checked,
         comments: document.getElementById('post-comments').checked,
@@ -1477,154 +1902,38 @@ async function saveState() {
         await idbKeyval.set(DB_KEY_CONTENT, state);
         await idbKeyval.set(DB_KEY_IMAGES, imageAssets);
         const status = document.getElementById('save-status');
-        const timeStr = new Date().toLocaleTimeString();
-        status.innerHTML = '<span class="mdui-text-color-green-500" style="display: flex; align-items: center; font-weight: bold;"><i class="mdui-icon material-icons" style="font-size: 18px; margin-right: 4px;">done_all</i> 已保存 ' + timeStr + '</span>';
-        
-        setTimeout(() => {
-            status.innerHTML = '<span class="mdui-text-color-grey-500" style="display: flex; align-items: center;"><i class="mdui-icon material-icons" style="font-size: 18px; margin-right: 4px;">done</i> 上次保存 ' + timeStr + '</span>';
-        }, 3000);
+        if (status) {
+            const timeStr = new Date().toLocaleTimeString();
+            status.innerHTML = '<span class="mdui-text-color-green-500" style="display: flex; align-items: center; font-weight: bold;"><i class="mdui-icon material-icons" style="font-size: 18px; margin-right: 4px;">done_all</i> 已保存 ' + timeStr + '</span>';
+            
+            setTimeout(() => {
+                status.innerHTML = '<span class="mdui-text-color-grey-500" style="display: flex; align-items: center;"><i class="mdui-icon material-icons" style="font-size: 18px; margin-right: 4px;">done</i> 上次保存 ' + timeStr + '</span>';
+            }, 3000);
+        }
     } catch (e) {
         console.error("Save failed", e);
-        document.getElementById('save-status').innerHTML = '<span class="mdui-text-color-red-500">保存失败!</span>';
+        const status = document.getElementById('save-status');
+        if (status) status.innerHTML = '<span class="mdui-text-color-red-500">保存失败!</span>';
     }
 }
 
-function insertText(before, after) {
-    recordHistory();
-    const textarea = document.getElementById('editor-content');
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const text = textarea.value;
-    const selection = text.substring(start, end);
-    
-    const newText = before + selection + after;
-    textarea.value = text.substring(0, start) + newText + text.substring(end);
-    
-    textarea.selectionStart = start + before.length;
-    textarea.selectionEnd = start + before.length + selection.length;
-    textarea.focus();
-    updatePreview();
-    triggerAutoSave();
-}
-
-function replaceEditorRange(textarea, start, end, replacement, cursorOffset = replacement.length) {
-    const value = textarea.value;
-    textarea.value = value.substring(0, start) + replacement + value.substring(end);
-    const cursor = start + cursorOffset;
-    textarea.selectionStart = cursor;
-    textarea.selectionEnd = cursor;
-    updatePreview();
-    triggerAutoSave();
-}
-
-function getLineBeforeCursor(textarea) {
-    const cursor = textarea.selectionStart;
-    const value = textarea.value;
-    const lineStart = value.lastIndexOf('\n', cursor - 1) + 1;
-    return {
-        start: lineStart,
-        text: value.substring(lineStart, cursor)
-    };
-}
-
-function getMarkdownLinePrefix(line) {
-    const indentMatch = line.match(/^(\s*)/);
-    const indent = indentMatch ? indentMatch[1] : '';
-    let rest = line.slice(indent.length);
-    let prefix = indent;
-
-    while (true) {
-        const quoteMatch = rest.match(/^(>\s*)/);
-        if (!quoteMatch) break;
-        prefix += quoteMatch[1];
-        rest = rest.slice(quoteMatch[1].length);
-    }
-
-    return { prefix, rest };
-}
-
-function getContinuationMarker(line) {
-    const { prefix, rest } = getMarkdownLinePrefix(line);
-
-    const taskMatch = rest.match(/^([-+*])\s+\[( |x|X)\]\s+(.*)$/);
-    if (taskMatch) {
-        return {
-            prefix,
-            marker: `${taskMatch[1]} [ ] `,
-            content: taskMatch[3]
-        };
-    }
-
-    const unorderedMatch = rest.match(/^([-+*])\s+(.*)$/);
-    if (unorderedMatch) {
-        return {
-            prefix,
-            marker: `${unorderedMatch[1]} `,
-            content: unorderedMatch[2]
-        };
-    }
-
-    const orderedMatch = rest.match(/^(\d+)([.)])\s+(.*)$/);
-    if (orderedMatch) {
-        return {
-            prefix,
-            marker: `${Number(orderedMatch[1]) + 1}${orderedMatch[2]} `,
-            content: orderedMatch[3]
-        };
-    }
-
-    const quoteMatch = line.match(/^(\s*(?:>\s*)+)(.*)$/);
-    if (quoteMatch) {
-        return {
-            prefix: '',
-            marker: quoteMatch[1],
-            content: quoteMatch[2]
-        };
-    }
-
-    return null;
-}
-
-function handleMarkdownEnter(event) {
-    const textarea = event.target;
-    if (textarea.selectionStart !== textarea.selectionEnd) return false;
-
-    const { start, text } = getLineBeforeCursor(textarea);
-    const markerInfo = getContinuationMarker(text);
-    if (!markerInfo) return false;
-
-    event.preventDefault();
-    recordHistory();
-
-    if (markerInfo.content.trim() === '') {
-        replaceEditorRange(textarea, start, textarea.selectionStart, '', 0);
-        return true;
-    }
-
-    replaceEditorRange(textarea, textarea.selectionStart, textarea.selectionEnd, `\n${markerInfo.prefix}${markerInfo.marker}`);
-    return true;
-}
-
-// --- Table Editor ---
+// --- Enhanced Table Editor with Clipboard Parsing ---
 let tableEditorState = {
     rows: 3,
     cols: 3,
-    alignment: [], 
-    data: [], 
-    styles: [] 
+    alignment: ['left', 'left', 'left'], 
+    data: [['Header 1', 'Header 2', 'Header 3'], ['Text', 'Text', 'Text'], ['Text', 'Text', 'Text']], 
+    styles: Array(3).fill().map(() => Array(3).fill({})) 
 };
 let selectedCell = null;
 
 function insertTable() {
-    // 每次都检测并插入到正确父节点
     let dialog = document.getElementById('table-editor-dialog');
-    if (dialog) {
-        // 若已存在，先移除
-        dialog.parentNode && dialog.parentNode.removeChild(dialog);
+    if (dialog && dialog.parentNode) {
+        dialog.parentNode.removeChild(dialog);
     }
     initTableEditor();
 
-    // Reset State
     tableEditorState = {
         rows: 3,
         cols: 3,
@@ -1633,7 +1942,6 @@ function insertTable() {
         styles: Array(3).fill().map(() => Array(3).fill({}))
     };
 
-    // Update UI inputs
     const rowsInput = document.getElementById('table-rows');
     const colsInput = document.getElementById('table-cols');
     if(rowsInput) rowsInput.value = 3;
@@ -1644,60 +1952,61 @@ function insertTable() {
 }
 
 function initTableEditor() {
-    // Inject Styles
-    const style = document.createElement('style');
-    style.innerHTML = `
-        #table-editor-grid {
-            display: grid;
-            gap: 8px;
-            overflow: auto;
-            max-height: 400px;
-            padding: 10px;
-            background: rgba(0,0,0,0.02);
-            border: 1px solid rgba(0,0,0,0.1);
-        }
-        .table-cell-input, .table-col-control {
-            width: 100%;
-            min-width: 80px;
-            box-sizing: border-box;
-        }
-        .table-cell-input {
-            border: 1px solid rgba(0,0,0,0.1);
-            padding: 8px;
-            border-radius: 4px;
-            background: #fff;
-            transition: all 0.2s;
-        }
-        .table-cell-input:focus {
-            border-color: var(--color-theme-accent);
-            box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
-        }
-        .table-col-control {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            padding: 8px;
-            background: rgba(0,0,0,0.05);
-            border-radius: 4px;
-            user-select: none;
-        }
-        .table-col-control:hover {
-            background: rgba(0,0,0,0.1);
-        }
-        .mdui-theme-layout-dark .table-cell-input {
-            background: #424242;
-            border-color: rgba(255,255,255,0.1);
-            color: #fff;
-        }
-        .mdui-theme-layout-dark #table-editor-grid {
-            background: rgba(255,255,255,0.02);
-            border-color: rgba(255,255,255,0.1);
-        }
-    `;
-    document.head.appendChild(style);
+    if (!document.getElementById('table-editor-style')) {
+        const style = document.createElement('style');
+        style.id = 'table-editor-style';
+        style.innerHTML = `
+            #table-editor-grid {
+                display: grid;
+                gap: 8px;
+                overflow: auto;
+                max-height: 400px;
+                padding: 10px;
+                background: rgba(0,0,0,0.02);
+                border: 1px solid rgba(0,0,0,0.1);
+            }
+            .table-cell-input, .table-col-control {
+                width: 100%;
+                min-width: 80px;
+                box-sizing: border-box;
+            }
+            .table-cell-input {
+                border: 1px solid rgba(0,0,0,0.1);
+                padding: 8px;
+                border-radius: 4px;
+                background: #fff;
+                transition: all 0.2s;
+            }
+            .table-cell-input:focus {
+                border-color: var(--color-theme-accent);
+                box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+            }
+            .table-col-control {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                padding: 8px;
+                background: rgba(0,0,0,0.05);
+                border-radius: 4px;
+                user-select: none;
+            }
+            .table-col-control:hover {
+                background: rgba(0,0,0,0.1);
+            }
+            .mdui-theme-layout-dark .table-cell-input {
+                background: #424242;
+                border-color: rgba(255,255,255,0.1);
+                color: #fff;
+            }
+            .mdui-theme-layout-dark #table-editor-grid {
+                background: rgba(255,255,255,0.02);
+                border-color: rgba(255,255,255,0.1);
+            }
+        `;
+        document.head.appendChild(style);
+    }
 
-    // Inject Dialog HTML
     const dialogHtml = `
     <div class="mdui-dialog" id="table-editor-dialog" style="max-width: 95vw; width: 900px;">
         <div class="mdui-dialog-title">插入表格</div>
@@ -1721,6 +2030,9 @@ function initTableEditor() {
                     <button class="mdui-btn mdui-btn-raised mdui-btn-dense mdui-ripple mdui-color-theme-accent" id="table-update-dim">
                         <i class="mdui-icon material-icons mdui-icon-left">grid_on</i> 应用网格
                     </button>
+                    <button class="mdui-btn mdui-btn-raised mdui-btn-dense mdui-ripple mdui-m-l-1" id="table-paste-btn" type="button" mdui-tooltip="{content: '从剪贴板读取并自动解析 HTML/Excel/TSV/Markdown 表格'}">
+                        <i class="mdui-icon material-icons mdui-icon-left">content_paste</i> 粘贴表格
+                    </button>
                 </div>
             </div>
 
@@ -1741,7 +2053,7 @@ function initTableEditor() {
                     <i class="mdui-icon material-icons">format_clear</i>
                  </button>
                  <div class="mdui-toolbar-spacer"></div>
-                 <span class="mdui-typo-caption mdui-text-color-grey-600">点击列头切换对齐方式</span>
+                 <span class="mdui-typo-caption mdui-text-color-grey-600">点击列头切换对齐 / 支持 Ctrl+V 快捷粘贴表格</span>
             </div>
 
             <!-- Grid -->
@@ -1754,28 +2066,215 @@ function initTableEditor() {
         </div>
     </div>
     `;
-    
 
     const div = document.createElement('div');
     div.innerHTML = dialogHtml;
-    // 判断是否全屏，将对话框插入到全屏元素内，否则插入body
+    
     let parent = document.body;
-    // 兼容各浏览器全屏API
     const fullscreenElem = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
     if (fullscreenElem && fullscreenElem.id === 'editor-card') {
         parent = fullscreenElem;
     }
     parent.appendChild(div.firstElementChild);
 
-    // Event Listeners
     document.getElementById('table-update-dim').addEventListener('click', () => {
         const r = parseInt(document.getElementById('table-rows').value) || 1;
         const c = parseInt(document.getElementById('table-cols').value) || 1;
         updateTableDims(r, c);
     });
-    
+
+    document.getElementById('table-paste-btn').addEventListener('click', parseAndLoadClipboardTable);
     document.getElementById('apply-style-btn').addEventListener('click', applyStyleToSelected);
     document.getElementById('clear-style-btn').addEventListener('click', clearStyleSelected);
+
+    // Support Ctrl+V paste inside dialog
+    const dialogElem = document.getElementById('table-editor-dialog');
+    if (dialogElem) {
+        dialogElem.addEventListener('paste', (e) => {
+            // If focused on an input inside dialog, allow normal text editing unless entire table is copied
+            const target = e.target;
+            const clipboardData = e.clipboardData;
+            if (!clipboardData) return;
+            const html = clipboardData.getData('text/html');
+            const text = clipboardData.getData('text/plain');
+            if ((html && html.includes('<table')) || (text && (text.includes('\t') || (text.includes('|') && text.includes('\n'))))) {
+                e.preventDefault();
+                parseAndApplyTableData(html, text);
+            }
+        });
+    }
+}
+
+async function parseAndLoadClipboardTable() {
+    try {
+        let text = '';
+        let html = '';
+        if (navigator.clipboard && navigator.clipboard.read) {
+            try {
+                const items = await navigator.clipboard.read();
+                for (const item of items) {
+                    if (item.types.includes('text/html')) {
+                        const blob = await item.getType('text/html');
+                        html = await blob.text();
+                    }
+                    if (item.types.includes('text/plain')) {
+                        const blob = await item.getType('text/plain');
+                        text = await blob.text();
+                    }
+                }
+            } catch (e) {
+                text = await navigator.clipboard.readText();
+            }
+        } else if (navigator.clipboard && navigator.clipboard.readText) {
+            text = await navigator.clipboard.readText();
+        }
+
+        if (!html && !text) {
+            mdui.snackbar({ message: '剪贴板为空或未授予读取权限' });
+            return;
+        }
+
+        parseAndApplyTableData(html, text);
+    } catch (err) {
+        console.error('Failed to read table from clipboard', err);
+        mdui.snackbar({ message: `读取剪贴板失败: ${err.message}` });
+    }
+}
+
+function parseAndApplyTableData(html, text) {
+    let parsed = null;
+    if (html && html.includes('<table')) {
+        parsed = parseHtmlTable(html);
+    }
+    if (!parsed && text) {
+        parsed = parseTextTable(text);
+    }
+
+    if (parsed && parsed.data.length > 0 && parsed.cols > 0) {
+        tableEditorState.rows = parsed.rows;
+        tableEditorState.cols = parsed.cols;
+        tableEditorState.data = parsed.data;
+        tableEditorState.alignment = parsed.alignment || Array(parsed.cols).fill('left');
+        tableEditorState.styles = parsed.styles || Array(parsed.rows).fill().map(() => Array(parsed.cols).fill({}));
+
+        const rowsInput = document.getElementById('table-rows');
+        const colsInput = document.getElementById('table-cols');
+        if (rowsInput) rowsInput.value = parsed.rows;
+        if (colsInput) colsInput.value = parsed.cols;
+
+        renderTableEditor();
+        updateTableDims(parsed.rows, parsed.cols);
+        mdui.snackbar({ message: `已成功读取剪贴板表格 (${parsed.rows} 行 x ${parsed.cols} 列)` });
+    } else {
+        mdui.snackbar({ message: '未能识别剪贴板中的表格内容' });
+    }
+}
+
+function parseHtmlTable(html) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    const table = doc.querySelector('table');
+    if (!table) return null;
+
+    const trs = Array.from(table.querySelectorAll('tr'));
+    if (!trs.length) return null;
+
+    const data = [];
+    const styles = [];
+    let maxCols = 0;
+
+    trs.forEach((tr) => {
+        const rowData = [];
+        const rowStyles = [];
+        const cells = Array.from(tr.querySelectorAll('th, td'));
+        if (cells.length > maxCols) maxCols = cells.length;
+
+        cells.forEach((cell) => {
+            rowData.push(cell.innerText.trim());
+            const cellStyle = {};
+            const fg = cell.style.color;
+            const bg = cell.style.backgroundColor;
+            if (fg) cellStyle.color = fg;
+            if (bg) cellStyle.bg = bg;
+            rowStyles.push(cellStyle);
+        });
+
+        data.push(rowData);
+        styles.push(rowStyles);
+    });
+
+    data.forEach((row, i) => {
+        while (row.length < maxCols) {
+            row.push('');
+            styles[i].push({});
+        }
+    });
+
+    return {
+        rows: data.length,
+        cols: maxCols,
+        data: data,
+        styles: styles,
+        alignment: Array(maxCols).fill('left')
+    };
+}
+
+function parseTextTable(text) {
+    const lines = text.trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return null;
+
+    // Check Markdown table
+    if (lines.length >= 2 && lines.some(l => l.includes('|'))) {
+        const mdRows = [];
+        let alignments = [];
+        lines.forEach(line => {
+            if (/^\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$/.test(line)) {
+                const parts = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(s => s.trim());
+                alignments = parts.map(p => {
+                    if (p.startsWith(':') && p.endsWith(':')) return 'center';
+                    if (p.endsWith(':')) return 'right';
+                    return 'left';
+                });
+                return;
+            }
+            if (line.includes('|')) {
+                const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim().replace(/\\\|/g, '|'));
+                mdRows.push(cells);
+            }
+        });
+
+        if (mdRows.length) {
+            let maxCols = Math.max(...mdRows.map(r => r.length));
+            mdRows.forEach(r => { while (r.length < maxCols) r.push(''); });
+            while (alignments.length < maxCols) alignments.push('left');
+            return {
+                rows: mdRows.length,
+                cols: maxCols,
+                data: mdRows,
+                styles: Array(mdRows.length).fill().map(() => Array(maxCols).fill({})),
+                alignment: alignments
+            };
+        }
+    }
+
+    // Check TSV or CSV
+    const isTSV = lines.some(l => l.includes('\t'));
+    const delimiter = isTSV ? '\t' : (lines.some(l => l.includes(',')) ? ',' : null);
+
+    if (delimiter) {
+        const data = lines.map(l => l.split(delimiter).map(c => c.trim().replace(/^"|"$/g, '')));
+        let maxCols = Math.max(...data.map(r => r.length));
+        data.forEach(r => { while (r.length < maxCols) r.push(''); });
+        return {
+            rows: data.length,
+            cols: maxCols,
+            data: data,
+            styles: Array(data.length).fill().map(() => Array(maxCols).fill({})),
+            alignment: Array(maxCols).fill('left')
+        };
+    }
+
+    return null;
 }
 
 function updateTableDims(rows, cols) {
@@ -1804,17 +2303,14 @@ function updateTableDims(rows, cols) {
     
     renderTableEditor();
 
-    // Resize Dialog to fit content
     const dialog = document.getElementById('table-editor-dialog');
     if (dialog) {
         const winW = window.innerWidth;
         const winH = window.innerHeight;
         
-        // Calculate optimal width: cols * 120px (min-width 80 + padding) + extra for dialog padding
         let newW = Math.max(600, cols * 120 + 60);
         if (newW > winW * 0.95) newW = winW * 0.95;
         
-        // Calculate optimal height: rows * 60px + header/footer/controls (~250px)
         let newH = Math.max(500, rows * 60 + 250);
         if (newH > winH * 0.9) newH = winH * 0.9;
         
@@ -1826,7 +2322,6 @@ function updateTableDims(rows, cols) {
             content.style.height = newH + 'px';
         }
         
-        // Trigger MDUI update to re-center
         mdui.mutation();
         window.dispatchEvent(new Event('resize'));
     }
@@ -1834,10 +2329,10 @@ function updateTableDims(rows, cols) {
 
 function renderTableEditor() {
     const grid = document.getElementById('table-editor-grid');
+    if (!grid) return;
     grid.style.gridTemplateColumns = `repeat(${tableEditorState.cols}, 1fr)`;
     grid.innerHTML = '';
 
-    // Render Column Controls
     for(let j=0; j<tableEditorState.cols; j++) {
         const align = tableEditorState.alignment[j];
         let icon = 'format_align_left';
@@ -1852,7 +2347,6 @@ function renderTableEditor() {
         grid.appendChild(colHeader);
     }
 
-    // Render Cells
     for(let i=0; i<tableEditorState.rows; i++) {
         for(let j=0; j<tableEditorState.cols; j++) {
             const cell = document.createElement('input');
@@ -1903,16 +2397,14 @@ function clearStyleSelected() {
 
 function confirmInsertTable() {
     let md = '';
-    const { rows, cols, data, alignment, styles } = tableEditorState;
+    const { rows, cols, alignment } = tableEditorState;
 
-    // Header Row (Row 0)
     md += '|';
     for(let j=0; j<cols; j++) {
         md += ` ${formatCell(0, j)} |`;
     }
     md += '\n|';
     
-    // Separator Row
     for(let j=0; j<cols; j++) {
         const align = alignment[j];
         if(align === 'left') md += ' :--- |';
@@ -1921,7 +2413,6 @@ function confirmInsertTable() {
     }
     md += '\n';
 
-    // Data Rows
     for(let i=1; i<rows; i++) {
         md += '|';
         for(let j=0; j<cols; j++) {
@@ -1936,7 +2427,6 @@ function confirmInsertTable() {
 
 function formatCell(r, c) {
     let text = tableEditorState.data[r][c] || ' ';
-    // Escape pipes
     text = text.replace(/\|/g, '\\|');
     
     const style = tableEditorState.styles[r][c];
@@ -1950,68 +2440,12 @@ function formatCell(r, c) {
     return text;
 }
 
-function setFontSize(size) {
-    insertText(`<span style="font-size: ${size};">`, '</span>');
-}
-
-function setColor(color) {
-    insertText(`<span style="color: ${color};">`, '</span>');
-}
-
-function setAlign(align) {
-    insertText(`\n<div style="text-align: ${align};">\n`, '\n</div>\n');
-}
-
-function clearFormatting() {
-    recordHistory();
-    const textarea = document.getElementById('editor-content');
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const text = textarea.value;
-    const selection = text.substring(start, end);
-    
-    // Remove span and div tags
-    const newText = selection.replace(/<\/?(span|div)[^>]*>/gi, '');
-    
-    textarea.value = text.substring(0, start) + newText + text.substring(end);
-    
-    textarea.selectionStart = start;
-    textarea.selectionEnd = start + newText.length;
-    textarea.focus();
-    updatePreview();
-    triggerAutoSave();
-}
-
-function togglePreview() {
-    const editorCol = document.getElementById('editor-col');
-    const previewCol = document.getElementById('preview-content');
-    
-    if (previewCol.style.display === 'none') {
-        // Show Preview, Hide Editor
-        editorCol.style.display = 'none';
-        previewCol.style.display = 'block';
-    } else {
-        // Show Editor, Hide Preview
-        editorCol.style.display = 'block';
-        previewCol.style.display = 'none';
-    }
-}
-
-async function handleDrop(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    document.getElementById('editor-content').classList.remove('editor-drag-active');
-    
-    const files = e.dataTransfer.files;
-    if (!files.length) return;
-    await processImageFiles(files);
-}
-
+// --- Image Handling ---
 async function handleImageSelect(e) {
     const files = e.target.files;
     if (!files.length) return;
     await processImageFiles(files);
-    e.target.value = ''; // Reset input
+    e.target.value = '';
 }
 
 async function handleThumbnailSelect(e) {
@@ -2045,7 +2479,6 @@ async function handleThumbnailSelect(e) {
 }
 
 async function processImageFiles(files) {
-    recordHistory();
     const slug = document.getElementById('post-slug').value || 'untitled';
     const selectedText = getEditorSelectionText();
     
@@ -2053,17 +2486,14 @@ async function processImageFiles(files) {
         const file = files[i];
         if (!file.type.startsWith('image/')) continue;
 
-        // Generate base filename
         const ext = file.name.split('.').pop();
         const timestamp = Date.now();
         const baseName = `img_${timestamp}_${i}`;
         const originalFilename = `${baseName}.${ext}`;
         const compressedFilename = `${baseName}_compressed.jpg`;
 
-        // Store Original
         imageAssets[originalFilename] = file;
 
-        // Compress
         try {
             const options = {
                 maxSizeMB: 0.5,
@@ -2075,11 +2505,8 @@ async function processImageFiles(files) {
             const compressedFile = await imageCompression(file, options);
             const dimensions = await getBlobDimensions(compressedFile);
             
-            // Store Compressed
             imageAssets[compressedFilename] = compressedFile;
             
-            // Insert HTML image tag
-            // Path convention: /images/blog/<slug>/<filename>
             const imgPath = `${SITE_ORIGIN}/images/blog/${slug}/${compressedFilename}`;
             const imageHtml = buildInsertedImageHtml(imgPath, dimensions.width, dimensions.height, selectedText);
             insertText(imageHtml, '');
@@ -2093,16 +2520,14 @@ async function processImageFiles(files) {
     updatePreview();
 }
 
+// --- Import & Export ---
 async function handleZipImport(e) {
     const file = e.target.files[0];
     if (!file) return;
-    
-    recordHistory();
 
     try {
         const zip = await JSZip.loadAsync(file);
         
-        // Find .md file
         let mdFile = null;
         let mdContent = '';
         
@@ -2118,7 +2543,6 @@ async function handleZipImport(e) {
         
         mdContent = await mdFile.async('string');
         
-        // Parse Front Matter
         const fmRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
         const match = mdContent.match(fmRegex);
         
@@ -2126,7 +2550,6 @@ async function handleZipImport(e) {
             const fmText = match[1];
             const content = match[2];
             
-            // Simple YAML parser (assuming standard format generated by this tool)
             const getVal = (key) => {
                 const regex = new RegExp(`^${key}:\\s*(.*)$`, 'm');
                 const m = fmText.match(regex);
@@ -2140,8 +2563,6 @@ async function handleZipImport(e) {
             };
 
             document.getElementById('post-title').value = getVal('title') || '';
-            // Slug from filename or title? Better from filename if possible, but here we rely on user input or existing.
-            // Let's try to extract slug from zip path: source/_posts/slug.md
             const slugMatch = mdFile.name.match(/source\/_posts\/(.*)\.md/);
             document.getElementById('post-slug').value = slugMatch ? slugMatch[1] : (getVal('title') || '');
             
@@ -2152,7 +2573,6 @@ async function handleZipImport(e) {
             document.getElementById('post-donate').checked = getVal('donate') !== 'false';
             document.getElementById('post-toc').checked = getVal('toc') !== 'false';
             document.getElementById('post-comments').checked = getVal('comments') !== 'false';
-            // top is usually not there unless true
             document.getElementById('post-top').checked = getVal('top') === 'true';
             
             document.getElementById('post-author').value = getVal('author') || '';
@@ -2166,12 +2586,11 @@ async function handleZipImport(e) {
             document.getElementById('post-qrcode').checked = getVal('qrcode') !== 'false';
             document.getElementById('post-thislink').checked = getVal('thislink') !== 'false';
 
-            document.getElementById('editor-content').value = content.trim();
+            setEditorContent(content.trim());
         } else {
-            document.getElementById('editor-content').value = mdContent;
+            setEditorContent(mdContent);
         }
         
-        // Load Images
         imageAssets = {};
         const imgPromises = [];
         zip.forEach((relativePath, zipEntry) => {
@@ -2204,7 +2623,7 @@ async function exportPost() {
     const slug = document.getElementById('post-slug').value || 'untitled';
     const tags = document.getElementById('post-tags').value.split(',').map(t => t.trim()).filter(t => t);
     const categories = document.getElementById('post-categories').value.split(',').map(c => c.trim()).filter(c => c);
-    const content = document.getElementById('editor-content').value;
+    const content = getEditorContent();
     
     const donate = document.getElementById('post-donate').checked;
     const toc = document.getElementById('post-toc').checked;
@@ -2223,7 +2642,6 @@ async function exportPost() {
     const qrcode = document.getElementById('post-qrcode').checked;
     const thislink = document.getElementById('post-thislink').checked;
 
-    // Generate Front Matter
     const dateStr = customDate || new Date().toISOString().replace('T', ' ').substring(0, 19);
     const uuid = generateUUID();
     
@@ -2251,13 +2669,10 @@ comments: ${comments}
     
     frontMatter += `---\n\n${content}\n`;
 
-    // Add Post File
     zip.file(`source/_posts/${slug}.md`, frontMatter);
     
-    // Add Images
     const imgFolder = zip.folder(`source/images/blog/${slug}`);
     
-    // Extracted target thumbnail filename
     let thumbnailFilename = '';
     if (thumbnail && thumbnail.startsWith(`/images/blog/${slug}/`)) {
         thumbnailFilename = thumbnail.split('/').pop();
@@ -2266,11 +2681,9 @@ comments: ${comments}
     for (const [filename, blob] of Object.entries(imageAssets)) {
         let shouldInclude = false;
         
-        // Match in markdown content or explicitly set as thumbnail
         if (content.includes(filename) || filename === thumbnailFilename) {
             shouldInclude = true;
         } else {
-            // Check if it's an original file whose compressed version is used or is the thumbnail
             const lastDotIndex = filename.lastIndexOf('.');
             if (lastDotIndex !== -1) {
                 const nameWithoutExt = filename.substring(0, lastDotIndex);
@@ -2286,7 +2699,6 @@ comments: ${comments}
         }
     }
     
-    // Generate Zip
     const contentZip = await zip.generateAsync({type:"blob"});
     saveAs(contentZip, `${slug}-blog-post.zip`);
     
@@ -2306,7 +2718,7 @@ function resetEditor() {
         applyLicenseFrontMatterValue('');
         document.getElementById('post-lang').value = 'zh-cn';
         document.getElementById('post-wechat_sync').checked = true;
-        document.getElementById('editor-content').value = '';
+        setEditorContent('');
         
         document.getElementById('post-donate').checked = true;
         document.getElementById('post-toc').checked = true;
@@ -2319,8 +2731,13 @@ function resetEditor() {
         document.getElementById('post-thislink').checked = true;
 
         imageAssets = {};
-        idbKeyval.del(DB_KEY_CONTENT);
-        idbKeyval.del(DB_KEY_IMAGES);
+        _cachedMaterialThumbnail = null;
+        _lastHeaderHtml = '';
+        _lastHeaderThumbnail = '';
+        if (typeof idbKeyval !== 'undefined') {
+            idbKeyval.del(DB_KEY_CONTENT);
+            idbKeyval.del(DB_KEY_IMAGES);
+        }
         updatePreviewAll();
         mdui.updateTextFields();
     }
@@ -2334,32 +2751,34 @@ function toggleFullscreen() {
     const elem = document.getElementById('editor-card');
     const icon = document.getElementById('fullscreen-icon');
     
-    if (!document.fullscreenElement) {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement) {
         if (elem.requestFullscreen) {
             elem.requestFullscreen();
-        } else if (elem.webkitRequestFullscreen) { /* Safari */
+        } else if (elem.webkitRequestFullscreen) {
             elem.webkitRequestFullscreen();
-        } else if (elem.msRequestFullscreen) { /* IE11 */
+        } else if (elem.msRequestFullscreen) {
             elem.msRequestFullscreen();
         }
-        icon.innerText = 'fullscreen_exit';
-        elem.style.height = '100vh'; // Force full height
+        if (icon) icon.innerText = 'fullscreen_exit';
+        elem.style.height = '100vh';
         elem.style.borderRadius = '0';
     } else {
         if (document.exitFullscreen) {
             document.exitFullscreen();
-        } else if (document.webkitExitFullscreen) { /* Safari */
+        } else if (document.webkitExitFullscreen) {
             document.webkitExitFullscreen();
-        } else if (document.msExitFullscreen) { /* IE11 */
+        } else if (document.msExitFullscreen) {
             document.msExitFullscreen();
         }
-        icon.innerText = 'fullscreen';
-        elem.style.height = '70vh'; // Restore original height
+        if (icon) icon.innerText = 'fullscreen';
+        elem.style.height = '70vh';
         elem.style.borderRadius = '';
     }
+    setTimeout(() => {
+        if (cmEditor) cmEditor.refresh();
+    }, 100);
 }
 
-// Listen for fullscreen change events (e.g. user presses Esc)
 document.addEventListener('fullscreenchange', handleFullscreenChange);
 document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
 document.addEventListener('mozfullscreenchange', handleFullscreenChange);
@@ -2370,21 +2789,25 @@ function handleFullscreenChange() {
     const icon = document.getElementById('fullscreen-icon');
     
     if (!document.fullscreenElement && !document.webkitIsFullScreen && !document.mozFullScreen && !document.msFullscreenElement) {
-        icon.innerText = 'fullscreen';
-        elem.style.height = '70vh';
-        elem.style.borderRadius = '';
+        if (icon) icon.innerText = 'fullscreen';
+        if (elem) {
+            elem.style.height = '70vh';
+            elem.style.borderRadius = '';
+        }
     } else {
-        icon.innerText = 'fullscreen_exit';
-        elem.style.height = '100vh';
-        elem.style.borderRadius = '0';
+        if (icon) icon.innerText = 'fullscreen_exit';
+        if (elem) {
+            elem.style.height = '100vh';
+            elem.style.borderRadius = '0';
+        }
     }
+    setTimeout(() => {
+        if (cmEditor) cmEditor.refresh();
+    }, 100);
 }
 
 // --- GitHub Submission ---
 const WORKER_URL = 'https://pr-helper.cf.miniproj.stevezmt.top'; 
-// Replace with your Worker URL
-// REPO_OWNER and REPO_NAME are now enforced by the Worker, but we keep them here if needed for other logic or future use.
-// The Worker will ignore these if sent in the body, but for compatibility we can leave them or remove them from the body payload.
 
 async function submitToGitHub() {
     const token = localStorage.getItem('github_token');
@@ -2399,16 +2822,14 @@ async function submitToGitHub() {
     const defaultMsg = `发布 ${slug}`;
     
     const message = await showCommitDialog(defaultMsg);
-    if (!message) return; // User cancelled
+    if (!message) return;
 
-    // Prepare files
     const files = [];
     
-    // 1. Markdown
     const title = document.getElementById('post-title').value || 'Untitled';
     const tags = document.getElementById('post-tags').value.split(',').map(t => t.trim()).filter(t => t);
     const categories = document.getElementById('post-categories').value.split(',').map(c => c.trim()).filter(c => c);
-    const content = document.getElementById('editor-content').value;
+    const content = getEditorContent();
     
     const donate = document.getElementById('post-donate').checked;
     const toc = document.getElementById('post-toc').checked;
@@ -2460,7 +2881,6 @@ comments: ${comments}
         encoding: 'utf-8'
     });
 
-    // 2. Images
     let thumbnailFilename = '';
     if (thumbnail && thumbnail.startsWith(`/images/blog/${slug}/`)) {
         thumbnailFilename = thumbnail.split('/').pop();
@@ -2472,7 +2892,6 @@ comments: ${comments}
         if (content.includes(filename) || filename === thumbnailFilename) {
             shouldInclude = true;
         } else {
-            // Check if it's an original file whose compressed version is used
             const lastDotIndex = filename.lastIndexOf('.');
             if (lastDotIndex !== -1) {
                 const nameWithoutExt = filename.substring(0, lastDotIndex);
@@ -2493,7 +2912,6 @@ comments: ${comments}
         }
     }
 
-    // Send to Worker
     const snackbar = mdui.snackbar({message: '正在提交到 GitHub...', timeout: 0});
     
     try {
@@ -2504,7 +2922,6 @@ comments: ${comments}
                 token,
                 files,
                 message
-                // owner and repo are removed from payload as they are enforced by server
             })
         });
         
@@ -2591,30 +3008,34 @@ function blobToBase64(blob) {
 
 
 
-
-
-
-
 <script data-pjax>
   (function(){
     // 将当前页面是否启用 toc 传给前端逻辑
     window.__page_has_toc__ = false;
 
     function buildTocFromHeadings() {
-      // 清理旧的容器（如果存在）
+      // 清理旧的事件监听和容器
+      if (window.__tocScrollHandler__) {
+        window.removeEventListener('scroll', window.__tocScrollHandler__);
+        window.__tocScrollHandler__ = null;
+      }
       try {
-        var old = document.getElementById('toc-fab-container');
-        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var oldDesktop = document.getElementById('toc-desktop-container');
+        if (oldDesktop && oldDesktop.parentNode) oldDesktop.parentNode.removeChild(oldDesktop);
+        var oldFab = document.getElementById('toc-fab-container');
+        if (oldFab && oldFab.parentNode) oldFab.parentNode.removeChild(oldFab);
+        var oldMenu = document.getElementById('toc-menu');
+        if (oldMenu && oldMenu.parentNode) oldMenu.parentNode.removeChild(oldMenu);
       } catch(e) {}
 
-      if (!window.__page_has_toc__) return; // 未启用则直接返回
+      if (!window.__page_has_toc__) return;
 
       var content = document.querySelector('#main article .mdui-card-content');
       if (!content) return;
       var headings = content.querySelectorAll('h2, h3, h4, h5, h6');
-      if (!headings || headings.length === 0) return; // 无标题则不展示
+      if (!headings || headings.length === 0) return;
 
-      // 构建 TOC 列表（保持原有 .toc 结构样式）
+      // 构建 TOC 结构
       function getLevel(h){ var t = parseInt(h.tagName.replace('H',''), 10); return isNaN(t)?6:t; }
       var rootOl = document.createElement('ol');
       rootOl.className = 'toc';
@@ -2623,12 +3044,11 @@ function blobToBase64(blob) {
       var olStack = [rootOl];
 
       headings.forEach(function(h){
-        if (!h.id) return; // 没有 id 的标题跳过
+        if (!h.id) return;
         var level = getLevel(h);
-        if (currentLevel === 0) currentLevel = level; // 初始化基准层级
+        if (currentLevel === 0) currentLevel = level;
 
         if (level > currentLevel) {
-          // 下钻：创建子 ol，直到匹配层级
           for (var i = currentLevel; i < level; i++) {
             var childOl = document.createElement('ol');
             childOl.className = 'toc-child';
@@ -2640,7 +3060,6 @@ function blobToBase64(blob) {
           }
           currentLevel = level;
         } else if (level < currentLevel) {
-          // 回退：弹栈到目标层级
           for (var j = currentLevel; j > level; j--) {
             olStack.pop();
           }
@@ -2653,6 +3072,7 @@ function blobToBase64(blob) {
         var a = document.createElement('a');
         a.className = 'toc-link';
         a.href = '#' + encodeURIComponent(h.id);
+        a.title = h.textContent || h.innerText || '';
         var span = document.createElement('span');
         span.className = 'toc-text';
         span.textContent = h.textContent || h.innerText || '';
@@ -2661,51 +3081,156 @@ function blobToBase64(blob) {
         currentOl.appendChild(li);
       });
 
-      // 不生成空 TOC
       if (!rootOl.children.length) return;
 
-      // 生成浮动按钮 + 菜单（保持原有样式）
-      var container = document.createElement('div');
-      container.id = 'toc-fab-container';
-      container.setAttribute('aria-hidden', 'false');
-      container.style.position = 'fixed';
-      container.style.right = '16px';
-      container.style.top = '30%';
-      container.style.zIndex = '4999';
+      // 1. 生成超宽屏贴靠侧边栏目录 (>= 1440px)
+      var desktopRootOl = rootOl.cloneNode(true);
+      var desktopContainer = document.createElement('aside');
+      desktopContainer.id = 'toc-desktop-container';
+
+      var desktopSticky = document.createElement('div');
+      desktopSticky.className = 'toc-desktop-sticky';
+
+      var desktopCard = document.createElement('div');
+      desktopCard.className = 'toc-desktop-card';
+      desktopCard.appendChild(desktopRootOl);
+
+      desktopSticky.appendChild(desktopCard);
+      desktopContainer.appendChild(desktopSticky);
+
+      // 挂载到正文内容卡片内部，使其与正文顶端对齐并在正文范围内固钉滚动
+      content.appendChild(desktopContainer);
+
+      // 2. 生成中窄屏与移动端悬浮按钮 + 菜单 (< 1440px)
+      var fabContainer = document.createElement('div');
+      fabContainer.id = 'toc-fab-container';
+      fabContainer.setAttribute('aria-hidden', 'false');
 
       var btn = document.createElement('button');
-      btn.className = 'mdui-fab mdui-fab-mini mdui-ripple';
-      btn.style.background = '#75757575';
+      btn.id = 'toc-fab-btn';
+      btn.className = 'mdui-fab mdui-fab-mini mdui-ripple mdui-color-transparent';
       btn.setAttribute('mdui-menu', "{target: '#toc-menu'}");
       btn.setAttribute('aria-label', '目录');
-      btn.innerHTML = '<i class="mdui-icon material-icons" translate="no">toc<\/i>';
+      btn.innerHTML = '<i class="mdui-icon material-icons" translate="no">toc</i>';
 
       var menu = document.createElement('ul');
       menu.className = 'mdui-menu';
       menu.id = 'toc-menu';
+
       var liWrap = document.createElement('li');
       liWrap.className = 'mdui-menu-item';
       liWrap.setAttribute('disabled', '');
+      liWrap.style.cursor = 'default';
       liWrap.appendChild(rootOl);
       menu.appendChild(liWrap);
 
-      container.appendChild(btn);
-      container.appendChild(menu);
-      document.body.appendChild(container);
+      fabContainer.appendChild(btn);
+      fabContainer.appendChild(menu);
+      document.body.appendChild(fabContainer);
 
-      // 初始化 MDUI 组件
+      menu.addEventListener('open.mdui.menu', function() {
+        btn.classList.add('is-open');
+      });
+      menu.addEventListener('close.mdui.menu', function() {
+        btn.classList.remove('is-open');
+      });
+
+      // 初始化 MDUI
       try { if (window.mdui && typeof mdui.mutation === 'function') mdui.mutation(); } catch(e) {}
 
-      // 点击目录项后关闭菜单（可选优化）
-      menu.addEventListener('click', function(e){
+      // 点击平滑滚动定位（预留 64px AppBar 偏移）
+      function handleTocClick(e) {
         var a = e.target.closest('a.toc-link');
         if (!a) return;
-        // 让 MDUI 菜单关闭
-        try {
-          var inst = mdui.Menu.get(btn);
-          if (inst) inst.close();
-        } catch(e) {}
-      });
+        var href = a.getAttribute('href');
+        if (!href || href.indexOf('#') === -1) return;
+        var targetId = decodeURIComponent(href.slice(href.indexOf('#') + 1));
+        var targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          var appbarHeight = 64;
+          var targetTop = targetEl.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - appbarHeight - 16;
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+          });
+          if (history.pushState) {
+            history.pushState(null, '', '#' + encodeURIComponent(targetId));
+          }
+          // 关闭移动端菜单
+          try {
+            var inst = mdui.Menu.get(btn);
+            if (inst) inst.close();
+          } catch(err) {}
+        }
+      }
+
+      desktopContainer.addEventListener('click', handleTocClick);
+      menu.addEventListener('click', handleTocClick);
+
+      // 阅读位置高亮与滚动跟随 (Scroll Spy)
+      var scrollTicking = false;
+      function updateActiveHeading() {
+        scrollTicking = false;
+        var topOffset = 100;
+        var activeHeading = null;
+        var isBottom = (window.innerHeight + (window.pageYOffset || document.documentElement.scrollTop)) >= (document.documentElement.scrollHeight - 50);
+
+        if (isBottom && headings.length > 0) {
+          activeHeading = headings[headings.length - 1];
+        } else {
+          for (var i = 0; i < headings.length; i++) {
+            var h = headings[i];
+            var rect = h.getBoundingClientRect();
+            if (rect.top <= topOffset) {
+              activeHeading = h;
+            } else {
+              break;
+            }
+          }
+          if (!activeHeading && headings.length > 0) {
+            activeHeading = headings[0];
+          }
+        }
+
+        var activeId = activeHeading && activeHeading.id ? activeHeading.id : '';
+        if (!activeId) return;
+
+        var allTocLinks = document.querySelectorAll('.toc-link');
+        var targetHref = '#' + encodeURIComponent(activeId);
+        var activeDesktopLink = null;
+
+        allTocLinks.forEach(function(link) {
+          if (link.getAttribute('href') === targetHref) {
+            link.classList.add('is-active');
+            if (link.closest('#toc-desktop-container')) {
+              activeDesktopLink = link;
+            }
+          } else {
+            link.classList.remove('is-active');
+          }
+        });
+
+        if (activeDesktopLink && desktopCard) {
+          var linkOffsetTop = activeDesktopLink.offsetTop;
+          var cardScroll = desktopCard.scrollTop;
+          var cardHeight = desktopCard.clientHeight;
+          if (linkOffsetTop < cardScroll || linkOffsetTop > cardScroll + cardHeight - 40) {
+            desktopCard.scrollTop = Math.max(0, linkOffsetTop - cardHeight / 3);
+          }
+        }
+      }
+
+      function onScroll() {
+        if (!scrollTicking) {
+          requestAnimationFrame(updateActiveHeading);
+          scrollTicking = true;
+        }
+      }
+
+      window.__tocScrollHandler__ = onScroll;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      updateActiveHeading();
     }
 
     // 初次与 PJAX 切换后重建
@@ -2722,7 +3247,7 @@ function blobToBase64(blob) {
   <aside id="sidebar" class="mdui-drawer mdui-drawer-full-height">
   <script data-pjax>var a=localStorage.getItem("mdui-drawer-close");if(a){document.getElementById("sidebar").className+=" mdui-drawer-close"};</script>
   <div class="mdui-grid-tile">
-    <img no-lazy src="/images/banner.png" style="height: 160px;">
+    <img no-lazy src="/images/banner.png" style="height: 160px;" alt="">
     <img no-lazy src="/images/avatar.jpg@128x128.jpg" class="avatar-animation" alt="Avatar" style="position: absolute; top: 10%; left: 24px; width: 64px; height: 64px; border: 2px solid #fff; border-radius: 50%;">
     <button class="mdui-btn mdui-btn-icon" id="theme-toggle" mdui-tooltip="{content: '切换主题'}" type="button" style="position: absolute; top: 10px; right: 10px;"><i class="mdui-icon material-icons" translate="no" style="color: white;">brightness_4</i></button>
     <div class="mdui-grid-tile-actions">
@@ -2855,42 +3380,44 @@ function blobToBase64(blob) {
 <footer id="footer" class="mdui-m-t-5 mdui-p-y-3 mdui-color-theme">
   <div class="mdui-p-y-0 mdui-text-center">
     
+      <a href="//twitter.com/stevezmtstudios" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Twitter"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M390.097455 157.370182l170.181818 228.119273 195.525818-228.119273h110.824727L611.851636 454.609455l299.112728 400.942545h-232.727273l-190.836364-255.767273-219.205818 255.767273h-110.824727l278.481454-324.898909-278.481454-373.294546h232.727273z m177.396363 348.974545l-35.723636 41.693091L711.586909 789.061818h66.804364L567.505455 506.356364zM356.736 223.872h-66.816l190.277818 255.045818 35.723637-41.669818-159.185455-213.376z" fill="currentColor"></path></svg></a>
     
     
     
     
     
     
-      <a href="//github.com/stevezmtstudios/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100"><i class="mdui-icon iconfont" translate="no">&#xe7ab;</i></a>
+    
+      <a href="//github.com/stevezmtstudios/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="GitHub"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9 23.5 23.2 38.1 55.4 38.1 91v112.5c0.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z" fill="currentColor"></path></svg></a>
     
     
-      <a href="//steamcommunity.com/id/stevezmt/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Steam" ><svg t="1733311031811" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7249" width="24" height="24"><path d="M511.104 0C242.261333 0 21.802667 207.36 0.938667 470.912l274.432 113.408a144.512 144.512 0 0 1 81.578666-25.173333c2.688 0 5.333333 0.170667 8.021334 0.256l122.069333-176.725334V380.16a193.194667 193.194667 0 0 1 193.024-193.024c106.410667 0 193.024 86.656 193.024 193.152s-86.613333 193.066667-193.024 193.066667h-4.48l-173.909333 124.202666c0 2.218667 0.170667 4.48 0.170666 6.784a144.725333 144.725333 0 0 1-144.64 144.896 145.578667 145.578667 0 0 1-142.122666-116.352L18.602667 651.52C79.445333 866.432 276.736 1024 511.104 1024c282.752 0 511.957333-229.248 511.957333-512S793.813333 0 511.104 0zM321.706667 776.96l-62.848-26.026667c11.178667 23.168 30.464 42.624 56.064 53.333334a108.842667 108.842667 0 0 0 142.378666-141.824 108.672 108.672 0 0 0-138.88-60.288l64.981334 26.88a80.128 80.128 0 0 1-61.653334 147.925333H321.706667z m487.04-396.928a128.810667 128.810667 0 0 0-128.64-128.64 128.64 128.64 0 1 0 128.64 128.64z m-224.981334-0.213333a96.597333 96.597333 0 1 1 193.322667 0 96.725333 96.725333 0 0 1-96.682667 96.64 96.597333 96.597333 0 0 1-96.64-96.64z" fill="#82b1ff" p-id="7250"></path></svg></a>
+      <a href="//steamcommunity.com/id/stevezmt/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Steam" ><svg t="1733311031811" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7249" width="24" height="24"><path d="M904 332.571429q0 57.714286-40.857143 98.571428T764.571429 472t-98.571429-40.857143T625.142857 332.571429t40.857143-98.571429T764.571429 193.142857t98.571428 40.857143T904 332.571429z m-440 424q0-59.428571-41.714286-101.142858t-101.142857-41.714285q-15.428571 0-30.857143 3.428571l59.428572 24q44 17.714286 62.571428 60.857143T413.142857 788.571429q-17.714286 44-61.142857 62.285714t-86.857143 0.571428q-12-4.571429-35.428571-14t-34.857143-14q18.285714 34.285714 52 55.142858t74.285714 20.857142q59.428571 0 101.142857-41.714285t41.714286-101.142857z m474.285714-423.428572q0-72-51.142857-123.142857T764 158.857143q-72.571429 0-123.714286 51.142857T589.142857 333.142857q0 72.571429 51.142857 123.428572t123.714286 50.857142q72 0 123.142857-50.857142t51.142857-123.428572z m85.714286 0q0 108-76.285714 184T764 593.142857l-249.714286 182.285714q-6.857143 73.714286-62.285714 124.571429t-130.857143 50.857143q-69.142857 0-122.285714-43.428572t-67.428572-109.714285L0 745.142857V500l222.285714 89.714286q45.142857-27.428571 98.857143-27.428572 7.428571 0 20 1.142857l162.285714-232.571428q1.142857-106.857143 77.428572-182.285714T764 73.142857q107.428571 0 183.714286 76.285714T1024 333.142857z" fill="currentColor" p-id="7250"></path></svg></a>
     
     
     
-      <a href="//www.zhihu.com/people/zhang-xian-sheng-70-9" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100"><i class="mdui-icon iconfont" translate="no">&#xe6c0;</i></a>
+      <a href="//www.zhihu.com/people/zhang-xian-sheng-70-9" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Zhihu"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M572.228571 189.828571V844.571429h68.571429l28.8 81.6L791.2 844.571429h150.285714V189.828571H572.228571z m283.085715 568h-68.457143l-85.828572 57.6-20.342857-57.6h-20.571428V279.2h195.085714v478.628571zM528.114286 483.314286H376.342857c2.4-51.314286 4.914286-119.2 7.542857-197.6h149.6l-0.114285-9.257143c0-0.685714-0.228571-16.8-2.628572-33.257143-2.4-17.142857-7.542857-39.885714-24-39.885714H255.771429c5.028571-23.542857 17.942857-79.657143 33.6-107.2l7.314285-12.8-14.742857-0.8c-0.914286 0-22.4-1.028571-47.314286 12.114285-40.8 21.714286-59.085714 64.457143-67.085714 96.457143-21.028571 83.542857-50.971429 141.6-63.657143 166.4-3.771429 7.314286-6.057143 11.657143-7.085714 14.628572-2.057143 5.6-0.914286 11.2 3.2 14.857143 12 10.857143 43.657143-3.314286 44-3.428572 0.685714-0.342857 1.485714-0.685714 2.514286-1.142857 15.885714-7.2 62.971429-28.571429 79.771428-96.571429h64.8c0.8 36.8 3.542857 158.171429 3.314286 197.6h-161.142857l-2.4 1.714286c-26.4 19.314286-34.857143 72.228571-35.2 74.514286l-1.6 10.514286h190.857143c-14.057143 89.485714-30.285714 129.6-38.857143 145.6-4.228571 8-8.342857 16-12.228572 23.771428-24.342857 48.228571-49.6 98.057143-144.342857 175.542857-4.114286 3.2-8 9.142857-5.485714 15.657143 2.742857 7.2 10.628571 10.4 28.114286 10.4 6.171429 0 13.485714-0.342857 22.171428-1.142857 57.028571-5.028571 115.2-20.571429 154.4-100.114286 19.428571-40.114286 36.228571-81.942857 50.171429-124.457143L494.857143 898.285714l5.714286-13.714285c0.914286-2.171429 21.714286-52.914286 5.828571-109.6l-0.571429-2.057143-123.542857-140.571429-25.142857 18.971429c7.314286-29.828571 12.114286-57.028571 14.285714-81.257143h181.371429v-9.142857c0-45.828571-21.142857-73.028571-21.942857-74.171429l-2.742857-3.428571z" fill="currentColor"></path></svg></a>
     
     
     
       <a href="//space.bilibili.com/474130186" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="bilibili" ><svg t="1733305965708" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5876" width="24" height="24"><path d="M306.005333 117.632L444.330667 256h135.296l138.368-138.325333a42.666667 42.666667 0 1 1 60.373333 60.373333l-78.037333 77.952L789.333333 256A149.333333 149.333333 0 0 1 938.666667 405.333333v341.333334a149.333333 149.333333 0 0 1-149.333334 149.333333h-554.666666A149.333333 149.333333 0 0 1 85.333333 746.666667v-341.333334A149.333333 149.333333 0 0 1 234.666667 256h88.96L245.632 177.962667a42.666667 42.666667 0 0 1 60.373333-60.373334zM789.333333 341.333333h-554.666666a64 64 0 0 0-63.701334 57.856L170.666667 405.333333v341.333334a64 64 0 0 0 57.856 63.701333L234.666667 810.666667h554.666666a64 64 0 0 0 63.701334-57.813334L853.333333 746.666667v-341.333334A64 64 0 0 0 789.333333 341.333333zM341.333333 469.333333a42.666667 42.666667 0 0 1 42.666667 42.666667v85.333333a42.666667 42.666667 0 1 1-85.333333 0v-85.333333a42.666667 42.666667 0 0 1 42.666666-42.666667z m341.333334 0a42.666667 42.666667 0 0 1 42.666666 42.666667v85.333333a42.666667 42.666667 0 1 1-85.333333 0v-85.333333a42.666667 42.666667 0 0 1 42.666667-42.666667z" p-id="5877" fill="currentColor"></path></svg></a>
     
     
-      <a href="tencent://message/?uin=3579946866&Menu=yes" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100"><i class="mdui-icon iconfont" translate="no">&#xe651;</i></a>
+      <a href="tencent://message/?uin=3579946866&Menu=yes" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="QQ"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M824.8 613.2c-16-51.4-34.4-94.6-62.7-165.3C766.5 262.2 689.3 112 511.5 112 331.7 112 256.2 265.2 261 447.9c-28.4 70.8-46.7 113.7-62.7 165.3-34 109.5-23 154.8-14.6 155.8 18 2.2 70.1-82.4 70.1-82.4 0 49 25.2 112.9 79.8 159-26.4 8.1-85.7 29.9-71.6 53.8 11.4 19.3 196.2 12.3 249.5 6.3 53.3 6 238.1 13 249.5-6.3 14.1-23.8-45.3-45.7-71.6-53.8 54.6-46.2 79.8-110.1 79.8-159 0 0 52.1 84.6 70.1 82.4 8.5-1.1 19.5-46.4-14.5-155.8z" fill="currentColor"></path></svg></a>
     
     
-      <a href="//t.me/SteveZMTstudios" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Telegram"><svg t="1733305965708" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3029" width="24" height="24"><path d="M883.612 145.595s82.887-32.335 75.979 46.192c-2.302 32.335-23.023 145.505-39.14 267.915L865.193 822.31s-4.604 53.12-46.048 62.36c-41.444 9.237-103.607-32.335-115.121-41.574-9.21-6.928-172.679-110.861-230.24-161.672-16.118-13.858-34.537-41.574 2.302-73.908l241.753-230.96c27.63-27.715 55.258-92.384-59.863-13.857L335.64 582.112s-36.839 23.095-105.91 2.309L80.073 538.229s-55.258-34.644 39.14-69.29c230.242-108.552 513.438-219.413 764.4-323.344z" p-id="3030" fill="currentColor"></path></svg></a>
+      <a href="//t.me/SteveZMTstudios" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Telegram"><svg t="1733305965708" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3029" width="24" height="24"><path d="M417.28 795.733333 429.226667 615.253333 756.906667 320C771.413333 306.773333 753.92 300.373333 734.72 311.893333L330.24 567.466667 155.306667 512C117.76 501.333333 117.333333 475.306667 163.84 456.533333L845.226667 193.706667C876.373333 179.626667 906.24 201.386667 894.293333 249.173333L778.24 795.733333C770.133333 834.56 746.666667 843.946667 714.24 826.026667L537.6 695.466667 452.693333 777.813333C442.88 787.626667 434.773333 795.733333 417.28 795.733333Z" p-id="3030" fill="currentColor"></path></svg></a>
     
     
     
-      <a href="//stevezmt.top/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Link"><svg t="1733313144945" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3527" width="24" height="24"><path d="M593.94368 715.648a10.688 10.688 0 0 0-14.976 0L424.21568 870.4c-71.68 71.68-192.576 79.232-271.68 0-79.232-79.232-71.616-200 0-271.616l154.752-154.752a10.688 10.688 0 0 0 0-15.04l-52.992-52.992a10.688 10.688 0 0 0-15.04 0L84.50368 530.688a287.872 287.872 0 0 0 0 407.488 288 288 0 0 0 407.488 0l154.752-154.752a10.688 10.688 0 0 0 0-15.04l-52.736-52.736z m344.384-631.168a288.256 288.256 0 0 1 0 407.616l-154.752 154.752a10.688 10.688 0 0 1-15.04 0l-52.992-52.992a10.688 10.688 0 0 1 0-15.104l154.752-154.688c71.68-71.68 79.232-192.448 0-271.68-79.104-79.232-200-71.68-271.68 0L443.92768 307.2a10.688 10.688 0 0 1-15.04 0l-52.864-52.864a10.688 10.688 0 0 1 0-15.04l154.88-154.752a287.872 287.872 0 0 1 407.424 0z m-296.32 240.896l52.672 52.736a10.688 10.688 0 0 1 0 15.04l-301.504 301.44a10.688 10.688 0 0 1-15.04 0l-52.736-52.672a10.688 10.688 0 0 1 0-15.04l301.632-301.504a10.688 10.688 0 0 1 15.04 0z" fill="currentColor" p-id="3528"></path></svg></a>
+      <a href="//stevezmt.top/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Link"><i class="mdui-icon material-icons" translate="no" style="transform: translate(-12px, -12px) rotate(45deg) ;">link</i></a>
     
   </div>
   <div class="mdui-p-y-1 mdui-text-center" translate="no">
     Copyright &copy; 2019 - 2026 Steve ZMT<br>
-    由 <a href="//hexo.io/" target="_blank" class="mdui-text-color-theme-accent">Hexo</a> 强力驱动  <a href="//icp.gov.moe/?keyword=20240571" target="_blank" class="mdui-text-color-theme-accent"><img style="height:1.5em;vertical-align:middle;" src="/images/loading.svg" data-original="https://icp.gov.moe/images/ico64.png"></a> <a href="//beian.miit.gov.cn/#/Integrated/index" target="_blank" class="mdui-text-color-theme-accent">浙ICP备2025213066号</a>
+    由 <a href="//hexo.io/" target="_blank" class="mdui-text-color-theme-accent">Hexo</a> 强力驱动  <a href="//icp.gov.moe/?keyword=20240571" target="_blank" class="mdui-text-color-theme-accent"><img style="height:1.5em;vertical-align:middle;" src="/images/loading.svg" data-original="https://icp.gov.moe/images/ico64.png" alt="萌ICP备20240571号"></a> <a href="//beian.miit.gov.cn/#/Integrated/index" target="_blank" class="mdui-text-color-theme-accent">浙ICP备2025213066号</a>
     <br>
-      <span id="busuanzi_container_site_pv" style="display: none;"><i class="iconfont" translate="no">&#xe7fd;</i> <span id="busuanzi_value_site_pv"></span></span> &nbsp;&nbsp;
-      <span id="busuanzi_container_site_uv" style="display: none;"><i class="iconfont" translate="no">&#xe601;</i> <span id="busuanzi_value_site_uv"></span></span>
+      <span id="busuanzi_container_site_pv" style="display: none;"><i class="mdui-icon material-icons" translate="no">remove_red_eye</i> <span id="busuanzi_value_site_pv"></span></span> &nbsp;&nbsp;
+      <span id="busuanzi_container_site_uv" style="display: none;"><i class="mdui-icon material-icons" translate="no">group</i> <span id="busuanzi_value_site_uv"></span></span>
     
   </div>
 </footer>
@@ -2901,19 +3428,29 @@ function blobToBase64(blob) {
       <circle class="progress-ring__circle mdui-text-color-theme-a100" stroke="currentColor" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
     </svg>
   </div>
-  
+  <!-- 
 <script src="/js/mdui.js"></script>
 <script src="/js/script.js"></script>
 <script src="/js/lightbox.js"></script>
 <script src="/js/pjax.js"></script>
+ -->
+   <script src="https://s4.zstatic.net/npm/mdui@1.0.2/dist/js/mdui.min.js"
+        crossorigin="anonymous"
+        integrity="sha384-Iw/ABpFbyL5jmtL3QSGm+kpo+Rnj0Cs4NoQm69VmGC7j4pcv5MbN55KVNMMyB4J6"
+        onerror="this.onerror=null; this.src='/js/mdui.js';"></script>
+<script>
+  // fallback
+  if (typeof window.mdui === 'undefined') {
+    var script = document.createElement('script');
+    script.src = '/js/mdui.js';
+    document.body.appendChild(script);
+  }
+</script>
 
-  <script>
-    // Remove initial animation class
-    setTimeout(function() {
-      var main = document.getElementById('main');
-      if (main) main.classList.remove('pjax-in');
-    }, 300);
-  </script>
+<script src="/js/script.js"></script>
+<script src="/js/lightbox.js"></script>
+<script src="/js/pjax.js"></script>
+
   
 <script src="/custom.js"></script>
 

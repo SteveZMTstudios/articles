@@ -135,8 +135,9 @@
     <!-- <meta http-equiv="refresh" content="2; url=/k?compat=1&noscript=1" /> -->
     <div style="background:#ff9800;color:#000;padding:8px;font-size:13px;text-align:center;">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" style="vertical-align:middle;width:1.5em;height:1.5em;"><path d="M791-55 280-566l-87 87 183 183-56 56L80-480l143-143L55-791l57-57 736 736-57 57Zm-54-282-57-57 87-87-183-183 56-56 240 240-143 143Z"/></svg>
-      灾难性错误: 浏览器未启用Javascript。绝大多数功能都将无法正确运作。
-      <a href="https://www.enable-javascript.com/" target="_blank">启用Javascript</a>
+      关键错误: 浏览器未启用Javascript。绝大多数功能都将无法正确运作。
+      <a href="https://www.enable-javascript.com/" target="_blank">了解如何启用Javascript</a>
+      <a href="/atom.xml" style="margin-left:16px;">访问源视图</a>
     </div>
   </noscript>
 
@@ -170,7 +171,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774589894803_0_compressed.jpg">
 
-  <meta name="keywords" content=",安卓,开源,root">
+  <meta name="keywords" content=",开源,root,安卓">
   <meta name="format-detection" content="telephone=no,email=no">
   <meta name="theme-color" content="#448AFF">
 
@@ -199,8 +200,11 @@
   
   <link rel="preload" as="image" href="/images/random/material-3.png">
 
-  
-<link rel="stylesheet" href="/css/mdui.css">
+<link rel="stylesheet" 
+      href="https://s4.zstatic.net/npm/mdui@1.0.2/dist/css/mdui.min.css"
+      crossorigin="anonymous"
+      integrity="sha384-wuqJ3gKnD2BDa/kF14f6SECESfcvVTsNruuVi3BOAk2mNDIOn/uvHdd+eMK7FY0b"
+      onerror="this.onerror=null; this.href='/css/mdui.css';">  
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/lightbox.css">
 
@@ -210,11 +214,13 @@
 <meta name="generator" content="Hexo 8.1.2"></head>
 
 <body class="mdui-appbar-with-toolbar mdui-theme-primary-indigo mdui-theme-accent-blue">
+  <a id="skip-to-content" href="#main" class="mdui-sr-only" aria-label="跳转到内容">跳转到内容</a>
   <script>
     window.__SITE_ASSET_CONFIG__ = {
       analyticsId: 'G-T404DHJEEZ',
       busuanziSrc: '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js',
       gitalkCss: '//gcore.jsdelivr.net/npm/gitalk@1/dist/gitalk.css',
+      gitalkMduiCss: '/css/gitalk-mdui.css',
       gitalkSrc: '//gcore.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js',
       gitalkBridgeSrc: '//sharepoint.cf.stevezmt.top/js/3rd-party/gitalk-cn.min.js'
     };
@@ -297,7 +303,7 @@
   
   <main
     id="main"
-    class="mdui-m-t-5 pjax-in"
+    class="mdui-m-t-5"
     data-page-type="post"
     data-is-home="0"
     data-is-post="1"
@@ -310,11 +316,11 @@
   <style>#main article .mdui-card-content .text-center{text-align:center!important}</style>
   <article class="mdui-card mdui-m-b-5">
     <header class="mdui-card-media">
-      <img src="/images/random/material-3.png" no-lazy fetchpriority="high" width="1280" height="720" decoding="async" style="max-height: 240px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;" alt="Ticwatch Pro 3 Ultra 的苦痛之路">
+      <img src="/images/loading.svg" data-original="/images/random/material-3.png" fetchpriority="high" width="1280" height="720" decoding="async" style="max-height: 240px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;" alt="Ticwatch Pro 3 Ultra 的苦痛之路">
       <div class="mdui-card-media-covered">
         <div class="mdui-card-primary">
             <div class="mdui-card-primary-title"><h1 style="margin: 0; font-size: inherit; font-weight: inherit;">Ticwatch Pro 3 Ultra 的苦痛之路</h1></div>
-          <div class="mdui-card-primary-subtitle"><i class="iconfont" translate="no">&#xe697;</i> 2026-03-27 / <i class="iconfont" translate="no">&#xe601;</i> Steve ZMT &nbsp;&nbsp; <span id="busuanzi_container_page_pv" style="display: none;"><i class="iconfont" translate="no">&#xe7fd;</i> <span id="busuanzi_value_page_pv"></span></span></div>
+          <div class="mdui-card-primary-subtitle"><i class="mdui-icon material-icons" translate="no">today</i> 2026-03-27 / <i class="mdui-icon material-icons" translate="no">person</i> Steve ZMT &nbsp;&nbsp; <span id="busuanzi_container_page_pv" style="display: none;"><i class="mdui-icon material-icons" translate="no">remove_red_eye</i> <span id="busuanzi_value_page_pv"></span></span></div>
         </div>
       </div>
       <div class="mdui-card-menu">
@@ -447,14 +453,14 @@
 <span id="more"></span>
 
 
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774589894803_0_compressed.jpg" width="900" height="1600" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774589894803_0_compressed.jpg" width="900" height="1600" alt="" title="" style="aspect-ratio:900/1600">
 
 <p>就这样，史蒂夫蒸馒头的一周完全被毁掉了…</p>
 <h2 id="第一关：充电和…-这尼玛什么固件？？？"><a href="#第一关：充电和…-这尼玛什么固件？？？" class="headerlink" title="第一关：充电和….这尼玛什么固件？？？"></a>第一关：充电和….这尼玛什么固件？？？</h2><p>开箱到手发现卖家就充了30%的电，行吧，大概够用？刚好赶上上课，就把手表带去上课顺便研究一下系统。</p>
 <p>因为是wearos2国内版，所以还是下载<a target="_blank" rel="noopener" href="https://sj.qq.com/appdetail/com.google.android.wearable.app.cn">WearOS by Google 中国版</a>，蓝牙对上之后初始化，然后研究系统和手机app…</p>
 <p>状态栏有个很碍眼的无Sim卡图标，应用列表里面还有一个esim助理？再仔细一看国内御三家运营商早就凉掉了，没有一家能绑定ticwatch的。</p>
 <p>看看公交卡包，ok <code>CPLC为空</code></p>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592441246_0_compressed.jpg" width="899" height="1600" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592441246_0_compressed.jpg" width="899" height="1600" alt="" title="" style="aspect-ratio:899/1600">
 
 <p>门禁卡也一样写不进去。</p>
 <p>得，当个大号手环好了。</p>
@@ -472,15 +478,15 @@
 <p>千万不要学我这样用热熔胶糊线！xda上介绍了<a target="_blank" rel="noopener" href="https://xdaforums.com/t/guide-how-to-make-data-cable-for-ticwatch-pro-3-5-the-easiest-ever.4648785/">一种更加方便的方式</a>但是不是很稳，或在reddit上找有大佬制作的3D模具然后打印。当然闲鱼上好像也有卖，我不确定。</p>
 </blockquote>
 <p>把固件dump出来之后，找到了<a target="_blank" rel="noopener" href="https://wear.onetm.ovh/en/OneOSWear/downloads/rubyfish">国际版的固件</a>，开刷</p>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592140291_0_compressed.jpg" width="927" height="632" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592140291_0_compressed.jpg" width="927" height="632" alt="" title="" style="aspect-ratio:927/632">
 
 <p>即使找到了包我也依旧踌躇，如果这确实是没有esim的ticwatch pro 3 ultra，那它的设备代号就应该是<code>rubyfish</code>,然而呢？</p>
 <p>拜托这谁看了不犹豫.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell</span><br></pre></td></tr></table></figure>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592356780_0_compressed.jpg" width="1600" height="900" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592356780_0_compressed.jpg" width="1600" height="900" alt="" title="" style="aspect-ratio:1600/900">
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">fastboot getvar all</span><br></pre></td></tr></table></figure>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592473967_0_compressed.jpg" width="1600" height="900" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774592473967_0_compressed.jpg" width="1600" height="900" alt="" title="" style="aspect-ratio:1600/900">
 
 <p>怎么看怎么不像。以防圈外人不懂，product不对通常不能通刷，会出大问题。</p>
 <p>又在网上找了各路帖子和文章，感觉这个rover很可能就是卖家刷的国行，包里有aboot，给fastboot也覆盖了。</p>
@@ -527,7 +533,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb sideload update.zip</span><br></pre></td></tr></table></figure>
 
 <p>然后千万不要动线。稍等一会等电脑上显示 <code>Total xfer: 2.xx</code>字样，手表显示<code>Install From ADB complete</code>之后，就可以重启到系统体验wearos3了。</p>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774684145065_0_compressed.jpg" width="1279" height="1112" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774684145065_0_compressed.jpg" width="1279" height="1112" alt="" title="" style="aspect-ratio:1279/1112">
 
 <p>btw手机最好root过，因为要装<a target="_blank" rel="noopener" href="https://github.com/fei-ke/unlock-cn-gms">unlock-cn-gms模块</a>，不然手机没法和手表配对</p>
 <p>手机靠近手表，下载一个<a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.mobvoi.companion.at">Mobvoi Health</a></p>
@@ -567,13 +573,13 @@
 <h2 id="怎么root还这么费劲？"><a href="#怎么root还这么费劲？" class="headerlink" title="怎么root还这么费劲？"></a>怎么root还这么费劲？</h2><p>想试试能不能模拟门卡刷小区，很明显这需要root。</p>
 <p>再度解锁引导加载，装上magisk</p>
 <p>ok，ramdisk 没有在boot里面。</p>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774686118247_0_compressed.jpg" width="1600" height="1199" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774686118247_0_compressed.jpg" width="1600" height="1199" alt="" title="" style="aspect-ratio:1600/1199">
 
 <p>完全没有问题，patch recovery就好了。</p>
 <p>recovery一进系统就会被<code>/vendor/bin/install-recovery.sh</code>还原</p>
 <p>没事，把<code>vendor</code>挂载到wsl Ubuntu下面修改就好了。</p>
 <p>但是我就不明白了，我都修改那么多字节了怎么FEC还能纠错回来的啊</p>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774686265039_0_compressed.jpg" width="1280" height="365" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774686265039_0_compressed.jpg" width="1280" height="365" alt="" title="" style="aspect-ratio:1280/365">
 
 <p>没话讲，干掉vbmeta</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img</span><br></pre></td></tr></table></figure>
@@ -584,7 +590,7 @@
 <p>shizuku_daemon在后台虽然只有30多兆的内存占用，但是还是捉襟见肘，wearos自己的软件包安装程序根本没法安装app，稍微<a target="_blank" rel="noopener" href="https://github.com/SteveZMTstudios/PackageInstaller/releases/latest">改了一下</a>特轻量的<a target="_blank" rel="noopener" href="https://github.com/vvb2060/PackageInstaller">shizuku安装器</a>，让它直接用root权限安装app，省得多装一个app还常驻后台耗电。</p>
 <p>感谢<a target="_blank" rel="noopener" href="https://github.com/vvb2060">vvb2060</a>。</p>
 <p>不过150买个带屏幕的openpgp card，webauthn，oauth，还能测量运动和聊qq刷支付宝，感觉还是比三百多的yubikey划算。</p>
-<img src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774686649564_0_compressed.jpg" width="1199" height="1600" alt="" title="">
+<img  src="/images/loading.svg" data-original="https://blog.stevezmt.top/images/blog/ticwatch-ruby-fishy/img_1774686649564_0_compressed.jpg" width="1199" height="1600" alt="" title="" style="aspect-ratio:1199/1600">
 
 
 
@@ -957,7 +963,7 @@
                <span class="notbyai-extra" style="background-image: url('/images/extra.svg')" aria-hidden="true"></span>
           -->
           <img src="/images/loading.svg" data-original="//mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1.8em;max-height:1.8em;margin-left: .08em;"><img src="/images/loading.svg" data-original="//mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1.8em;max-height:1.8em;margin-left: .08em;"><img src="/images/loading.svg" data-original="//mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1.8em;max-height:1.8em;margin-left: .08em;"><img src="/images/loading.svg" data-original="//mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1.8em;max-height:1.8em;margin-left: .08em;">
-          <a target="_blank" rel="noopener" href="//notbyai.fyi"><span class="notbyai-icon" role="img"></span></a>
+          <a target="_blank" rel="noopener" href="//notbyai.fyi"><span class="notbyai-icon" role="img" aria-label="真人创作，非 AI 生成"></span></a>
         </div>
         
       </div>
@@ -1081,20 +1087,28 @@
     window.__page_has_toc__ = true;
 
     function buildTocFromHeadings() {
-      // 清理旧的容器（如果存在）
+      // 清理旧的事件监听和容器
+      if (window.__tocScrollHandler__) {
+        window.removeEventListener('scroll', window.__tocScrollHandler__);
+        window.__tocScrollHandler__ = null;
+      }
       try {
-        var old = document.getElementById('toc-fab-container');
-        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var oldDesktop = document.getElementById('toc-desktop-container');
+        if (oldDesktop && oldDesktop.parentNode) oldDesktop.parentNode.removeChild(oldDesktop);
+        var oldFab = document.getElementById('toc-fab-container');
+        if (oldFab && oldFab.parentNode) oldFab.parentNode.removeChild(oldFab);
+        var oldMenu = document.getElementById('toc-menu');
+        if (oldMenu && oldMenu.parentNode) oldMenu.parentNode.removeChild(oldMenu);
       } catch(e) {}
 
-      if (!window.__page_has_toc__) return; // 未启用则直接返回
+      if (!window.__page_has_toc__) return;
 
       var content = document.querySelector('#main article .mdui-card-content');
       if (!content) return;
       var headings = content.querySelectorAll('h2, h3, h4, h5, h6');
-      if (!headings || headings.length === 0) return; // 无标题则不展示
+      if (!headings || headings.length === 0) return;
 
-      // 构建 TOC 列表（保持原有 .toc 结构样式）
+      // 构建 TOC 结构
       function getLevel(h){ var t = parseInt(h.tagName.replace('H',''), 10); return isNaN(t)?6:t; }
       var rootOl = document.createElement('ol');
       rootOl.className = 'toc';
@@ -1103,12 +1117,11 @@
       var olStack = [rootOl];
 
       headings.forEach(function(h){
-        if (!h.id) return; // 没有 id 的标题跳过
+        if (!h.id) return;
         var level = getLevel(h);
-        if (currentLevel === 0) currentLevel = level; // 初始化基准层级
+        if (currentLevel === 0) currentLevel = level;
 
         if (level > currentLevel) {
-          // 下钻：创建子 ol，直到匹配层级
           for (var i = currentLevel; i < level; i++) {
             var childOl = document.createElement('ol');
             childOl.className = 'toc-child';
@@ -1120,7 +1133,6 @@
           }
           currentLevel = level;
         } else if (level < currentLevel) {
-          // 回退：弹栈到目标层级
           for (var j = currentLevel; j > level; j--) {
             olStack.pop();
           }
@@ -1133,6 +1145,7 @@
         var a = document.createElement('a');
         a.className = 'toc-link';
         a.href = '#' + encodeURIComponent(h.id);
+        a.title = h.textContent || h.innerText || '';
         var span = document.createElement('span');
         span.className = 'toc-text';
         span.textContent = h.textContent || h.innerText || '';
@@ -1141,51 +1154,156 @@
         currentOl.appendChild(li);
       });
 
-      // 不生成空 TOC
       if (!rootOl.children.length) return;
 
-      // 生成浮动按钮 + 菜单（保持原有样式）
-      var container = document.createElement('div');
-      container.id = 'toc-fab-container';
-      container.setAttribute('aria-hidden', 'false');
-      container.style.position = 'fixed';
-      container.style.right = '16px';
-      container.style.top = '30%';
-      container.style.zIndex = '4999';
+      // 1. 生成超宽屏贴靠侧边栏目录 (>= 1440px)
+      var desktopRootOl = rootOl.cloneNode(true);
+      var desktopContainer = document.createElement('aside');
+      desktopContainer.id = 'toc-desktop-container';
+
+      var desktopSticky = document.createElement('div');
+      desktopSticky.className = 'toc-desktop-sticky';
+
+      var desktopCard = document.createElement('div');
+      desktopCard.className = 'toc-desktop-card';
+      desktopCard.appendChild(desktopRootOl);
+
+      desktopSticky.appendChild(desktopCard);
+      desktopContainer.appendChild(desktopSticky);
+
+      // 挂载到正文内容卡片内部，使其与正文顶端对齐并在正文范围内固钉滚动
+      content.appendChild(desktopContainer);
+
+      // 2. 生成中窄屏与移动端悬浮按钮 + 菜单 (< 1440px)
+      var fabContainer = document.createElement('div');
+      fabContainer.id = 'toc-fab-container';
+      fabContainer.setAttribute('aria-hidden', 'false');
 
       var btn = document.createElement('button');
-      btn.className = 'mdui-fab mdui-fab-mini mdui-ripple';
-      btn.style.background = '#75757575';
+      btn.id = 'toc-fab-btn';
+      btn.className = 'mdui-fab mdui-fab-mini mdui-ripple mdui-color-transparent';
       btn.setAttribute('mdui-menu', "{target: '#toc-menu'}");
       btn.setAttribute('aria-label', '目录');
-      btn.innerHTML = '<i class="mdui-icon material-icons" translate="no">toc<\/i>';
+      btn.innerHTML = '<i class="mdui-icon material-icons" translate="no">toc</i>';
 
       var menu = document.createElement('ul');
       menu.className = 'mdui-menu';
       menu.id = 'toc-menu';
+
       var liWrap = document.createElement('li');
       liWrap.className = 'mdui-menu-item';
       liWrap.setAttribute('disabled', '');
+      liWrap.style.cursor = 'default';
       liWrap.appendChild(rootOl);
       menu.appendChild(liWrap);
 
-      container.appendChild(btn);
-      container.appendChild(menu);
-      document.body.appendChild(container);
+      fabContainer.appendChild(btn);
+      fabContainer.appendChild(menu);
+      document.body.appendChild(fabContainer);
 
-      // 初始化 MDUI 组件
+      menu.addEventListener('open.mdui.menu', function() {
+        btn.classList.add('is-open');
+      });
+      menu.addEventListener('close.mdui.menu', function() {
+        btn.classList.remove('is-open');
+      });
+
+      // 初始化 MDUI
       try { if (window.mdui && typeof mdui.mutation === 'function') mdui.mutation(); } catch(e) {}
 
-      // 点击目录项后关闭菜单（可选优化）
-      menu.addEventListener('click', function(e){
+      // 点击平滑滚动定位（预留 64px AppBar 偏移）
+      function handleTocClick(e) {
         var a = e.target.closest('a.toc-link');
         if (!a) return;
-        // 让 MDUI 菜单关闭
-        try {
-          var inst = mdui.Menu.get(btn);
-          if (inst) inst.close();
-        } catch(e) {}
-      });
+        var href = a.getAttribute('href');
+        if (!href || href.indexOf('#') === -1) return;
+        var targetId = decodeURIComponent(href.slice(href.indexOf('#') + 1));
+        var targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          var appbarHeight = 64;
+          var targetTop = targetEl.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - appbarHeight - 16;
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+          });
+          if (history.pushState) {
+            history.pushState(null, '', '#' + encodeURIComponent(targetId));
+          }
+          // 关闭移动端菜单
+          try {
+            var inst = mdui.Menu.get(btn);
+            if (inst) inst.close();
+          } catch(err) {}
+        }
+      }
+
+      desktopContainer.addEventListener('click', handleTocClick);
+      menu.addEventListener('click', handleTocClick);
+
+      // 阅读位置高亮与滚动跟随 (Scroll Spy)
+      var scrollTicking = false;
+      function updateActiveHeading() {
+        scrollTicking = false;
+        var topOffset = 100;
+        var activeHeading = null;
+        var isBottom = (window.innerHeight + (window.pageYOffset || document.documentElement.scrollTop)) >= (document.documentElement.scrollHeight - 50);
+
+        if (isBottom && headings.length > 0) {
+          activeHeading = headings[headings.length - 1];
+        } else {
+          for (var i = 0; i < headings.length; i++) {
+            var h = headings[i];
+            var rect = h.getBoundingClientRect();
+            if (rect.top <= topOffset) {
+              activeHeading = h;
+            } else {
+              break;
+            }
+          }
+          if (!activeHeading && headings.length > 0) {
+            activeHeading = headings[0];
+          }
+        }
+
+        var activeId = activeHeading && activeHeading.id ? activeHeading.id : '';
+        if (!activeId) return;
+
+        var allTocLinks = document.querySelectorAll('.toc-link');
+        var targetHref = '#' + encodeURIComponent(activeId);
+        var activeDesktopLink = null;
+
+        allTocLinks.forEach(function(link) {
+          if (link.getAttribute('href') === targetHref) {
+            link.classList.add('is-active');
+            if (link.closest('#toc-desktop-container')) {
+              activeDesktopLink = link;
+            }
+          } else {
+            link.classList.remove('is-active');
+          }
+        });
+
+        if (activeDesktopLink && desktopCard) {
+          var linkOffsetTop = activeDesktopLink.offsetTop;
+          var cardScroll = desktopCard.scrollTop;
+          var cardHeight = desktopCard.clientHeight;
+          if (linkOffsetTop < cardScroll || linkOffsetTop > cardScroll + cardHeight - 40) {
+            desktopCard.scrollTop = Math.max(0, linkOffsetTop - cardHeight / 3);
+          }
+        }
+      }
+
+      function onScroll() {
+        if (!scrollTicking) {
+          requestAnimationFrame(updateActiveHeading);
+          scrollTicking = true;
+        }
+      }
+
+      window.__tocScrollHandler__ = onScroll;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      updateActiveHeading();
     }
 
     // 初次与 PJAX 切换后重建
@@ -1199,7 +1317,7 @@
 
   <nav id="paginator">
     
-      <a rel="prev" class="extend prev" href="/2026/04/13/wsl-gpg.exe/" style="display:flex;align-items:center;gap:12px;">
+      <a rel="prev" data-pjax-nav="prev" class="extend prev" href="/2026/04/13/wsl-gpg.exe/" style="display:flex;align-items:center;gap:12px;">
         <button aria-label="prev" class="mdui-btn mdui-btn-raised mdui-btn-icon mdui-ripple"><i class="mdui-icon material-icons" translate="no">arrow_back</i></button>
         <span style="display:flex;flex-direction:column;align-items:flex-start;">
           <small class=" prev-title-responsive" style="font-size:12px;opacity:.7;">上一篇</small>
@@ -1217,7 +1335,7 @@
     
     <div class="spacer"></div>
     
-      <a rel="next" class="extend next" href="/2025/12/12/2025-yearly-summit/" style="display:flex;align-items:center;gap:12px;">
+      <a rel="next" data-pjax-nav="next" class="extend next" href="/2025/12/12/2025-yearly-summit/" style="display:flex;align-items:center;gap:12px;">
         <span style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;">
           <small style="font-size:12px;opacity:.7;">下一篇</small>
           <span style="display:block;">2025 年度总结</span>
@@ -1233,7 +1351,7 @@
   <aside id="sidebar" class="mdui-drawer mdui-drawer-full-height">
   <script data-pjax>var a=localStorage.getItem("mdui-drawer-close");if(a){document.getElementById("sidebar").className+=" mdui-drawer-close"};</script>
   <div class="mdui-grid-tile">
-    <img no-lazy src="/images/banner.png" style="height: 160px;">
+    <img no-lazy src="/images/banner.png" style="height: 160px;" alt="">
     <img no-lazy src="/images/avatar.jpg@128x128.jpg" class="avatar-animation" alt="Avatar" style="position: absolute; top: 10%; left: 24px; width: 64px; height: 64px; border: 2px solid #fff; border-radius: 50%;">
     <button class="mdui-btn mdui-btn-icon" id="theme-toggle" mdui-tooltip="{content: '切换主题'}" type="button" style="position: absolute; top: 10px; right: 10px;"><i class="mdui-icon material-icons" translate="no" style="color: white;">brightness_4</i></button>
     <div class="mdui-grid-tile-actions">
@@ -1366,42 +1484,44 @@
 <footer id="footer" class="mdui-m-t-5 mdui-p-y-3 mdui-color-theme">
   <div class="mdui-p-y-0 mdui-text-center">
     
+      <a href="//twitter.com/stevezmtstudios" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Twitter"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M390.097455 157.370182l170.181818 228.119273 195.525818-228.119273h110.824727L611.851636 454.609455l299.112728 400.942545h-232.727273l-190.836364-255.767273-219.205818 255.767273h-110.824727l278.481454-324.898909-278.481454-373.294546h232.727273z m177.396363 348.974545l-35.723636 41.693091L711.586909 789.061818h66.804364L567.505455 506.356364zM356.736 223.872h-66.816l190.277818 255.045818 35.723637-41.669818-159.185455-213.376z" fill="currentColor"></path></svg></a>
     
     
     
     
     
     
-      <a href="//github.com/stevezmtstudios/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100"><i class="mdui-icon iconfont" translate="no">&#xe7ab;</i></a>
+    
+      <a href="//github.com/stevezmtstudios/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="GitHub"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9 23.5 23.2 38.1 55.4 38.1 91v112.5c0.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z" fill="currentColor"></path></svg></a>
     
     
-      <a href="//steamcommunity.com/id/stevezmt/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Steam" ><svg t="1733311031811" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7249" width="24" height="24"><path d="M511.104 0C242.261333 0 21.802667 207.36 0.938667 470.912l274.432 113.408a144.512 144.512 0 0 1 81.578666-25.173333c2.688 0 5.333333 0.170667 8.021334 0.256l122.069333-176.725334V380.16a193.194667 193.194667 0 0 1 193.024-193.024c106.410667 0 193.024 86.656 193.024 193.152s-86.613333 193.066667-193.024 193.066667h-4.48l-173.909333 124.202666c0 2.218667 0.170667 4.48 0.170666 6.784a144.725333 144.725333 0 0 1-144.64 144.896 145.578667 145.578667 0 0 1-142.122666-116.352L18.602667 651.52C79.445333 866.432 276.736 1024 511.104 1024c282.752 0 511.957333-229.248 511.957333-512S793.813333 0 511.104 0zM321.706667 776.96l-62.848-26.026667c11.178667 23.168 30.464 42.624 56.064 53.333334a108.842667 108.842667 0 0 0 142.378666-141.824 108.672 108.672 0 0 0-138.88-60.288l64.981334 26.88a80.128 80.128 0 0 1-61.653334 147.925333H321.706667z m487.04-396.928a128.810667 128.810667 0 0 0-128.64-128.64 128.64 128.64 0 1 0 128.64 128.64z m-224.981334-0.213333a96.597333 96.597333 0 1 1 193.322667 0 96.725333 96.725333 0 0 1-96.682667 96.64 96.597333 96.597333 0 0 1-96.64-96.64z" fill="#82b1ff" p-id="7250"></path></svg></a>
+      <a href="//steamcommunity.com/id/stevezmt/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Steam" ><svg t="1733311031811" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7249" width="24" height="24"><path d="M904 332.571429q0 57.714286-40.857143 98.571428T764.571429 472t-98.571429-40.857143T625.142857 332.571429t40.857143-98.571429T764.571429 193.142857t98.571428 40.857143T904 332.571429z m-440 424q0-59.428571-41.714286-101.142858t-101.142857-41.714285q-15.428571 0-30.857143 3.428571l59.428572 24q44 17.714286 62.571428 60.857143T413.142857 788.571429q-17.714286 44-61.142857 62.285714t-86.857143 0.571428q-12-4.571429-35.428571-14t-34.857143-14q18.285714 34.285714 52 55.142858t74.285714 20.857142q59.428571 0 101.142857-41.714285t41.714286-101.142857z m474.285714-423.428572q0-72-51.142857-123.142857T764 158.857143q-72.571429 0-123.714286 51.142857T589.142857 333.142857q0 72.571429 51.142857 123.428572t123.714286 50.857142q72 0 123.142857-50.857142t51.142857-123.428572z m85.714286 0q0 108-76.285714 184T764 593.142857l-249.714286 182.285714q-6.857143 73.714286-62.285714 124.571429t-130.857143 50.857143q-69.142857 0-122.285714-43.428572t-67.428572-109.714285L0 745.142857V500l222.285714 89.714286q45.142857-27.428571 98.857143-27.428572 7.428571 0 20 1.142857l162.285714-232.571428q1.142857-106.857143 77.428572-182.285714T764 73.142857q107.428571 0 183.714286 76.285714T1024 333.142857z" fill="currentColor" p-id="7250"></path></svg></a>
     
     
     
-      <a href="//www.zhihu.com/people/zhang-xian-sheng-70-9" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100"><i class="mdui-icon iconfont" translate="no">&#xe6c0;</i></a>
+      <a href="//www.zhihu.com/people/zhang-xian-sheng-70-9" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Zhihu"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M572.228571 189.828571V844.571429h68.571429l28.8 81.6L791.2 844.571429h150.285714V189.828571H572.228571z m283.085715 568h-68.457143l-85.828572 57.6-20.342857-57.6h-20.571428V279.2h195.085714v478.628571zM528.114286 483.314286H376.342857c2.4-51.314286 4.914286-119.2 7.542857-197.6h149.6l-0.114285-9.257143c0-0.685714-0.228571-16.8-2.628572-33.257143-2.4-17.142857-7.542857-39.885714-24-39.885714H255.771429c5.028571-23.542857 17.942857-79.657143 33.6-107.2l7.314285-12.8-14.742857-0.8c-0.914286 0-22.4-1.028571-47.314286 12.114285-40.8 21.714286-59.085714 64.457143-67.085714 96.457143-21.028571 83.542857-50.971429 141.6-63.657143 166.4-3.771429 7.314286-6.057143 11.657143-7.085714 14.628572-2.057143 5.6-0.914286 11.2 3.2 14.857143 12 10.857143 43.657143-3.314286 44-3.428572 0.685714-0.342857 1.485714-0.685714 2.514286-1.142857 15.885714-7.2 62.971429-28.571429 79.771428-96.571429h64.8c0.8 36.8 3.542857 158.171429 3.314286 197.6h-161.142857l-2.4 1.714286c-26.4 19.314286-34.857143 72.228571-35.2 74.514286l-1.6 10.514286h190.857143c-14.057143 89.485714-30.285714 129.6-38.857143 145.6-4.228571 8-8.342857 16-12.228572 23.771428-24.342857 48.228571-49.6 98.057143-144.342857 175.542857-4.114286 3.2-8 9.142857-5.485714 15.657143 2.742857 7.2 10.628571 10.4 28.114286 10.4 6.171429 0 13.485714-0.342857 22.171428-1.142857 57.028571-5.028571 115.2-20.571429 154.4-100.114286 19.428571-40.114286 36.228571-81.942857 50.171429-124.457143L494.857143 898.285714l5.714286-13.714285c0.914286-2.171429 21.714286-52.914286 5.828571-109.6l-0.571429-2.057143-123.542857-140.571429-25.142857 18.971429c7.314286-29.828571 12.114286-57.028571 14.285714-81.257143h181.371429v-9.142857c0-45.828571-21.142857-73.028571-21.942857-74.171429l-2.742857-3.428571z" fill="currentColor"></path></svg></a>
     
     
     
       <a href="//space.bilibili.com/474130186" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="bilibili" ><svg t="1733305965708" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5876" width="24" height="24"><path d="M306.005333 117.632L444.330667 256h135.296l138.368-138.325333a42.666667 42.666667 0 1 1 60.373333 60.373333l-78.037333 77.952L789.333333 256A149.333333 149.333333 0 0 1 938.666667 405.333333v341.333334a149.333333 149.333333 0 0 1-149.333334 149.333333h-554.666666A149.333333 149.333333 0 0 1 85.333333 746.666667v-341.333334A149.333333 149.333333 0 0 1 234.666667 256h88.96L245.632 177.962667a42.666667 42.666667 0 0 1 60.373333-60.373334zM789.333333 341.333333h-554.666666a64 64 0 0 0-63.701334 57.856L170.666667 405.333333v341.333334a64 64 0 0 0 57.856 63.701333L234.666667 810.666667h554.666666a64 64 0 0 0 63.701334-57.813334L853.333333 746.666667v-341.333334A64 64 0 0 0 789.333333 341.333333zM341.333333 469.333333a42.666667 42.666667 0 0 1 42.666667 42.666667v85.333333a42.666667 42.666667 0 1 1-85.333333 0v-85.333333a42.666667 42.666667 0 0 1 42.666666-42.666667z m341.333334 0a42.666667 42.666667 0 0 1 42.666666 42.666667v85.333333a42.666667 42.666667 0 1 1-85.333333 0v-85.333333a42.666667 42.666667 0 0 1 42.666667-42.666667z" p-id="5877" fill="currentColor"></path></svg></a>
     
     
-      <a href="tencent://message/?uin=3579946866&Menu=yes" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100"><i class="mdui-icon iconfont" translate="no">&#xe651;</i></a>
+      <a href="tencent://message/?uin=3579946866&Menu=yes" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="QQ"><svg class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M824.8 613.2c-16-51.4-34.4-94.6-62.7-165.3C766.5 262.2 689.3 112 511.5 112 331.7 112 256.2 265.2 261 447.9c-28.4 70.8-46.7 113.7-62.7 165.3-34 109.5-23 154.8-14.6 155.8 18 2.2 70.1-82.4 70.1-82.4 0 49 25.2 112.9 79.8 159-26.4 8.1-85.7 29.9-71.6 53.8 11.4 19.3 196.2 12.3 249.5 6.3 53.3 6 238.1 13 249.5-6.3 14.1-23.8-45.3-45.7-71.6-53.8 54.6-46.2 79.8-110.1 79.8-159 0 0 52.1 84.6 70.1 82.4 8.5-1.1 19.5-46.4-14.5-155.8z" fill="currentColor"></path></svg></a>
     
     
-      <a href="//t.me/SteveZMTstudios" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Telegram"><svg t="1733305965708" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3029" width="24" height="24"><path d="M883.612 145.595s82.887-32.335 75.979 46.192c-2.302 32.335-23.023 145.505-39.14 267.915L865.193 822.31s-4.604 53.12-46.048 62.36c-41.444 9.237-103.607-32.335-115.121-41.574-9.21-6.928-172.679-110.861-230.24-161.672-16.118-13.858-34.537-41.574 2.302-73.908l241.753-230.96c27.63-27.715 55.258-92.384-59.863-13.857L335.64 582.112s-36.839 23.095-105.91 2.309L80.073 538.229s-55.258-34.644 39.14-69.29c230.242-108.552 513.438-219.413 764.4-323.344z" p-id="3030" fill="currentColor"></path></svg></a>
+      <a href="//t.me/SteveZMTstudios" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Telegram"><svg t="1733305965708" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3029" width="24" height="24"><path d="M417.28 795.733333 429.226667 615.253333 756.906667 320C771.413333 306.773333 753.92 300.373333 734.72 311.893333L330.24 567.466667 155.306667 512C117.76 501.333333 117.333333 475.306667 163.84 456.533333L845.226667 193.706667C876.373333 179.626667 906.24 201.386667 894.293333 249.173333L778.24 795.733333C770.133333 834.56 746.666667 843.946667 714.24 826.026667L537.6 695.466667 452.693333 777.813333C442.88 787.626667 434.773333 795.733333 417.28 795.733333Z" p-id="3030" fill="currentColor"></path></svg></a>
     
     
     
-      <a href="//stevezmt.top/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Link"><svg t="1733313144945" class="mdui-icon sns-svg-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3527" width="24" height="24"><path d="M593.94368 715.648a10.688 10.688 0 0 0-14.976 0L424.21568 870.4c-71.68 71.68-192.576 79.232-271.68 0-79.232-79.232-71.616-200 0-271.616l154.752-154.752a10.688 10.688 0 0 0 0-15.04l-52.992-52.992a10.688 10.688 0 0 0-15.04 0L84.50368 530.688a287.872 287.872 0 0 0 0 407.488 288 288 0 0 0 407.488 0l154.752-154.752a10.688 10.688 0 0 0 0-15.04l-52.736-52.736z m344.384-631.168a288.256 288.256 0 0 1 0 407.616l-154.752 154.752a10.688 10.688 0 0 1-15.04 0l-52.992-52.992a10.688 10.688 0 0 1 0-15.104l154.752-154.688c71.68-71.68 79.232-192.448 0-271.68-79.104-79.232-200-71.68-271.68 0L443.92768 307.2a10.688 10.688 0 0 1-15.04 0l-52.864-52.864a10.688 10.688 0 0 1 0-15.04l154.88-154.752a287.872 287.872 0 0 1 407.424 0z m-296.32 240.896l52.672 52.736a10.688 10.688 0 0 1 0 15.04l-301.504 301.44a10.688 10.688 0 0 1-15.04 0l-52.736-52.672a10.688 10.688 0 0 1 0-15.04l301.632-301.504a10.688 10.688 0 0 1 15.04 0z" fill="currentColor" p-id="3528"></path></svg></a>
+      <a href="//stevezmt.top/" target="_blank" class="mdui-btn mdui-btn-icon mdui-text-color-theme-a100" aria-label="Link"><i class="mdui-icon material-icons" translate="no" style="transform: translate(-12px, -12px) rotate(45deg) ;">link</i></a>
     
   </div>
   <div class="mdui-p-y-1 mdui-text-center" translate="no">
     Copyright &copy; 2019 - 2026 Steve ZMT<br>
-    由 <a href="//hexo.io/" target="_blank" class="mdui-text-color-theme-accent">Hexo</a> 强力驱动  <a href="//icp.gov.moe/?keyword=20240571" target="_blank" class="mdui-text-color-theme-accent"><img style="height:1.5em;vertical-align:middle;" src="/images/loading.svg" data-original="https://icp.gov.moe/images/ico64.png"></a> <a href="//beian.miit.gov.cn/#/Integrated/index" target="_blank" class="mdui-text-color-theme-accent">浙ICP备2025213066号</a>
+    由 <a href="//hexo.io/" target="_blank" class="mdui-text-color-theme-accent">Hexo</a> 强力驱动  <a href="//icp.gov.moe/?keyword=20240571" target="_blank" class="mdui-text-color-theme-accent"><img style="height:1.5em;vertical-align:middle;" src="/images/loading.svg" data-original="https://icp.gov.moe/images/ico64.png" alt="萌ICP备20240571号"></a> <a href="//beian.miit.gov.cn/#/Integrated/index" target="_blank" class="mdui-text-color-theme-accent">浙ICP备2025213066号</a>
     <br>
-      <span id="busuanzi_container_site_pv" style="display: none;"><i class="iconfont" translate="no">&#xe7fd;</i> <span id="busuanzi_value_site_pv"></span></span> &nbsp;&nbsp;
-      <span id="busuanzi_container_site_uv" style="display: none;"><i class="iconfont" translate="no">&#xe601;</i> <span id="busuanzi_value_site_uv"></span></span>
+      <span id="busuanzi_container_site_pv" style="display: none;"><i class="mdui-icon material-icons" translate="no">remove_red_eye</i> <span id="busuanzi_value_site_pv"></span></span> &nbsp;&nbsp;
+      <span id="busuanzi_container_site_uv" style="display: none;"><i class="mdui-icon material-icons" translate="no">group</i> <span id="busuanzi_value_site_uv"></span></span>
     
   </div>
 </footer>
@@ -1412,19 +1532,29 @@
       <circle class="progress-ring__circle mdui-text-color-theme-a100" stroke="currentColor" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
     </svg>
   </div>
-  
+  <!-- 
 <script src="/js/mdui.js"></script>
 <script src="/js/script.js"></script>
 <script src="/js/lightbox.js"></script>
 <script src="/js/pjax.js"></script>
+ -->
+   <script src="https://s4.zstatic.net/npm/mdui@1.0.2/dist/js/mdui.min.js"
+        crossorigin="anonymous"
+        integrity="sha384-Iw/ABpFbyL5jmtL3QSGm+kpo+Rnj0Cs4NoQm69VmGC7j4pcv5MbN55KVNMMyB4J6"
+        onerror="this.onerror=null; this.src='/js/mdui.js';"></script>
+<script>
+  // fallback
+  if (typeof window.mdui === 'undefined') {
+    var script = document.createElement('script');
+    script.src = '/js/mdui.js';
+    document.body.appendChild(script);
+  }
+</script>
 
-  <script>
-    // Remove initial animation class
-    setTimeout(function() {
-      var main = document.getElementById('main');
-      if (main) main.classList.remove('pjax-in');
-    }, 300);
-  </script>
+<script src="/js/script.js"></script>
+<script src="/js/lightbox.js"></script>
+<script src="/js/pjax.js"></script>
+
   
 <script src="/custom.js"></script>
 

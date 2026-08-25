@@ -616,7 +616,7 @@ var $$ = mdui.$;
 
     var script = document.createElement('script');
     script.id = 'runtime-busuanzi';
-    script.defer = true;
+    script.async = true;
     script.src = src + (src.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now();
     document.body.appendChild(script);
   }
@@ -700,6 +700,7 @@ var $$ = mdui.$;
 
     assetState.commentPromise = Promise.all([
       ensureStylesheet(assets.gitalkCss, 'gitalk-css'),
+      ensureStylesheet(assets.gitalkMduiCss || '/css/gitalk-mdui.css', 'gitalk-mdui-css'),
       ensureScript(assets.gitalkBridgeSrc, 'gitalk-bridge', { defer: true }),
       ensureScript(assets.gitalkSrc, 'gitalk-main', { defer: true })
     ])
@@ -858,12 +859,279 @@ var $$ = mdui.$;
       var height = Number(img.getAttribute('height'));
       if (!width || !height || !isFinite(width) || !isFinite(height)) return;
 
+      img.style.display = 'block';
       img.style.maxWidth = '100%';
       img.style.height = 'auto';
       if (!img.style.aspectRatio) {
         img.style.aspectRatio = width + ' / ' + height;
       }
       img.dataset.aspectLocked = '1';
+    });
+  }
+
+  function animateDetailsBlocks() {
+    Array.prototype.forEach.call(document.querySelectorAll('#main details'), function (details) {
+      if (!details || details.dataset.detailsAnimated === '1') return;
+
+      var summary = null;
+      Array.prototype.forEach.call(details.children, function (child) {
+        if (!summary && child && child.tagName === 'SUMMARY') summary = child;
+      });
+
+      if (!summary) return;
+
+      var panel = summary.nextElementSibling;
+      if (!(panel && panel.classList && panel.classList.contains('details-anim'))) {
+        var contentNodes = [];
+        Array.prototype.forEach.call(details.children, function (child) {
+          if (child !== summary) contentNodes.push(child);
+        });
+
+        if (!contentNodes.length) return;
+
+        panel = document.createElement('div');
+        panel.className = 'details-anim';
+        contentNodes.forEach(function (child) {
+          panel.appendChild(child);
+        });
+        details.appendChild(panel);
+      }
+
+      // Reuse MDUI v1 button styles for a lightweight bottom collapse action.
+      var collapseWrap = panel.querySelector('.details-collapse-wrap');
+      var collapseButton = panel.querySelector('.details-collapse-btn');
+      if (!collapseWrap || !collapseButton) {
+        collapseWrap = document.createElement('div');
+        collapseWrap.className = 'details-collapse-wrap';
+
+        collapseButton = document.createElement('button');
+        collapseButton.type = 'button';
+        collapseButton.className = 'mdui-btn mdui-btn-dense mdui-ripple details-collapse-btn';
+        // collapseButton.textContent = '收起';
+        collapseButton.innerHTML = '<i class="mdui-icon material-icons">keyboard_arrow_up</i>';
+        collapseWrap.appendChild(collapseButton);
+        panel.appendChild(collapseWrap);
+      }
+
+      details.dataset.detailsAnimated = '1';
+
+      var animating = false;
+      var animatingMode = null;
+      var suppressBeforeToggle = false;
+      var settleTimer = null;
+      var settleDelay = 420;
+
+      var clearSettleTimer = function () {
+        if (!settleTimer) return;
+        clearTimeout(settleTimer);
+        settleTimer = null;
+      };
+
+      var finishOpen = function () {
+        if (animatingMode !== 'open' || !details.open) return;
+        panel.style.maxHeight = 'none';
+        animating = false;
+        animatingMode = null;
+        clearSettleTimer();
+      };
+
+      var finishClose = function () {
+        if (animatingMode !== 'close') return;
+        details.open = false;
+        panel.style.maxHeight = '0px';
+        panel.style.opacity = '0';
+        panel.style.transform = 'translateY(-8px)';
+        animating = false;
+        animatingMode = null;
+        clearSettleTimer();
+      };
+
+      var scheduleSettle = function (mode) {
+        clearSettleTimer();
+        settleTimer = setTimeout(function () {
+          if (mode === 'open') {
+            finishOpen();
+          } else if (mode === 'close') {
+            finishClose();
+          }
+        }, settleDelay);
+      };
+
+      var syncPanel = function (expanded, immediate) {
+        if (!panel) return;
+
+        panel.style.overflow = 'hidden';
+
+        if (expanded) {
+          panel.style.opacity = '1';
+          panel.style.transform = 'translateY(0)';
+
+          if (immediate) {
+            panel.style.maxHeight = 'none';
+            return;
+          }
+
+          panel.style.maxHeight = '0px';
+          void panel.offsetHeight;
+
+          requestAnimationFrame(function () {
+            panel.style.maxHeight = 'none';
+            var target = panel.scrollHeight;
+            panel.style.maxHeight = '0px';
+            void panel.offsetHeight;
+
+            if (target && target > 0) {
+              panel.style.maxHeight = target + 'px';
+            }
+          });
+          return;
+        }
+
+        panel.style.maxHeight = 'none';
+        var targetHeight = panel.scrollHeight;
+        panel.style.maxHeight = targetHeight + 'px';
+        panel.style.opacity = '1';
+        panel.style.transform = 'translateY(0)';
+        void panel.offsetWidth;
+
+        requestAnimationFrame(function () {
+          panel.style.maxHeight = '0px';
+          panel.style.opacity = '0';
+          panel.style.transform = 'translateY(-8px)';
+        });
+      };
+
+      var openDetails = function () {
+        if (details.open || animating) return;
+        animating = true;
+        animatingMode = 'open';
+        suppressBeforeToggle = true;
+        panel.style.overflow = 'hidden';
+        panel.style.maxHeight = '0px';
+        panel.style.opacity = '0';
+        panel.style.transform = 'translateY(-8px)';
+
+        details.open = true;
+        scheduleSettle('open');
+
+        // Use two animation frames to make sure the browser commits the
+        // collapsed start state before transitioning to expanded height.
+        requestAnimationFrame(function () {
+          panel.style.maxHeight = '0px';
+          panel.style.opacity = '0';
+          panel.style.transform = 'translateY(-8px)';
+          void panel.offsetHeight;
+
+          requestAnimationFrame(function () {
+            panel.style.maxHeight = 'none';
+            var target = panel.scrollHeight;
+            panel.style.maxHeight = '0px';
+            void panel.offsetHeight;
+
+            if (!target || target <= 0) {
+              finishOpen();
+              return;
+            }
+            panel.style.maxHeight = target + 'px';
+            panel.style.opacity = '1';
+            panel.style.transform = 'translateY(0)';
+          });
+        });
+      };
+
+      var closeDetails = function () {
+        if (!details.open || animating) return;
+        animating = true;
+        animatingMode = 'close';
+        suppressBeforeToggle = true;
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        panel.style.opacity = '1';
+        panel.style.transform = 'translateY(0)';
+        scheduleSettle('close');
+        void panel.offsetWidth;
+        requestAnimationFrame(function () {
+          panel.style.maxHeight = '0px';
+          panel.style.opacity = '0';
+          panel.style.transform = 'translateY(-8px)';
+        });
+      };
+
+      if (details.open) {
+        syncPanel(true, true);
+      } else {
+        syncPanel(false, true);
+      }
+
+      // Some environments (or other scripts) may leave the CSS rule
+      // `max-height: 0` in place. Force an inline maxHeight to reflect the
+      // actual `details.open` state so the visual matches the attribute.
+      requestAnimationFrame(function () {
+        try {
+          panel.style.maxHeight = details.open ? 'none' : '0px';
+        } catch (e) {}
+      });
+
+      if (details.dataset.detailsAnimatedBound === '1') return;
+      details.dataset.detailsAnimatedBound = '1';
+
+      panel.addEventListener('transitionend', function (event) {
+        if (event.propertyName !== 'max-height') return;
+        if (animatingMode === 'open' && details.open) {
+          finishOpen();
+        } else if (animatingMode === 'close') {
+          finishClose();
+        }
+      });
+
+      // Always add capture-phase handlers on the summary to reliably intercept
+      // user clicks/keyboard interactions. Some environments' `beforetoggle`
+      // may be unreliable, so capture handlers guarantee we run animation code
+      // before the native toggle can occur.
+      var summaryUserToggleHandler = function (event) {
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        if (animating) return;
+        if (details.open) {
+          closeDetails();
+        } else {
+          openDetails();
+        }
+      };
+
+      summary.addEventListener('click', summaryUserToggleHandler, true);
+      summary.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        summaryUserToggleHandler(event);
+      }, true);
+
+      // Also listen to beforetoggle when available to handle programmatic
+      // toggles and to clear the suppress flag if needed.
+      if ('onbeforetoggle' in details) {
+        details.addEventListener('beforetoggle', function (event) {
+          if (suppressBeforeToggle) {
+            // Clear the flag and allow the programmatic toggle to proceed
+            suppressBeforeToggle = false;
+            return;
+          }
+
+          // If we reach here, a toggle was initiated by something other than
+          // our capture handlers (rare). Prevent the native toggle and use
+          // our animation routines to keep behavior consistent.
+          event.preventDefault();
+          if (details.open) {
+            closeDetails();
+          } else {
+            openDetails();
+          }
+        });
+      }
+
+      collapseButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (animating || !details.open) return;
+        closeDetails();
+      });
     });
   }
 
@@ -883,34 +1151,34 @@ var $$ = mdui.$;
       fixMduiDialogs();
       fixFixedElements();
       normalizeArticleImages();
-      if (window.mdui && typeof mdui.mutation === 'function') {
-        mdui.mutation();
+      animateDetailsBlocks();
+      if (window.mdui && typeof window.mdui.mutation === 'function') {
+        window.mdui.mutation();
       }
-    } catch (e) {}
+      normalizeReloadScroll();
+      persistScrollPosition();
+      scheduleGotopUpdate();
+    } catch (e) {
+      console.error(e);
+    }
 
-    normalizeReloadScroll();
-    persistScrollPosition();
-    scheduleGotopUpdate();
+    if (context.hasComments) {
+      loadCommentsNow();
+    }
   }
 
   function handlePagePhase(event) {
-    var detail = event.detail || {};
-    var context = detail.context || getPageContext();
+    var detail = event && event.detail ? event.detail : {};
+    var stage = detail.stage || '';
 
-    if (detail.stage === 'after-visible') {
+    if (stage === 'after-visible') {
       trackAnalyticsPageView();
       refreshBusuanzi();
       return;
     }
 
-    if (detail.stage === 'idle-preload') {
-      if (context.searchResource && (!context.isPost || document.visibilityState === 'visible')) {
-        ensureSearchIndex({ silent: true }).catch(function () {});
-      }
-
-      if (context.hasComments) {
-        loadCommentsNow();
-      }
+    if (stage === 'idle-preload') {
+      trackAnalyticsPageView();
     }
   }
 
