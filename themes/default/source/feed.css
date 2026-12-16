@@ -554,3 +554,183 @@ footer {
   word-break: break-all;
   text-decoration: underline;
 }
+
+/* ==========================================================================
+   Added: Expand Indicator & Feed Badge
+   （只新增下方规则；上面已有规则保持原样。配色、过渡曲线与写法沿用 Holo Dark）
+   ========================================================================== */
+
+/* 可展开列表项右侧的 Holo ExpandableListView 三角指示器
+   （选择器带 .holo-list li 前缀，优先级与上方 .holo-list li .entry-button 一致） */
+.holo-list li .entry-button.has-indicator {
+  position: relative;
+  padding-right: 40px;
+}
+
+.holo-list li .entry-button.has-indicator:after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  right: 16px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid #CCCCCC;
+  border-top-color: rgba(255, 255, 255, 0.8);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  -webkit-transition: -webkit-transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  -moz-transition: -moz-transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  -o-transition: -o-transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.entry-toggle:checked ~ .entry-button.has-indicator:after,
+.holo-list li.is-expanded .entry-button.has-indicator:after {
+  -webkit-transform: rotate(180deg);
+  -moz-transform: rotate(180deg);
+  -ms-transform: rotate(180deg);
+  -o-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+/* 页脚 Atom 1.0 校验徽章 */
+.feed-badge {
+  margin: 12px 0 0 0;
+}
+
+.feed-badge a {
+  display: inline-block;
+}
+
+.feed-badge img {
+  width: 88px;
+  height: 31px;
+  border: 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   Added: Article Activity (Android 4.x 新 Activity 式阅读页)
+   （只新增下方规则；上面所有已有规则保持原样）
+   ========================================================================== */
+
+/* 全屏阅读页容器：像新打开的 Activity 覆盖在列表之上 */
+.entry-activity {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: #000000;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#000000', endColorstr='#272D33');
+  -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#000000', endColorstr='#272D33')";
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#000000), to(#272D33));
+  background-image: -webkit-linear-gradient(#000000, #272D33);
+  background-image: -moz-linear-gradient(#000000, #272D33);
+  background-image: -ms-linear-gradient(#000000, #272D33);
+  background-image: -o-linear-gradient(#000000, #272D33);
+  background-image: linear-gradient(#000000, #272D33);
+}
+
+.entry-activity.is-open {
+  display: block;
+}
+
+.entry-activity .k-container {
+  padding: 62px 16px 32px 16px;
+}
+
+/* 复用 .entry-body 的正文排版规则，仅取消展开/折叠时的隐藏状态 */
+.entry-activity .entry-body {
+  display: block;
+  max-height: none;
+  opacity: 1;
+  visibility: visible;
+  overflow: visible;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0 none;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #FFFFFF;
+}
+
+/* 阅读页 Action Bar 标题：过长时省略 */
+.entry-activity .holo-actionBar .holo-title {
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 阅读页 Action Bar 里的标题文字：取消全局 .holo-actionBar span 的上下内边距，
+   否则 48px 的标题按钮会被撑到 75px、文字也往下错位 */
+.entry-activity .holo-actionBar .holo-title span {
+  display: inline;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+/* 阅读页正文顶部的文章标题（h1 沿用 .entry-body h1 的字号与颜色） */
+.entry-activity .entry-body > h1:first-child {
+  margin-top: 0;
+}
+
+/* 正文里原有 .entry-body 规则未覆盖的块级元素（列表 / 表格 / 分隔线） */
+.entry-activity .entry-body ul,
+.entry-activity .entry-body ol {
+  margin: 10px 0;
+  padding-left: 24px;
+  color: #DDDDDD;
+}
+
+.entry-activity .entry-body li {
+  margin: 4px 0;
+}
+
+.entry-activity .entry-body hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.entry-activity .entry-body .meta {
+  margin: 0 0 14px 0;
+}
+
+.entry-activity .entry-body table {
+  margin: 12px 0;
+  border-collapse: collapse;
+  color: #DDDDDD;
+  font-size: 14px;
+}
+
+.entry-activity .entry-body th,
+.entry-activity .entry-body td {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: left;
+  vertical-align: top;
+}
+
+.entry-activity .entry-body th {
+  background-color: #141414;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* 宽表格由脚本包一层横向滚动容器 */
+.entry-activity .entry-body .entry-body-tablewrap {
+  margin: 12px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.entry-activity .entry-body .entry-body-tablewrap table {
+  margin: 0;
+}

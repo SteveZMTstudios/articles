@@ -1,0 +1,189 @@
+@charset "utf-8";
+/*
+ * k-compat.css —— /k/ 兼容视图的 CSS 2.1 基础层
+ *
+ * 来源：原页面内联的 Holo Dark 样式 + 两个页面的适配样式块
+ *       （原文逐字保存在 k-holo-modern.css / k-index-modern.css / k-content-modern.css）。
+ *
+ * 本文件是它们的「同规则降级版」：选择器、class、数值、配色一一对应原 Holo 规则，
+ * 只把 CSS 2.1 不支持的写法换成等价或近似写法：
+ *   1. rgba(…, a) → 按原背景 #000 合成后的十六进制色
+ *        rgba(51,181,229,.3)  → #103746     rgba(153,153,153,.4) → #3d3d3d
+ *        rgba(51,181,229,.41) → #154a5e     rgba(51,181,229,.75)→ #2688ac
+ *        rgba(51,181,229,.88) → #2d9fca     rgba(51,181,229,.31)→ #0f3a4a
+ *        rgba(51,181,229,.6)  → #1f6d89     rgba(255,255,255,.15)→ #262626
+ *        rgba(122,122,122,.18)→ #161616     rgba(51,181,229,.176)→ #092028
+ *        rgba(122,122,122,.176)→ #151515    rgba(204,204,204,.37)→ #4b4b4b
+ *        rgba(204,204,204,.4) → #525252
+ *   2. CSS3 属性直接去掉：border-radius、box-shadow、渐变 background-image、
+ *      appearance、box-sizing、text-size-adjust、tap-highlight、transition、
+ *      outline-offset、opacity、word-break、overflow-x/y（改用 overflow）。
+ *   3. CSS3 选择器去掉或换成 CSS 2.1 选择器：:not([size])、:enabled、
+ *      :disabled、:last-child、:checked、::selection、::marker、
+ *      ::-webkit-* / ::-moz-* / ::-ms-* 伪元素、html[type] 之类。
+ *   4. 页面级适配块同样逐条降级；正文页的 .meta/.summary/.categories 规则
+ *      加 #article 前缀，避免影响列表页同名 class（原页面各加载各的适配块）。
+ *
+ * 支持 CSS3 的浏览器：k-compat.js 会再加载原版 Holo 样式（k-holo-modern.css
+ * + 对应页面的 k-*-modern.css），最终外观与原页面一致。
+ */
+
+/* ==========================================================================
+   一、Holo Dark 基础样式（逐条对应原内联 Holo CSS，CSS 2.1 写法）
+   ========================================================================== */
+
+/* [0] 控件去掉默认 outline 装饰 */
+[role=button],button,input[type=button],input[type=checkbox],input[type=radio],input[type=range],input[type=reset],input[type=submit]{outline-style:none;outline-width:0}
+
+/* [39] 页面基础文字（原 body:before 的渐变背景在 CSS 2.1 无对应物，省去，保留纯黑底） */
+body{font-family:Roboto,"Droid Sans",sans-serif;margin:0;padding:46px 16px;background-color:#000;color:#fff}
+
+/* [41] 链接颜色 */
+a{color:#33b5e5}
+
+/* [42] 按钮类控件文字不划线、默认光标 */
+[role=button],button,input,select{text-decoration:none;cursor:default}
+
+/* [44] 按钮 / 选择框的盒模型（原 font:inherit 逐项展开；border-radius 等 CSS3 项去掉） */
+[role=button],button,input[type=button],input[type=reset],input[type=submit],select{margin:6px;padding:4px 12px;border:1px solid transparent;outline-style:none;outline-width:0;font-family:inherit;font-size:inherit;font-weight:inherit;font-style:inherit;line-height:inherit}
+
+/* [45] 按钮类控件为 inline-block（原 box-shadow 去掉） */
+[role=button],button,input[type=button],input[type=reset],input[type=submit]{display:inline-block}
+
+/* [47] 选择框：无底色，仅保留底边框（原 :not([size]) 选择器降级为直接匹配 select） */
+select{background-color:transparent;border-width:0 0 1px}
+
+/* [49] 复选框 / 单选框尺寸与边框 */
+input[type=checkbox],input[type=radio]{margin:10px;width:18px;height:18px;border-style:solid;border-width:1px;background-color:transparent;background-repeat:no-repeat}
+
+/* [53] 滑块高度（原 [54]~[64] 全是浏览器私有伪元素，CSS 2.1 无对应物，略去） */
+input[type=range]{height:2px;margin:8px 6px;border-style:none;border-width:0;overflow:visible}
+
+/* [66] 顶部 / 底部动作条（原 box-sizing 去掉） */
+.actionBar,.holo-actionBar{display:block;position:fixed;top:0;left:0;right:0;height:48px;border-style:solid none;border-width:1px 0 2px;border-color:transparent;font-size:16px;z-index:1000}
+
+/* [68] 动作条直接子元素的外边距 */
+.actionBar>*,.holo-actionBar>*{margin:-1px 0 -2px}
+
+/* [69] 动作条内的文字容器 */
+.actionBar span,.holo-actionBar span{display:inline-block;padding:13px 0 14px}
+
+/* [70] 动作条内的按钮（box-sizing / border-radius / box-shadow / outline-offset 去掉） */
+.actionBar [role=button],.actionBar button,.holo-actionBar [role=button],.holo-actionBar button{height:100%;margin:-1px 0 -2px;padding:1px 10px 2px;vertical-align:top;background-color:transparent;background-image:none;border-style:none;border-width:0;font-size:75%;text-transform:uppercase;font-weight:700}
+
+/* [72] 动作条按钮 :focus（rgba(51,181,229,.3) → #103746） */
+.actionBar [role=button]:focus,.actionBar button:focus,.holo-actionBar [role=button]:focus,.holo-actionBar button:focus{background-color:#103746}
+
+/* [73] 动作条按钮按下 / .active（rgba(51,181,229,.75) → #2688ac；原 :enabled 变体降级为 :active） */
+.actionBar [role=button].active,.actionBar [role=button]:active,.actionBar button.active,.actionBar button:active,.holo-actionBar [role=button].active,.holo-actionBar [role=button]:active,.holo-actionBar button.active,.holo-actionBar button:active{background-color:#2688ac}
+
+/* [74] 动作条标题按钮 */
+.actionBar .holo-title,.holo-actionBar .holo-title{font-size:inherit;font-weight:inherit;text-transform:inherit;height:auto;padding:13px 10px 14px 16px}
+
+/* [76] 动作条图标 */
+.actionBar img,.holo-actionBar img{height:32px;padding:8px 0;vertical-align:top}
+
+/* [77] 动作条按钮内图标 */
+.actionBar [role=button] img,.actionBar button img,.holo-actionBar [role=button] img,.holo-actionBar button img{margin:-16px 0}
+
+/* [78] 标题 / 文字容器内图标 */
+.actionBar .holo-title img,.actionBar span img,.holo-actionBar .holo-title img,.holo-actionBar span img{margin:-13px 0 -14px}
+
+/* [79] 标题图标左移 */
+.actionBar .holo-title img,.holo-actionBar .holo-title img{margin-left:-4px}
+
+/* [80] Holo 列表容器 */
+.holo-list{list-style-type:none;margin:0;padding:0}
+
+/* [81] 列表项（原 box-sizing 去掉；原 :last-child 的底边框为 CSS3 选择器，略去） */
+.holo-list li{padding:16px;border-width:1px 0 0;border-style:solid}
+
+/* [83] 列表项整块可点按钮（原 border-radius / box-shadow 去掉，background:0 0 展开） */
+.holo-list li [role=button],.holo-list li button{display:block;margin:-16px;padding:16px;font-family:inherit;font-size:inherit;text-align:left;border:0;background-color:transparent;background-image:none}
+
+/* [123] 列表项分隔线颜色（rgba(255,255,255,.15) → #262626） */
+.holo-list li{border-color:#262626}
+
+/* [121] 动作条配色 */
+.actionBar,.holo-actionBar{background-color:#010101;border-top-color:#0f0f0f;border-bottom-color:#33b5e5}
+
+/* [85] 按钮配色（rgba(153,153,153,.4) → #3d3d3d，rgba(193,193,193,.31) → #3c3c3c） */
+[role=button],button,input[type=button],input[type=reset],input[type=submit]{background-color:#3d3d3d;border-color:#3c3c3c #000000 #2e2e2e;border-bottom-color:#2e2e2e;color:#fff}
+
+/* [86] 按钮 :focus（rgba(51,181,229,.41) → #154a5e，rgba(0,153,204,.62) → #005f7e） */
+[role=button]:focus,button:focus,input[type=button]:focus,input[type=reset]:focus,input[type=submit]:focus{background-color:#154a5e;border-color:#005f7e}
+
+/* [87] 按钮按下 / .active（rgba(51,181,229,.88) → #2d9fca） */
+[role=button].active,[role=button]:active,button.active,button:active,input[type=button].active,input[type=button]:active,input[type=reset].active,input[type=reset]:active,input[type=submit].active,input[type=submit]:active{background-color:#2d9fca;border-color:#2d6377 #000000 #000000;border-bottom-color:#000000}
+
+/* [88] 选择框配色（原渐变背景去掉，rgb a 底边 rgba(204,204,204,.37) → #4b4b4b） */
+select{border-bottom-color:#4b4b4b;color:#fff}
+
+/* [89] 选择框 :focus（rgba(141,195,214,.51) → #2d3f45） */
+select:focus{background-color:#0f3645;border-bottom-color:#2d3f45}
+
+/* [90] 选择框按下（rgba(249,249,249,.25) → #3e3e3e） */
+select:active{background-color:#1f6d89;border-bottom-color:#3e3e3e}
+
+/* [91] 下拉选项 */
+option{background-color:#282828;color:#fff;border-top:1px solid #3e3e3e}
+
+/* [92] 复选框 / 单选框边框色（rgba(204,204,204,.4) → #525252） */
+input[type=checkbox],input[type=radio]{border-color:#525252}
+
+/* [124] 列表项按钮 :focus（rgba(51,181,229,.31) → #0f3a4a） */
+.holo-list li [role=button]:focus,.holo-list li button:focus{background-color:#0f3a4a}
+
+/* [125] 列表项按钮按下 / .active（rgba(51,181,229,.6) → #1f6d89） */
+.holo-list li [role=button].active,.holo-list li [role=button]:active,.holo-list li button.active,.holo-list li button:active{background-color:#1f6d89}
+
+/* ==========================================================================
+   二、原页面适配块的 CSS 2.1 降级
+   ========================================================================== */
+
+/* ---- index.html / content.html 共有的「跳到内容」---- */
+#skip-to-content{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+/* 原 position:sticky 为 CSS3，降级为 static */
+#skip-to-content:focus{position:static;height:auto;overflow:visible;background-color:#0000ff;color:#ffffff;padding:30px;z-index:1001;margin-top:30px}
+
+/* ---- index.html 原适配块 ---- */
+.k-container{padding:10px;max-width:900px;margin:0 auto}
+.k-toggle{margin:10px 0;font-size:13px}
+/* 原 display:inline-flex;align-items:center 为 CSS3，降级为 inline */
+.k-toggle label{cursor:pointer;display:inline}
+.summary pre{margin:6px 0;padding:6px 8px;background-color:#161616;overflow:auto;font-family:Consolas,"Liberation Mono","Courier New",monospace;font-size:13px;line-height:1.4}
+.summary code{padding:1px 3px;background-color:#161616;font-family:Consolas,"Liberation Mono","Courier New",monospace;font-size:0.9em}
+.summary pre code{padding:0;background-color:transparent;font-size:inherit;line-height:inherit}
+
+/* ---- content.html 原适配块（加 #article 前缀，作用范围与原页面一致） ---- */
+.container{padding:10px;max-width:900px;margin:0 auto}
+#article{padding:10px;font-size:16px;line-height:1.6}
+#article .meta{font-size:12px;margin:6px 0}
+#article .summary{margin-top:6px;font-size:13px}
+#article .categories{font-size:12px;margin-top:6px}
+/* 原 #article a{word-break:break-all} 为 CSS3，略去 */
+/* 原 background:#33b5e52d（rgba(51,181,229,.176)）→ #092028 */
+#article blockquote{border-left:4px solid #33b5e5;padding-left:10px;margin:10px 0;background-color:#092028}
+#article img{max-width:100%;height:auto;display:block;margin:10px auto;border:0}
+/* 运行时 figure 已降级为 div.figure，故这里同时匹配 .figure */
+#article figure,#article .figure{margin:10px auto;max-width:100%;overflow:auto}
+/* 原 background:#7a7a7a2d（rgba(122,122,122,.176)）→ #151515；overflow-x 降级为 overflow */
+#article pre{background-color:#151515;color:#ccc;padding:10px;margin:10px 0;overflow:auto;font-family:Consolas,"Liberation Mono","Courier New",monospace;font-size:14px;line-height:1.5}
+#article code{background-color:#151515;color:#ccc;padding:2px 4px;font-family:Consolas,"Liberation Mono","Courier New",monospace;font-size:0.9em}
+#article pre code{background-color:transparent;padding:0;font-size:inherit;line-height:inherit}
+
+/* ---- 页脚（原 footer 规则；index 与 content 原值不同，两个页脚各带自己的类） ---- */
+.k-footer{margin-top:20px;font-size:12px;color:#aaaaaa;text-align:center;border-top:1px solid #6c6c6c;padding-top:10px}
+.k-footer-article{font-size:12px;color:#cccccc;margin:20px 0;text-align:center;border-top:1px solid #888888;padding-top:10px}
+
+/* ==========================================================================
+   三、兼容视图附加的少量规则（校验徽章 / 列表占位）
+   ========================================================================== */
+
+/* W3C 校验徽章：两枚水平并排、居中 */
+.validator-badges{margin:18px 0 6px 0;text-align:center;white-space:nowrap}
+.validator-badges p{display:inline;margin:0 6px}
+.validator-badges img{border:0;width:88px;height:31px;vertical-align:middle}
+
+/* HTML 4.01 要求 ul 至少含一个 li；列表渲染前由 JS 移除该占位项 */
+#list-placeholder{display:none}
