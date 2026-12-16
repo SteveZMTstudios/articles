@@ -10,7 +10,7 @@
   <xsl:output method="html" encoding="UTF-8" indent="no"/>
   <xsl:template match="notice:noscript" />
   <xsl:template match="/">
-    <html>
+    <html lang="zh-CN">
       <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
         <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
@@ -43,7 +43,9 @@
 
           <p class="meta" style="margin: 4px 0 12px;">
             最后更新:
-            <xsl:value-of select="/*[local-name()='feed']/*[local-name()='updated'] | /*[local-name()='rss']/*[local-name()='channel']/*[local-name()='lastBuildDate']"/>
+            <xsl:call-template name="display-date">
+              <xsl:with-param name="value" select="/*[local-name()='feed']/*[local-name()='updated'] | /*[local-name()='rss']/*[local-name()='channel']/*[local-name()='lastBuildDate']"/>
+            </xsl:call-template>
             <xsl:text> | 条目: </xsl:text>
             <xsl:value-of select="count(/*[local-name()='feed']/*[local-name()='entry'] | /*[local-name()='rss']/*[local-name()='channel']/*[local-name()='item'])"/>
             <xsl:if test="/*[local-name()='feed']/*[local-name()='author']/*[local-name()='name'] | /*[local-name()='rss']/*[local-name()='channel']/*[local-name()='managingEditor']">
@@ -81,7 +83,24 @@
 
           <footer>
             <p>您正在以可视化的方式直接查看源。<a href="#">返回顶部</a><br/>© 框架设计和元素 由 <a href="https://stevezmt.top">Steve ZMT</a> 基于 Holo Design 设计。</p>
+            <p class="feed-badge">
+              <a href="http://validator.w3.org/feed/check.cgi?url=https%3A//blog.stevezmt.top/atom.xml"><img src="valid-atom.png" alt="[Valid Atom 1.0]" title="Validate my Atom 1.0 feed" /></a>
+            </p>
           </footer>
+        </div>
+
+        <!-- Android 4.x 风格的新 Activity：干净布局的文章阅读页（由脚本填充并打开） -->
+        <div class="entry-activity" id="entry-activity" role="dialog" aria-hidden="true">
+          <header class="holo-actionBar">
+            <button type="button" class="holo-title holo-up" id="entry-activity-up">
+              <img src="/k/rss.png" alt=""/>
+              <span id="entry-activity-title">阅读</span>
+            </button>
+            <button type="button" style="float:right;" id="entry-activity-original">阅读原文</button>
+          </header>
+          <div class="k-container">
+            <div class="entry-body" id="entry-activity-body"></div>
+          </div>
         </div>
 
         <script>
@@ -100,7 +119,7 @@
             var inputTypes = ["button", "checkbox", "radio", "range", "reset", "submit"];
             for(var i = 0; i < inputElems.length; i++) {
               if(elemTypes.indexOf(inputElems[i].tagName.toLowerCase()) !== -1 ||
-                inputTypes.indexOf(inputElems[i].type.toLowerCase()) !== -1 ||
+                inputTypes.indexOf(String(inputElems[i].type || "").toLowerCase()) !== -1 ||
                 (inputElems[i].getAttribute("role") && inputElems[i].getAttribute("role").toLowerCase() === "button")) {
                 inputElems[i].addEventListener("touchstart", function(e){
                   if(this.classList) this.classList.add("active"); else this.className += " active";
@@ -121,42 +140,14 @@
             window.attachEvent("onload", addTouchListeners);
           }
 
-          /* Expand / Collapse change event listener for 99% browser compatibility fallback */
-          function handleCheckboxChange(cb) {
-            if (!cb) return;
-            var li = cb.parentNode;
-            while (li && li.tagName && li.tagName.toLowerCase() !== 'li') {
-              li = li.parentNode;
-            }
-            if (li) {
-              if (cb.checked) {
-                if (li.classList) li.classList.add('is-expanded');
-                else if (li.className.indexOf('is-expanded') === -1) li.className += ' is-expanded';
-              } else {
-                if (li.classList) li.classList.remove('is-expanded');
-                else li.className = li.className.replace(/\s*is-expanded/g, '');
-              }
-            }
-          }
-
+          /* Keyboard: Enter / Space acts like a click on role="button" items
+             (entry rows, links, tabs). Clicking an entry row opens the reading Activity. */
           if (document.addEventListener) {
-            document.addEventListener('change', function(e){
-              if (e.target && (e.target.className || '').indexOf('entry-toggle') !== -1) {
-                handleCheckboxChange(e.target);
-              }
-            }, false);
-
             document.addEventListener('keydown', function(e) {
               if ((e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) && e.target && e.target.getAttribute && e.target.getAttribute('role') === 'button') {
-                var forId = e.target.getAttribute('for') || e.target.htmlFor;
-                if (forId) {
-                  e.preventDefault();
-                  var cb = document.getElementById(forId);
-                  if (cb) {
-                    cb.checked = !cb.checked;
-                    handleCheckboxChange(cb);
-                  }
-                }
+                if (e.preventDefault) e.preventDefault();
+                else e.returnValue = false;
+                if (e.target.click) e.target.click();
               }
             }, false);
           }
@@ -197,6 +188,221 @@
             document.body.removeChild(t);
             if (cb) cb();
           }
+
+          /* ============================================================
+             Article Activity：把文章预览清理后放进「新 Activity」式阅读页
+             ============================================================ */
+          var activityEl = document.getElementById('entry-activity');
+          var activityBody = document.getElementById('entry-activity-body');
+          var activityTitle = document.getElementById('entry-activity-title');
+          var activityUpBtn = document.getElementById('entry-activity-up');
+          var activityOriginalBtn = document.getElementById('entry-activity-original');
+          var activityIsOpen = false;
+          var activityHistoryPushed = false;
+          var activityReturnFocus = null;
+          var activityOriginalUrl = '';
+
+          function addEvt(el, type, fn) {
+            if (!el) return;
+            if (el.addEventListener) el.addEventListener(type, fn, false);
+            else if (el.attachEvent) el.attachEvent('on' + type, function () { fn(window.event); });
+          }
+
+          function closestTag(el, tagName) {
+            tagName = tagName.toLowerCase();
+            while (el && el.nodeType === 1) {
+              if ((el.tagName || '').toLowerCase() === tagName) return el;
+              el = el.parentNode;
+            }
+            return null;
+          }
+
+          function trimTextNode(el) {
+            if (!el) return '';
+            return String(el.textContent || el.innerText || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+          }
+
+          /* Hexo 高亮块（figure.highlight + 双列表格）→ 干净的 pre > code */
+          function flattenHighlight(fig) {
+            var pre = fig.querySelector('td.code pre') || fig.querySelector('pre');
+            var text = '';
+            if (pre) {
+              var lines = pre.querySelectorAll ? pre.querySelectorAll('.line') : [];
+              if (lines && lines.length) {
+                var arr = [];
+                for (var i = 0; i < lines.length; i++) arr.push(lines[i].textContent || '');
+                text = arr.join('\n');
+              } else {
+                text = pre.textContent || '';
+              }
+            } else {
+              text = fig.textContent || '';
+            }
+            var newPre = document.createElement('pre');
+            var code = document.createElement('code');
+            code.textContent = text;
+            newPre.appendChild(code);
+            return newPre;
+          }
+
+          /* 清理文章 HTML 中会破坏阅读布局的部分，只保留正文 */
+          function cleanArticleContent(source) {
+            var root = source.cloneNode(true);
+            var i, j, el, attrName;
+            var drop = root.querySelectorAll('script, style, link, meta, base, noscript, iframe, object, embed, form, input, button, select, textarea, canvas, video, audio');
+            for (i = drop.length - 1; i >= 0; i--) {
+              if (drop[i].parentNode) drop[i].parentNode.removeChild(drop[i]);
+            }
+            var figs = root.querySelectorAll('figure.highlight');
+            for (i = figs.length - 1; i >= 0; i--) {
+              if (figs[i].parentNode) figs[i].parentNode.replaceChild(flattenHighlight(figs[i]), figs[i]);
+            }
+            var headerlinks = root.querySelectorAll('a.headerlink');
+            for (i = headerlinks.length - 1; i >= 0; i--) {
+              if (headerlinks[i].parentNode) headerlinks[i].parentNode.removeChild(headerlinks[i]);
+            }
+            var elements = root.querySelectorAll('*');
+            for (i = 0; i < elements.length; i++) {
+              el = elements[i];
+              if (!el.attributes) continue;
+              for (j = el.attributes.length - 1; j >= 0; j--) {
+                attrName = el.attributes[j] ? el.attributes[j].name : '';
+                if (!attrName) continue;
+                var lower = attrName.toLowerCase();
+                if (lower === 'id' || lower === 'style' || lower.indexOf('on') === 0 || lower.indexOf('data-') === 0) {
+                  el.removeAttribute(attrName);
+                }
+              }
+            }
+            var tables = root.querySelectorAll('table');
+            for (i = 0; i < tables.length; i++) {
+              var table = tables[i];
+              if (!table.parentNode) continue;
+              var wrap = document.createElement('div');
+              wrap.className = 'entry-body-tablewrap';
+              table.parentNode.insertBefore(wrap, table);
+              wrap.appendChild(table);
+            }
+            return root;
+          }
+
+          function openArticleActivity(trigger) {
+            if (!activityEl || !activityBody || !trigger) return;
+            var li = closestTag(trigger, 'li');
+            if (!li) return;
+            var bodyEl = li.querySelector('.entry-body');
+            if (!bodyEl) return;
+
+            /* 取出正文节点（排除展开态里的「阅读原文」操作行；原 XSLT 的 browser:html 分支没有 .entry-body-html 包装） */
+            var contentSource = document.createElement('div');
+            for (var k = 0; k < bodyEl.childNodes.length; k++) {
+              var node = bodyEl.childNodes[k];
+              if (node.nodeType === 1) {
+                var nodeCls = ' ' + (node.className || '') + ' ';
+                if (nodeCls.indexOf(' entry-read-original ') !== -1) continue;
+                if (nodeCls.indexOf(' entry-body-html ') !== -1) {
+                  for (var m = 0; m < node.childNodes.length; m++) contentSource.appendChild(node.childNodes[m].cloneNode(true));
+                  continue;
+                }
+              }
+              contentSource.appendChild(node.cloneNode(true));
+            }
+
+            while (activityBody.firstChild) activityBody.removeChild(activityBody.firstChild);
+
+            var titleEl = li.querySelector('.entry-button .item');
+            var titleText = trimTextNode(titleEl) || '阅读';
+
+            /* 阅读页正文顶部的文章标题（位于 meta 之上） */
+            var heading = document.createElement('h1');
+            heading.textContent = titleText;
+            activityBody.appendChild(heading);
+
+            var metaEl = li.querySelector('.entry-button .meta');
+            var catsEl = li.querySelector('.entry-button .categories');
+            var infoParts = [];
+            if (trimTextNode(metaEl)) infoParts.push(trimTextNode(metaEl));
+            if (trimTextNode(catsEl)) infoParts.push(trimTextNode(catsEl));
+            if (infoParts.length) {
+              var info = document.createElement('div');
+              info.className = 'meta';
+              info.textContent = infoParts.join('  ·  ');
+              activityBody.appendChild(info);
+            }
+
+            activityBody.appendChild(cleanArticleContent(contentSource));
+
+            if (activityTitle) activityTitle.textContent = titleText;
+
+            var originalLink = li.querySelector('.entry-read-original');
+            activityOriginalUrl = originalLink ? (originalLink.getAttribute('href') || '') : '';
+            if (activityOriginalBtn) activityOriginalBtn.style.display = activityOriginalUrl ? '' : 'none';
+
+            activityReturnFocus = trigger;
+            activityEl.className = 'entry-activity is-open';
+            activityEl.setAttribute('aria-hidden', 'false');
+            activityEl.scrollTop = 0;
+            try { document.body.style.overflow = 'hidden'; } catch (e1) {}
+            activityIsOpen = true;
+
+            try {
+              if (window.history && window.history.pushState) {
+                window.history.pushState({ entryActivity: 1 }, '');
+                activityHistoryPushed = true;
+              }
+            } catch (e2) {
+              activityHistoryPushed = false;
+            }
+
+            if (activityUpBtn && activityUpBtn.focus) activityUpBtn.focus();
+          }
+
+          function closeArticleActivity(fromHistory) {
+            if (!activityEl || !activityIsOpen) return;
+            activityIsOpen = false;
+            activityEl.className = 'entry-activity';
+            activityEl.setAttribute('aria-hidden', 'true');
+            try { document.body.style.overflow = ''; } catch (e1) {}
+            if (activityReturnFocus && activityReturnFocus.focus) activityReturnFocus.focus();
+            activityReturnFocus = null;
+            if (!fromHistory && activityHistoryPushed) {
+              activityHistoryPushed = false;
+              try { window.history.back(); } catch (e2) {}
+            }
+          }
+
+          function initArticleActivity() {
+            if (!activityEl) return;
+            /* 点击列表项（label.entry-button）直接进入阅读页，不再在列表里展开正文 */
+            var openers = document.querySelectorAll('.holo-list li .entry-button');
+            for (var i = 0; i < openers.length; i++) {
+              addEvt(openers[i], 'click', function (e) {
+                if (e && e.preventDefault) e.preventDefault();
+                openArticleActivity(this);
+              });
+            }
+            addEvt(activityUpBtn, 'click', function (e) {
+              if (e && e.preventDefault) e.preventDefault();
+              closeArticleActivity(false);
+            });
+            addEvt(activityOriginalBtn, 'click', function (e) {
+              if (e && e.preventDefault) e.preventDefault();
+              if (activityOriginalUrl) window.open(activityOriginalUrl, '_blank');
+            });
+            addEvt(document, 'keydown', function (e) {
+              if (!activityIsOpen) return;
+              var code = e.keyCode || e.which;
+              if (code === 27 || e.key === 'Escape') {
+                if (e.preventDefault) e.preventDefault();
+                closeArticleActivity(false);
+              }
+            });
+            addEvt(window, 'popstate', function () {
+              if (activityIsOpen) closeArticleActivity(true);
+            });
+          }
+
+          initArticleActivity();
         })();
         ]]>
         </script>
@@ -222,15 +428,19 @@
 
     <li>
       <input class="entry-toggle" type="checkbox" id="{$toggle-id}"/>
-      <label class="entry-button" for="{$toggle-id}" role="button" tabindex="0">
+      <label class="entry-button has-indicator" for="{$toggle-id}" role="button" tabindex="0">
         <div class="item">
           <xsl:value-of select="*[local-name()='title']"/>
         </div>
         <div class="meta">
-          <xsl:value-of select="*[local-name()='published'] | *[local-name()='pubDate']"/>
+          <xsl:call-template name="display-date">
+            <xsl:with-param name="value" select="*[local-name()='published'] | *[local-name()='pubDate']"/>
+          </xsl:call-template>
           <xsl:if test="*[local-name()='updated']">
             <xsl:text> | 更新: </xsl:text>
-            <xsl:value-of select="*[local-name()='updated']"/>
+            <xsl:call-template name="display-date">
+              <xsl:with-param name="value" select="*[local-name()='updated']"/>
+            </xsl:call-template>
           </xsl:if>
         </div>
         <xsl:if test="*[local-name()='category']">
@@ -295,6 +505,21 @@
     <div class="entry-body-html">
       <xsl:value-of select="$text" disable-output-escaping="yes"/>
     </div>
+  </xsl:template>
+
+  <!-- ISO-8601 → 2026-05-28 18:18；RSS 的 pubDate 原样输出 -->
+  <xsl:template name="display-date">
+    <xsl:param name="value"/>
+    <xsl:variable name="trimmed" select="normalize-space($value)"/>
+    <xsl:choose>
+      <xsl:when test="string-length($trimmed) &gt;= 16 and contains($trimmed, 'T')">
+        <xsl:value-of select="concat(substring($trimmed, 1, 10), ' ', substring($trimmed, 12, 5))"/>
+      </xsl:when>
+      <xsl:when test="string-length($trimmed) &gt; 0">
+        <xsl:value-of select="$trimmed"/>
+      </xsl:when>
+      <xsl:otherwise>—</xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
   <xsl:template name="strip-html">
